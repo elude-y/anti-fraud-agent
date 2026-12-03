@@ -30,8 +30,16 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
     try {
       const queryVec = await createEmbedding(embeddedQuery);
 
-      const raw = await vectorSearchCases(queryVec, 5);
-      matches = raw.map((item) => ({
+      // 案例检索与话术检索互不依赖，并行发起（C2：两次往返收敛为一次）
+      const [casesState, patternsState] = await Promise.allSettled([
+        vectorSearchCases(queryVec, 5),
+        vectorSearchPatterns(queryVec, 3),
+      ]);
+
+      // 案例检索失败仍走外层降级（内存库 / 关键词兜底）
+      if (casesState.status === "rejected") throw casesState.reason;
+
+      matches = casesState.value.map((item) => ({
         caseId: item.id,
         title: item.title,
         category: item.category,
@@ -42,17 +50,16 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
       })).filter((item) => item.similarity >= MIN_RELEVANCE);
 
       // 话术模式单独兜底：它失败不应影响已拿到的案例结果
-      try {
-        const pRows = await vectorSearchPatterns(queryVec, 3);
-        patterns = pRows.map((r) => ({
+      if (patternsState.status === "fulfilled") {
+        patterns = patternsState.value.map((r) => ({
           patternId: r.id,
           pattern: r.pattern,
           category: r.category,
           keywords: r.keywords ?? [],
           similarity: Number(Number(r.similarity).toFixed(4)),
         })).filter((item) => item.similarity >= MIN_RELEVANCE);
-      } catch (pe) {
-        console.warn(`话术模式检索失败，改用内存库：${(pe as Error).message}`);
+      } else {
+        console.warn(`话术模式检索失败，改用内存库：${(patternsState.reason as Error)?.message ?? "请求失败"}`);
         patterns = searchMemoryPatterns(query, queryVec, 3);
       }
     } catch (err) {

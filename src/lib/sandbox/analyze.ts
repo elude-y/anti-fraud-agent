@@ -89,7 +89,23 @@ export async function sandboxAnalyze(
     };
   }
 
-  // ① 轻量动态检查（Agent 直接 fetch，几秒）
+  // ①② 先发起 VirusTotal 查询与本地截图（C2 时延收敛）：
+  // 两者都不依赖轻量检查结果，提前发起可与轻量检查的耗时重叠。
+  // 先挂上 rejection handler，避免在 await 轻量检查期间出现未处理的 rejection。
+  const vtPromise = isVirusTotalConfigured()
+    ? Promise.all([
+      checkIoc(targetUrl.toString(), "url"),
+      checkIoc(targetUrl.hostname, "domain"),
+    ])
+    : Promise.reject(new Error("VirusTotal API 未配置"));
+  vtPromise.catch(() => { });
+
+  const localScreenshotPromise = targetUrl
+    ? captureLocalScreenshot(targetUrl)
+    : Promise.resolve(null);
+  localScreenshotPromise.catch(() => { });
+
+  // ③ 轻量动态检查（Agent 直接 fetch，几秒）——urlscan 的触发条件依赖它的结果
   let lightweight: LightweightAnalysis | null = null;
   try {
     lightweight = await analyzeWithLightweight(targetUrl);
@@ -97,22 +113,11 @@ export async function sandboxAnalyze(
     fallbackReasons.push(`轻量检查: ${e instanceof Error ? e.message : "请求失败"}`);
   }
 
-  // ② VirusTotal 信誉查询（秒级）
-  const vtPromise = isVirusTotalConfigured()
-    ? Promise.all([
-      checkIoc(targetUrl.toString(), "url"),
-      checkIoc(targetUrl.hostname, "domain"),
-    ])
-    : Promise.reject(new Error("VirusTotal API 未配置"));
-
-  // ③ urlscan 完整扫描：仅在轻量检查「抓到页面且判定极大风险」时才调用（拿截图铁证）
+  // ④ urlscan 完整扫描：仅在轻量检查「抓到页面且判定极大风险」时才调用（拿截图铁证）
   const needUrlscan = lightweight?.conclusive === true && lightweight?.highRisk === true;
   const urlscanPromise = needUrlscan && isUrlscanConfigured()
     ? analyzeWithUrlscan(targetUrl)
     : Promise.reject(new Error(needUrlscan ? "urlscan.io API 未配置" : "轻量检查未判定为极大风险，跳过完整扫描"));
-  const localScreenshotPromise = targetUrl
-    ? captureLocalScreenshot(targetUrl)
-    : Promise.resolve(null);
 
   const [urlscanState, vtState, screenshotState] = await Promise.allSettled([
     urlscanPromise,
