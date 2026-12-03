@@ -76,13 +76,11 @@ export async function normalize(input: string): Promise<NormalizedInput> {
   const inputType: InputType =
     urls.length > 0 ? (raw.length > urls[0].length ? 'sms' : 'url') : 'text';
 
-  const resolvedUrls: Array<{ from: string; to: string }> = [];
-  for (const url of urls) {
-    if (isShortLink(url)) {
-      const to = await resolveShortLink(url);
-      resolvedUrls.push({ from: url, to });
-    }
-  }
+  // 短链并行解析（C2）：N 个短链的总耗时从 N×3s 收敛到约 1 个往返
+  const shortLinks = urls.filter((url) => isShortLink(url));
+  const resolvedUrls: Array<{ from: string; to: string }> = await Promise.all(
+    shortLinks.map(async (url) => ({ from: url, to: await resolveShortLink(url) })),
+  );
 
   return {
     inputType,

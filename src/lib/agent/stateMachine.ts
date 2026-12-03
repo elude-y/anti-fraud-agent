@@ -79,7 +79,7 @@ async function planPathWithLLM(
           { role: 'user', content: userPrompt },
         ],
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(3500),
     });
 
     if (!response.ok) return null;
@@ -105,6 +105,11 @@ export async function decidePath(
   // 1) 规则护栏（模型不可覆盖）：短链 / 低中置信度 → 必须沙箱
   const rule = decidePathByRule(confidence, input);
   if (rule.path === 'sandbox') return rule;
+
+  // 1.5) 强信号跳过 LLM（C2）：无链接且规则分已达标时，finalizeVerdict 已判「高危」，
+  //      模型无法改变结论，只会额外耗时（DeepSeek 往返 1–2s，最坏 3.5s）
+  const hasUrl = input.urls.length > 0;
+  if (!hasUrl && confidence.signals.rule >= 0.5) return rule;
 
   // 2) 模型规划：规则判 fast（高置信度）时，模型可决定是否更谨慎进沙箱
   const llm = await planPathWithLLM(confidence, input);
