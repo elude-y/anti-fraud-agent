@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import type { IocHit, RiskLevel, SandboxEnvelope, SandboxResult } from "@/lib/contracts";
 import { getTrustedDomain } from "@/lib/trusted-domains";
 import { analyzeWithTier0 } from "./tier0";
@@ -7,6 +9,7 @@ import { analyzeWithUrlscan, isUrlscanConfigured } from "./urlscan";
 import { analyzeWithLightweight, type LightweightAnalysis } from "./lightweight";
 import { extractHttpUrl, getExternalAnalysisSkipReason } from "./url-utils";
 import { checkIoc, isVirusTotalConfigured, type VirusTotalLookup } from "./virustotal";
+import { analyzePageVisual, isVisualConfigured } from "./visual-analysis";
 
 interface SandboxAnalyzeOptions {
   forceTier0?: boolean;
@@ -93,7 +96,22 @@ export async function sandboxAnalyze(
   // 本机无 Chrome 时，提前让远端截图服务开始生成，避免等研判结束后才排队。
   if (!hasLocalScreenshotBrowser()) prefetchRemoteScreenshot(targetUrl);
 
-  // ① 轻量动态检查（Agent 直接 fetch，几秒）
+  // ①② VT 信誉查询与本地截图提前发起（C2 时延收敛）：两者都不依赖轻量检查，
+  // 提前发起可与轻量检查的 8s 上限重叠；先挂 rejection handler 避免 unhandledRejection
+  const vtPromise = isVirusTotalConfigured()
+    ? Promise.all([
+      checkIoc(targetUrl.toString(), "url"),
+      checkIoc(targetUrl.hostname, "domain"),
+    ])
+    : Promise.reject(new Error("VirusTotal API 未配置"));
+  vtPromise.catch(() => { });
+
+  const localScreenshotPromise = targetUrl
+    ? captureLocalScreenshot(targetUrl)
+    : Promise.resolve(null);
+  localScreenshotPromise.catch(() => { });
+
+  // ③ 轻量动态检查（Agent 直接 fetch，几秒）——urlscan 的触发条件依赖它的结果
   let lightweight: LightweightAnalysis | null = null;
   try {
     lightweight = await analyzeWithLightweight(targetUrl);
@@ -101,22 +119,11 @@ export async function sandboxAnalyze(
     fallbackReasons.push(`轻量检查: ${e instanceof Error ? e.message : "请求失败"}`);
   }
 
-  // ② VirusTotal 信誉查询（秒级）
-  const vtPromise = isVirusTotalConfigured()
-    ? Promise.all([
-      checkIoc(targetUrl.toString(), "url"),
-      checkIoc(targetUrl.hostname, "domain"),
-    ])
-    : Promise.reject(new Error("VirusTotal API 未配置"));
-
-  // ③ urlscan 完整扫描：仅在轻量检查「抓到页面且判定极大风险」时才调用（拿截图铁证）
+  // ④ urlscan 完整扫描：仅在轻量检查「抓到页面且判定极大风险」时才调用（拿截图铁证）
   const needUrlscan = lightweight?.conclusive === true && lightweight?.highRisk === true;
   const urlscanPromise = needUrlscan && isUrlscanConfigured()
     ? analyzeWithUrlscan(targetUrl)
     : Promise.reject(new Error(needUrlscan ? "urlscan.io API 未配置" : "轻量检查未判定为极大风险，跳过完整扫描"));
-  const localScreenshotPromise = targetUrl
-    ? captureLocalScreenshot(targetUrl)
-    : Promise.resolve(null);
 
   const [urlscanState, vtState, screenshotState] = await Promise.allSettled([
     urlscanPromise,
@@ -162,6 +169,19 @@ export async function sandboxAnalyze(
     : upstreamScreenshot
       ? "urlscan"
       : remoteScreenshot?.provider;
+  // 多模态视觉研判：本地截图可用且配置了视觉模型时，让 VLM「看懂」页面
+  let visualAnalysis: unknown = null;
+  if (localScreenshot && isVisualConfigured()) {
+    try {
+      const key = new URL(localScreenshot, "http://localhost").searchParams.get("id");
+      if (key) {
+        const bytes = await readFile(path.join(process.cwd(), "public", "generated-screenshots", `${key}.png`));
+        visualAnalysis = await analyzePageVisual(bytes, "image/png", context);
+      }
+    } catch {
+      visualAnalysis = null;
+    }
+  }
   const baseRaw = base.raw && typeof base.raw === "object" ? base.raw as Record<string, unknown> : {};
   const result: SandboxResult = {
     ...base,
@@ -177,6 +197,7 @@ export async function sandboxAnalyze(
       offlineFallback: !urlscanResult && !lightweightResult,
       screenshotType: screenshotUrl ? "captured" : "not-captured",
       ...(screenshotProvider ? { screenshotProvider } : {}),
+      ...(visualAnalysis ? { visualAnalysis } : {}),
     },
   };
 

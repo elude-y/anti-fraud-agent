@@ -1,6 +1,9 @@
 // src/lib/sandbox/lightweight.ts —— 轻量动态检查：Agent 直接 fetch 链接，秒级抓证据
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { isIP, type LookupFunction } from "node:net";
 import type { SandboxResult } from "@/lib/contracts";
-import { getExternalAnalysisSkipReason, redactUrlForDisplay } from "./url-utils";
+import { getExternalAnalysisSkipReason, redactUrlForDisplay, resolvePublicAddress } from "./url-utils";
 
 const RISK_WORDS = [
   "理赔", "退款", "中奖", "验证码", "银行卡", "身份证", "冻结", "解冻",
@@ -57,6 +60,70 @@ export interface LightweightAnalysis {
   conclusive: boolean;
 }
 
+interface PinnedResponse {
+  status: number;
+  location: string | null;
+  contentType: string;
+  text: () => Promise<string>;
+}
+
+function pinnedLookup(address: string, family: 4 | 6): LookupFunction {
+  return (_hostname, options, callback) => {
+    if (options.all) {
+      callback(null, [{ address, family }]);
+      return;
+    }
+    callback(null, address, family);
+  };
+}
+
+async function getPinned(url: URL, signal?: AbortSignal): Promise<PinnedResponse> {
+  const { address, family } = await resolvePublicAddress(url.hostname);
+  const isHttps = url.protocol === "https:";
+  const requester = isHttps ? httpsRequest : httpRequest;
+  const port = Number(url.port) || (isHttps ? 443 : 80);
+  const hostnameForSni = url.hostname.replace(/^\[|\]$/g, "");
+
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new Error("请求已取消"));
+      return;
+    }
+
+    const req = requester({
+      hostname: url.hostname,
+      port,
+      path: `${url.pathname}${url.search}`,
+      method: "GET",
+      lookup: pinnedLookup(address, family),
+      // TLS 证书按原始域名校验，但 TCP 连接固定到已校验 IP。
+      servername: isHttps && isIP(hostnameForSni) === 0 ? url.hostname : undefined,
+      headers: {
+        host: url.host,
+        "user-agent": "Mozilla/5.0 (SafeAgent anti-fraud)",
+      },
+    }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on("data", (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+      res.on("end", () => resolve({
+        status: res.statusCode ?? 0,
+        location: res.headers.location ?? null,
+        contentType: String(res.headers["content-type"] ?? ""),
+        text: async () => Buffer.concat(chunks).toString("utf8"),
+      }));
+      res.on("error", reject);
+    });
+
+    const abort = () => req.destroy(signal?.reason instanceof Error ? signal.reason : new Error("请求已取消"));
+    signal?.addEventListener("abort", abort, { once: true });
+    req.on("close", () => signal?.removeEventListener("abort", abort));
+    req.setTimeout(8_000, () => req.destroy(new Error("请求超时")));
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+
 export async function analyzeWithLightweight(url: URL): Promise<LightweightAnalysis> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8_000);
@@ -68,16 +135,11 @@ export async function analyzeWithLightweight(url: URL): Promise<LightweightAnaly
   try {
     let current = url;
     for (let hop = 0; hop < 5; hop++) {
-      const res = await fetch(current, {
-        method: "GET",
-        redirect: "manual",
-        signal: controller.signal,
-        headers: { "user-agent": "Mozilla/5.0 (SafeAgent anti-fraud)" },
-      });
+      const res = await getPinned(current, controller.signal);
       redirectChain.push({ url: redactUrlForDisplay(current.toString()), status: res.status });
 
       if (res.status >= 300 && res.status < 400) {
-        const location = res.headers.get("location");
+        const location = res.location;
         if (!location) break;
         const next = new URL(location, current);
         // SSRF 防护：每次重定向都重新检查目标，阻止跳转到 localhost/内网/云元数据
@@ -90,7 +152,7 @@ export async function analyzeWithLightweight(url: URL): Promise<LightweightAnaly
         continue;
       }
 
-      const contentType = res.headers.get("content-type") ?? "";
+      const contentType = res.contentType;
       if (contentType.includes("text/html")) {
         html = (await res.text()).slice(0, 500_000);
       }

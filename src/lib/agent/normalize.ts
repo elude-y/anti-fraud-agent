@@ -1,4 +1,5 @@
 // src/lib/agent/normalize.ts —— 输入规范化：识别 URL / 解短链 / 抽取实体 / 命中高危词
+import { normalizeText } from './normalize-text';
 
 export type InputType = 'url' | 'sms' | 'text';
 
@@ -19,10 +20,17 @@ const BARE_URL_RE = /(?:^|[^\w])((?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+
 // 常见短链域名（可扩充）
 const SHORT_DOMAINS = ['t.cn', 'dwz.cn', 'url.cn', 'bit.ly', 't.co', 'suo.im'];
 
-// 高危词库（第 1 周基础版，后续可扩充）
+// 高危词库：与 rules.ts 的 STRONG_RISK / MEDIUM_RISK 词表对齐，用于「提取 N 个风险词」的展示
 const RISK_KEYWORDS = [
   '理赔', '退款', '中奖', '验证码', '银行卡', '身份证', '冻结', '解冻',
   '过期', '扣款', '逾期', '贷款', '刷单', '兼职', '保证金', '点击链接', '领取',
+  '兑换', '理财', '投资', '稳赚', '补贴', '补助', '就医补助', '社保', '医保',
+  '认领', '培训费', '服装费', '报名费', '高薪', '入职培训',
+  '安全账户', '盗刷', '检察院', '涉嫌', '涉案', '远程核查', '远程操控',
+  '共享屏幕', '屏幕共享', '远程控制', '远程协助', '百万保障', '数字人民币',
+  '数字钱包', '征信', '人脸识别', '裸聊', '通缉', '洗钱',
+  '抖音客服', '抖店', '京东白条', '京东金条', '花呗', '借呗', '微粒贷',
+  '退改签', '杀猪盘', '网恋', '博彩', '虚拟币', 'usdt', '佣金', '返利', '垫付', '误开通',
 ];
 
 // 实体词典（简化版）
@@ -69,15 +77,18 @@ export async function resolveShortLink(url: string): Promise<string> {
 }
 
 export function extractEntities(text: string): string[] {
+  const t = normalizeText(text);
   const found = new Set<string>();
-  for (const bank of BANKS) if (text.includes(bank)) found.add(bank);
-  for (const c of COURIERS) if (text.includes(c)) found.add(c);
-  for (const a of ACTIONS) if (text.includes(a)) found.add(a);
+  for (const bank of BANKS) if (t.includes(bank)) found.add(bank);
+  for (const c of COURIERS) if (t.includes(c)) found.add(c);
+  for (const a of ACTIONS) if (t.includes(a)) found.add(a);
   return [...found];
 }
 
 export function extractRiskKeywords(text: string): string[] {
-  return RISK_KEYWORDS.filter((k) => text.includes(k));
+  // 归一化 + 转小写，让谐音/拆字/全角/同形字变形也能命中词表
+  const t = normalizeText(text).toLowerCase();
+  return RISK_KEYWORDS.filter((k) => t.includes(k));
 }
 
 export async function normalize(input: string): Promise<NormalizedInput> {
@@ -86,13 +97,11 @@ export async function normalize(input: string): Promise<NormalizedInput> {
   const inputType: InputType =
     urls.length > 0 ? (raw.length > urls[0].length ? 'sms' : 'url') : 'text';
 
-  const resolvedUrls: Array<{ from: string; to: string }> = [];
-  for (const url of urls) {
-    if (isShortLink(url)) {
-      const to = await resolveShortLink(url);
-      resolvedUrls.push({ from: url, to });
-    }
-  }
+  // 短链并行解析（C2）：N 个短链的总耗时从 N×3s 收敛到约 1 个往返
+  const shortLinks = urls.filter((url) => isShortLink(url));
+  const resolvedUrls: Array<{ from: string; to: string }> = await Promise.all(
+    shortLinks.map(async (url) => ({ from: url, to: await resolveShortLink(url) })),
+  );
 
   return {
     inputType,

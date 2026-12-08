@@ -13,6 +13,20 @@ const reservedSuffixes = [
   ".test",
 ];
 
+const dynamicDnsSuffixes = [
+  "nip.io",
+  "sslip.io",
+  "xip.io",
+  "localtest.me",
+  "lvh.me",
+  "vcap.me",
+];
+
+function isDynamicDnsHostname(hostname: string) {
+  const normalized = hostname.toLowerCase().replace(/\.$/, "");
+  return dynamicDnsSuffixes.some((suffix) => normalized === suffix || normalized.endsWith("." + suffix));
+}
+
 export function isReservedAnalysisHost(hostname: string) {
   return reservedSuffixes.some((suffix) => hostname === suffix.slice(1) || hostname.endsWith(suffix));
 }
@@ -40,7 +54,7 @@ function isPrivateIpv6(hostname: string) {
 }
 
 /** 判断解析出的地址是否私网/回环（含 IPv4 映射的 IPv6） */
-function isPrivateAddress(addr: string) {
+export function isPrivateAddress(addr: string) {
   const raw = addr.replace(/^\[|\]$/g, "").toLowerCase();
   // IPv4-mapped IPv6 形如 ::ffff:127.0.0.1
   const mapped = raw.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/);
@@ -49,6 +63,25 @@ function isPrivateAddress(addr: string) {
   if (version === 4) return isPrivateIpv4(raw);
   if (version === 6) return isPrivateIpv6(raw);
   return false;
+}
+
+/**
+ * 解析域名并返回第一个公网 IP。
+ * 任何私网/回环地址都直接抛错，调用方据此拒绝访问。
+ */
+export async function resolvePublicAddress(hostname: string): Promise<{ address: string; family: 4 | 6 }> {
+  const normalizedHostname = hostname.replace(/^\[|\]$/g, "");
+  if (isDynamicDnsHostname(normalizedHostname)) throw new Error("动态 DNS 域名不允许访问");
+  const resolved = await lookup(normalizedHostname, { all: true });
+  if (resolved.length === 0) throw new Error("域名无法解析");
+  if (resolved.some((item) => isPrivateAddress(item.address))) {
+    throw new Error("解析到私有/回环地址");
+  }
+  const publicAddr = resolved[0];
+  if (!publicAddr || (publicAddr.family !== 4 && publicAddr.family !== 6)) {
+    throw new Error("解析结果不是有效公网地址");
+  }
+  return { address: publicAddr.address, family: publicAddr.family };
 }
 
 export function extractHttpUrl(input: string) {
@@ -72,6 +105,9 @@ export async function getExternalAnalysisSkipReason(url: URL | null): Promise<st
   if (hostname === "localhost" || hostname.endsWith(".localhost")) return "本地域名不会提交给外部服务";
   if (isReservedAnalysisHost(hostname)) {
     return "演示或保留域名不会提交给外部服务";
+  }
+  if (isDynamicDnsHostname(hostname)) {
+    return "动态 DNS 域名不会提交给外部服务";
   }
 
   const ipVersion = isIP(hostname.replace(/^\[|\]$/g, ""));

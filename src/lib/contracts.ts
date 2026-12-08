@@ -144,6 +144,7 @@ export type EvidenceNodeType =
   | 'confidence'
   | 'sandbox'
   | 'synthesis'
+  | 'reflection'
   | 'conclusion';
 
 export interface EvidenceNode {
@@ -166,15 +167,45 @@ export interface VerdictResult {
   evidenceChain: EvidenceNode[];
 }
 
+// ────────────────────────────────────────────────────────────
+// 契约⑥ 反思自检（Reflection）：结论输出前审查证据是否自洽
+// ────────────────────────────────────────────────────────────
+export type ReflectionCheckId =
+  | 'evidence_coverage'
+  | 'tool_contradiction'
+  | 'context_sufficiency'
+  | 'overclaim'
+  | 'prompt_injection'
+  | 'action_safety';
+
+export interface ReflectionCheck {
+  id: ReflectionCheckId;
+  label: string;
+  passed: boolean;
+  severity: 'info' | 'warning' | 'critical';
+  reason: string;
+}
+
+export type ReflectionAction = 'accept' | 'downgrade';
+
+export interface ReflectionResult {
+  action: ReflectionAction;
+  checks: ReflectionCheck[];
+  beforeVerdict: RiskLevel;
+  suggestedVerdict: RiskLevel;
+  summary: string;
+}
+
 export type AnalysisStage =
   | 'normalize'
   | 'rag'
   | 'confidence'
   | 'sandbox'
   | 'synthesis'
+  | 'reflection'
   | 'done';
 
-export type AnalysisTool = 'rag_search' | 'sandbox_analyze' | 'check_ioc';
+export type AnalysisTool = 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'reflection';
 
 export interface StageStreamData {
   stage: AnalysisStage;
@@ -199,6 +230,7 @@ export interface AnalysisStreamResult extends VerdictResult {
   acceptedMatch?: RagMatch | null;
   decision?: { action: string; planner: "llm" | "rule"; reason: string; previousVerdict?: RiskLevel };
   followUp?: string;
+  reflection?: ReflectionResult;
 }
 
 export type SafeAgentUIMessage = UIMessage<

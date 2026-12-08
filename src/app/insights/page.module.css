@@ -1,0 +1,122 @@
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  color: #16233b;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.header p {
+  margin: 0;
+  color: #5a6b85;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.section p {
+  color: #4a5870;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #f4f7fc;
+  border: 1px solid #e2e9f5;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 13px;
+  color: #5a6b85;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e6ecf6;
+}
+
+.table th {
+  background: #f4f7fc;
+  font-weight: 700;
+}
+
+.ol {
+  margin: 8px 0;
+  padding-left: 22px;
+  color: #4a5870;
+}
+
+.hint {
+  font-size: 13px;
+  color: #7a8aa5;
+}
+
+.hint code {
+  background: #eef2f9;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.metrics div {
+  background: #f4f7fc;
+  border: 1px solid #e2e9f5;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.metrics span {
+  display: block;
+  font-size: 13px;
+  color: #5a6b85;
+  margin-bottom: 4px;
+}
+
+.metrics strong {
+  font-size: 22px;
+  font-weight: 700;
+}

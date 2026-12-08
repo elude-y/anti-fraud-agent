@@ -40,13 +40,15 @@ const stageIndexes: Partial<Record<AnalysisStage, number>> = {
   confidence: 2,
   sandbox: 3,
   synthesis: 4,
-  done: 5,
+  reflection: 5,
+  done: 6,
 };
 
 const runningLabels: Record<string, string> = {
   rag_search: "检索案例中",
   sandbox_analyze: "沙箱验证中",
   check_ioc: "查询威胁情报",
+  reflection: "反思自检中",
 };
 
 const samples = {
@@ -217,7 +219,7 @@ export default function AnalysisWorkbench() {
             setSkippedStages((current) => current.includes(index) ? current : [...current, index]);
           }
           setCompletedStages((current) => Math.max(current, index + 1));
-          setActiveStage(index < 5 ? index + 1 : -1);
+          setActiveStage(index < 6 ? index + 1 : -1);
         }
         return;
       }
@@ -241,7 +243,7 @@ export default function AnalysisWorkbench() {
         const result = part.data as AnalysisStreamResult;
         setResult(result);
         setEvidence(result.evidenceChain);
-        setCompletedStages(6);
+        setCompletedStages(7);
         setActiveStage(-1);
         setActiveTool("");
         persistResult(result);
@@ -276,7 +278,7 @@ export default function AnalysisWorkbench() {
           setMode(snapshot.mode);
           setEvidence(snapshot.result.evidenceChain);
           setResult(snapshot.result);
-          setCompletedStages(6);
+          setCompletedStages(7);
           setSkippedStages(snapshot.result.path === "fast" && snapshot.result.decision?.action !== "reputation" ? [3] : []);
           setReplayLabel(`已载入 ${snapshot.result.verdict} 研判快照`);
           return;
@@ -406,7 +408,7 @@ export default function AnalysisWorkbench() {
               <span><Gauge size={21} /></span>
               <h2>研判阶段</h2>
             </div>
-            <span className={styles.softBadge}>{completedStages}/6</span>
+            <span className={styles.softBadge}>{completedStages}/7</span>
           </div>
           <StageTimeline activeStage={activeStage} completedStages={completedStages} skippedStages={skippedStages} />
         </aside>

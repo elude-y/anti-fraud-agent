@@ -49,6 +49,9 @@ export async function decidePath(
   }
   const requiresVerification = hasUrl && (confidence.path === "sandbox" || !match);
   const fallback = ruleDecision(requiresVerification ? "sandbox" : "finish");
+  // C2：强信号跳过 LLM——无链接且规则分已达标时，finalizeVerdict 已判「高危」，
+  // 模型无法改变结论，只会额外耗时（DeepSeek 往返 1–2s，最坏 3.5s）
+  if (!hasUrl && confidence.signals.rule >= 0.5) return fallback;
   const key = process.env.DEEPSEEK_API_KEY?.trim();
   if (!key) return fallback;
 
@@ -58,7 +61,7 @@ export async function decidePath(
     const response = await fetch(base + "/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      signal: AbortSignal.timeout(5500),
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({
         model: process.env.DEEPSEEK_CHAT_MODEL ?? "deepseek-chat",
         temperature: 0,

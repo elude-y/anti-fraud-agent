@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rm, stat, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { getExternalAnalysisSkipReason } from "./url-utils";
+import { getExternalAnalysisSkipReason, resolvePublicAddress } from "./url-utils";
 
 const chromeCandidates = process.platform === "win32"
   ? [
@@ -65,23 +65,37 @@ function isPng(buffer: Buffer) {
 
 interface CdpMessage {
   id?: number;
+  method?: string;
+  params?: unknown;
   result?: unknown;
   error?: { message?: string };
 }
+
+interface FetchRequestPausedParams {
+  requestId: string;
+  request: { url: string };
+}
+
 
 function createCdpClient(socketUrl: string) {
   const socket = new WebSocket(socketUrl);
   let sequence = 0;
   const pending = new Map<number, { resolve: (value: unknown) => void; reject: (reason?: unknown) => void }>();
+  const eventHandlers = new Map<string, Set<(params: unknown) => void>>();
 
   socket.addEventListener("message", (event) => {
     const message = JSON.parse(String(event.data)) as CdpMessage;
-    if (!message.id || !pending.has(message.id)) return;
-    const request = pending.get(message.id);
-    pending.delete(message.id);
-    if (!request) return;
-    if (message.error) request.reject(new Error(message.error.message ?? "CDP 请求失败"));
-    else request.resolve(message.result);
+    if (message.id && pending.has(message.id)) {
+      const request = pending.get(message.id);
+      pending.delete(message.id);
+      if (!request) return;
+      if (message.error) request.reject(new Error(message.error.message ?? "CDP 请求失败"));
+      else request.resolve(message.result);
+      return;
+    }
+    if (message.method) {
+      for (const handler of eventHandlers.get(message.method) ?? []) handler(message.params);
+    }
   });
 
   const ready = new Promise<void>((resolve, reject) => {
@@ -100,6 +114,19 @@ function createCdpClient(socketUrl: string) {
         });
         socket.send(JSON.stringify({ id, method, params }));
       });
+    },
+    on<T>(method: string, handler: (params: T) => void) {
+      let handlers = eventHandlers.get(method);
+      if (!handlers) {
+        handlers = new Set();
+        eventHandlers.set(method, handlers);
+      }
+      const wrapped = handler as (params: unknown) => void;
+      handlers.add(wrapped);
+      return () => {
+        handlers?.delete(wrapped);
+        if (handlers?.size === 0) eventHandlers.delete(method);
+      };
     },
     close() {
       socket.close();
@@ -122,7 +149,13 @@ async function waitForDebugPort(profilePath: string) {
   throw new Error("本地浏览器调试端口启动超时");
 }
 
-async function runChromeFullPage(executable: string, url: string, outputPath: string, profilePath: string) {
+async function runChromeFullPage(
+  executable: string,
+  url: string,
+  outputPath: string,
+  profilePath: string,
+  hostResolverRules?: string,
+) {
   const child = spawn(executable, [
     "--headless=new",
     "--disable-gpu",
@@ -133,10 +166,12 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
     "--no-default-browser-check",
     "--remote-debugging-port=0",
     `--user-data-dir=${profilePath}`,
+    ...(hostResolverRules ? [`--host-resolver-rules=${hostResolverRules}`] : []),
     "about:blank",
   ], { stdio: "ignore", windowsHide: true });
 
   let client: ReturnType<typeof createCdpClient> | null = null;
+  let offFetchPaused: (() => void) | null = null;
   try {
     const port = await waitForDebugPort(profilePath);
     const targetsResponse = await fetch(`http://127.0.0.1:${port}/json/list`);
@@ -148,19 +183,59 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
     if (!target?.webSocketDebuggerUrl) throw new Error("未找到可用的浏览器页面");
 
     client = createCdpClient(target.webSocketDebuggerUrl);
-    await client.ready;
-    await client.send("Page.enable");
-    await client.send("Runtime.enable");
-    await client.send("Emulation.setDeviceMetricsOverride", {
+    const activeClient = client;
+    await activeClient.ready;
+
+    // 页面内跳转和子资源也必须逐请求校验，避免主域名钉扎后从子资源访问内网。
+    const hostValidationCache = new Map<string, Promise<boolean>>();
+    offFetchPaused = activeClient.on<FetchRequestPausedParams>("Fetch.requestPaused", (params) => {
+      void (async () => {
+        let allowed = false;
+        try {
+          const requestUrl = new URL(params.request.url);
+          if (["data:", "blob:", "about:"].includes(requestUrl.protocol)) {
+            allowed = true;
+          } else if (["http:", "https:"].includes(requestUrl.protocol)) {
+            let validation = hostValidationCache.get(requestUrl.origin);
+            if (!validation) {
+              validation = (async () => {
+                const skipReason = await getExternalAnalysisSkipReason(requestUrl);
+                if (skipReason) return false;
+                await resolvePublicAddress(requestUrl.hostname);
+                return true;
+              })();
+              hostValidationCache.set(requestUrl.origin, validation);
+            }
+            allowed = await validation;
+          }
+        } catch {
+          allowed = false;
+        }
+
+        await activeClient.send(
+          allowed ? "Fetch.continueRequest" : "Fetch.failRequest",
+          allowed
+            ? { requestId: params.requestId }
+            : { requestId: params.requestId, errorReason: "BlockedByClient" },
+        ).catch(() => undefined);
+      })();
+    });
+
+    await activeClient.send("Page.enable");
+    await activeClient.send("Runtime.enable");
+    await activeClient.send("Fetch.enable", {
+      patterns: [{ urlPattern: "*", requestStage: "Request" }],
+    });
+    await activeClient.send("Emulation.setDeviceMetricsOverride", {
       width: 1440,
       height: 1000,
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await client.send("Page.navigate", { url });
+    await activeClient.send("Page.navigate", { url });
 
     for (let attempt = 0; attempt < 60; attempt += 1) {
-      const state = await client.send<{
+      const state = await activeClient.send<{
         result?: { value?: string };
       }>("Runtime.evaluate", {
         expression: "document.readyState",
@@ -171,7 +246,7 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
     }
 
     await delay(900);
-    await client.send("Runtime.evaluate", {
+    await activeClient.send("Runtime.evaluate", {
       expression: `(async () => {
         window.scrollTo(0, document.body.scrollHeight);
         await new Promise((resolve) => setTimeout(resolve, 500));
@@ -182,7 +257,7 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
       returnByValue: true,
     });
 
-    const metrics = await client.send<{
+    const metrics = await activeClient.send<{
       cssContentSize?: { width?: number; height?: number };
       contentSize?: { width?: number; height?: number };
     }>("Page.getLayoutMetrics");
@@ -190,7 +265,7 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
     const width = Math.max(900, Math.min(1440, Math.ceil(content?.width ?? 1440)));
     const height = Math.max(600, Math.min(7000, Math.ceil(content?.height ?? 1000)));
 
-    const shot = await client.send<{ data?: string }>("Page.captureScreenshot", {
+    const shot = await activeClient.send<{ data?: string }>("Page.captureScreenshot", {
       format: "png",
       fromSurface: true,
       captureBeyondViewport: true,
@@ -199,6 +274,7 @@ async function runChromeFullPage(executable: string, url: string, outputPath: st
     if (!shot.data) throw new Error("浏览器没有返回截图数据");
     await writeFile(outputPath, Buffer.from(shot.data, "base64"));
   } finally {
+    offFetchPaused?.();
     client?.close();
     child.kill();
   }
@@ -213,6 +289,17 @@ export async function captureLocalScreenshot(target: URL): Promise<string | null
   const executable = chromeExecutable();
   if (!executable) return null;
 
+  // 将 Chrome 对本页面主域名的解析固定到刚刚校验过的公网 IP，避免 DNS rebinding。
+  let hostResolverRules: string | undefined;
+  try {
+    const resolverHostname = target.hostname.replace(/^\[|\]$/g, "");
+    const { address } = await resolvePublicAddress(resolverHostname);
+    const mappedAddress = address.includes(":") ? `[${address}]` : address;
+    hostResolverRules = `MAP ${resolverHostname} ${mappedAddress}`;
+  } catch {
+    return null;
+  }
+
   const key = createHash("sha256").update(target.toString()).digest("hex").slice(0, 24);
   const relativePath = `/api/sandbox/screenshot?id=${key}`;
   const directory = screenshotDirectory();
@@ -222,7 +309,7 @@ export async function captureLocalScreenshot(target: URL): Promise<string | null
   try {
     await mkdir(directory, { recursive: true });
     await clearPreviousScreenshots(directory);
-    await runChromeFullPage(executable, target.toString(), outputPath, profilePath);
+    await runChromeFullPage(executable, target.toString(), outputPath, profilePath, hostResolverRules);
     const bytes = await readFile(outputPath);
     return isPng(bytes) ? relativePath : null;
   } catch {

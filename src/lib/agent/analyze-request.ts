@@ -6,6 +6,7 @@ import { normalize } from "@/lib/agent/normalize";
 import { computeRuleScore, isPreventionNotice, isRoutineNotice } from "@/lib/agent/rules";
 import { decidePath } from "@/lib/agent/stateMachine";
 import { finalizeVerdict } from "@/lib/agent/synthesize";
+import { runReflection } from "@/lib/agent/reflection";
 import { asRiskLevel, inputCategory, MIN_RAG_SIMILARITY, relevantRagMatch } from "@/lib/agent/verdict";
 import type {
   AnalysisStage,
@@ -381,17 +382,56 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
         emitEvidence(synthesisNode);
         emitStage("synthesis", "done");
 
-        emitStage("done", "active");
-        const conclusionNode = evidenceNode("conclusion", `研判结论：${analyzed.verdict}`, {
-          description: analyzed.suggestion,
-          tags: [
-            `证据充分程度 ${(confidenceScore * 100).toFixed(0)}%`,
-            `证据 ${sandboxNode ? 6 : 5} 个`,
-            sandbox ? sandboxSourceLabel(sandbox.source) : "文本研判",
-          ],
+        // ── 反思自检（Reflection）：结论输出前审查证据是否自洽 ──
+        emitStage("reflection", "active");
+        emitTool("reflection", "start");
+        const reflection = runReflection({
+          input: redactedInput,
           verdict: analyzed.verdict,
           confidence: confidenceScore,
+          ruleScore: semanticScore,
+          summary: analyzed.summary,
+          suggestion: analyzed.suggestion,
+          ragMatch: trustedMatch,
+          sandbox,
+          hasUrl: normalized.urls.length > 0,
+        });
+        emitTool("reflection", "done", reflection);
+
+        let finalVerdict = analyzed.verdict;
+        let finalSuggestion = analyzed.suggestion;
+        let finalFollowUp = followUp;
+        if (reflection.action === "downgrade") {
+          finalVerdict = reflection.suggestedVerdict;
+          finalSuggestion = "自检发现证据不足以支撑原结论，已降级为「待核验」。请勿填写敏感信息，通过官方渠道核实后再操作。";
+          finalFollowUp = "请补充消息来自谁，以及对方具体要求你做什么。";
+        }
+        const reflectionNode = evidenceNode("reflection", reflection.action === "accept" ? "反思校验通过" : "反思校验降级", {
+          description: reflection.summary,
+          tags: [
+            reflection.action === "accept" ? "自检通过" : "自检降级",
+            ...reflection.checks.filter((c) => !c.passed).map((c) => `${c.label}${c.severity === "critical" ? "（关键）" : ""}`),
+          ],
+          checks: reflection.checks,
+          action: reflection.action,
+          beforeVerdict: reflection.beforeVerdict,
+          suggestedVerdict: reflection.suggestedVerdict,
         }, 5);
+        emitEvidence(reflectionNode);
+        emitStage("reflection", "done");
+
+        emitStage("done", "active");
+        const conclusionNode = evidenceNode("conclusion", `研判结论：${finalVerdict}`, {
+          description: finalSuggestion,
+          tags: [
+            `证据充分程度 ${(confidenceScore * 100).toFixed(0)}%`,
+            `证据 ${sandboxNode ? 7 : 6} 个`,
+            sandbox ? sandboxSourceLabel(sandbox.source) : "文本研判",
+            reflection.action === "downgrade" ? "自检降级" : "自检通过",
+          ],
+          verdict: finalVerdict,
+          confidence: confidenceScore,
+        }, 6);
         emitEvidence(conclusionNode);
         const evidenceChain = [
           inputNode,
@@ -399,12 +439,13 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           confidenceNode,
           ...(sandboxNode ? [sandboxNode] : []),
           synthesisNode,
+          reflectionNode,
           conclusionNode,
         ];
         const verdictResult: VerdictResult = {
-          verdict: analyzed.verdict,
+          verdict: finalVerdict,
           confidence: confidenceScore,
-          suggestion: analyzed.suggestion,
+          suggestion: finalSuggestion,
           evidenceChain,
         };
         const result: AnalysisStreamResult = {
@@ -422,7 +463,8 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           summary: analyzed.summary,
           acceptedMatch: trustedMatch,
           decision: { action: pathDecision.action, planner: pathDecision.planner, reason: pathDecision.reason, previousVerdict },
-          followUp,
+          followUp: finalFollowUp,
+          reflection,
         };
         writer.write({
           type: "data-result",

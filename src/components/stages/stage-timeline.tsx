@@ -7,6 +7,7 @@ import {
   Fingerprint,
   Gauge,
   MagnifyingGlass,
+  ShieldCheck,
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "framer-motion";
 import styles from "./stage-timeline.module.css";
@@ -17,6 +18,7 @@ const stages = [
   { label: "证据评估", icon: Gauge },
   { label: "沙箱验证", icon: Cube },
   { label: "综合研判", icon: Brain },
+  { label: "反思校验", icon: ShieldCheck },
   { label: "生成结论", icon: CheckCircle },
 ] as const;
 

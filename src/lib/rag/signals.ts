@@ -11,6 +11,8 @@
  *   3. labelAgreement 改为相似度加权，弱相关案例不再能左右一致性
  */
 
+import { normalizeText } from "@/lib/agent/normalize-text";
+
 export type MatchItem = {
   caseId: string;
   title: string;
@@ -80,24 +82,8 @@ function groupOf(word: string): string[] {
   return [word];
 }
 
-/** 谐音映射：把常见谐音/错别字归一化回标准词，提升难样本（谐音诈骗）召回 */
-const HOMOPHONE_MAP: Record<string, string> = {
-  "赔尝": "赔偿", "中桨": "中奖", "认正": "认证", "验正码": "验证码",
-  "解栋": "解冻", "报帐金": "保证金", "拥金": "佣金", "信用咔": "信用卡",
-  "补帖": "补贴", "理才": "理财", "转涨": "转账", "退宽": "退款",
-  "带款": "贷款", "亭用": "停用",
-};
-
-/** 归一化：谐音替换 + 去空格/拆字分隔符（点、星、@、加号、斜杠、箭头等） */
-export function normalizeText(text: string): string {
-  let s = text ?? "";
-  for (const [k, v] of Object.entries(HOMOPHONE_MAP)) s = s.replaceAll(k, v);
-  // 去空格与常见拆字分隔符（保留中文与字母数字，只清掉分隔用的符号）
-  s = s.replace(/[\s·☆@+*\/→←|]/g, "");
-  // 去掉「点.击.链.接」这类仅夹在中文之间的句点（不影响 URL 里的 .）
-  s = s.replace(/([\u4e00-\u9fff])[.。](?=[\u4e00-\u9fff])/g, "$1");
-  return s;
-}
+// 混淆归一化统一入口已移到 agent/normalize-text.ts，这里转发导出以保持旧引用兼容
+export { normalizeText };
 
 /** 从文本中抽取命中的关键要素（去重，先归一化以覆盖谐音/拆字） */
 export function extractElements(text: string): string[] {

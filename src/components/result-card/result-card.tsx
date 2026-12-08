@@ -151,6 +151,9 @@ export default function ResultCard({ result }: ResultCardProps) {
         <span><Cube size={15} />沙箱来源<strong>{sourceLabel(result.sandboxMeta?.source ?? null)}</strong></span>
         <span><Clock size={15} />沙箱响应<strong>{result.sandboxMeta ? `${result.sandboxMeta.latencyMs} ms` : "无需调用"}</strong></span>
         <span><CheckCircle size={15} />链路状态<strong>可回放</strong></span>
+        {result.reflection && (
+          <span><ShieldCheck size={15} />自检<strong>{result.reflection.action === "accept" ? "通过" : "降级"}</strong></span>
+        )}
       </div>
     </motion.div>
   );

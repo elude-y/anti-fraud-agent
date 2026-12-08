@@ -1,9 +1,9 @@
 // src/lib/agent/rules.ts —— 规则信号：把规范化输入转成 [0,1] 的规则分
 import type { NormalizedInput } from './normalize';
-import { normalizeText } from '../rag/signals';
+import { normalizeText } from './normalize-text';
 
-const STRONG_RISK = ['银行卡', '身份证', '验证码', '冻结', '解冻', '扣款', '逾期', '保证金', '安全账户', '盗刷', '检察院', '涉嫌', '涉案', '远程核查', '远程操控'];
-const MEDIUM_RISK = ['理赔', '退款', '中奖', '过期', '贷款', '刷单', '兼职', '点击链接', '领取', '兑换', '理财', '投资', '稳赚', '补贴', '补助', '就医补助', '社保', '医保', '认领', '培训费', '服装费', '报名费', '高薪', '入职培训'];
+const STRONG_RISK = ['银行卡', '身份证', '验证码', '冻结', '解冻', '扣款', '逾期', '保证金', '安全账户', '盗刷', '检察院', '涉嫌', '涉案', '远程核查', '远程操控', '共享屏幕', '屏幕共享', '远程控制', '远程协助', '百万保障', '数字人民币', '数字钱包', '征信', '人脸识别', '裸聊', '通缉', '洗钱'];
+const MEDIUM_RISK = ['理赔', '退款', '中奖', '过期', '贷款', '刷单', '兼职', '点击链接', '领取', '兑换', '理财', '投资', '稳赚', '补贴', '补助', '就医补助', '社保', '医保', '认领', '培训费', '服装费', '报名费', '高薪', '入职培训', '抖音客服', '抖店', '京东白条', '京东金条', '花呗', '借呗', '微粒贷', '退改签', '杀猪盘', '网恋', '博彩', '虚拟币', 'usdt', '佣金', '返利', '垫付', '误开通'];
 
 export function isPreventionNotice(input: NormalizedInput): boolean {
   if (input.urls.length) return false;
@@ -26,7 +26,8 @@ export function isRoutineNotice(input: NormalizedInput): boolean {
 export function computeRuleScore(input: NormalizedInput): number {
   // 先做谐音/拆字归一化，让「身 份 证」「点☆击☆领☆取」「理才」也能命中规则词
   if (isPreventionNotice(input) || isRoutineNotice(input)) return 0;
-  const text = normalizeText(input.raw);
+  // 归一化后统一转小写，让 ASCII 关键词（usdt 等）不区分大小写命中；中文无大小写不受影响
+  const text = normalizeText(input.raw).toLowerCase();
   let score = 0;
   if (STRONG_RISK.some((k) => text.includes(k))) score += 0.5; // 索要敏感信息 = 强信号
   if (MEDIUM_RISK.some((k) => text.includes(k))) score += 0.3; // 常见诈骗话术

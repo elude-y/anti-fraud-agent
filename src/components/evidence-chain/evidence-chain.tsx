@@ -37,6 +37,7 @@ const nodeIcons = {
   confidence: Gauge,
   sandbox: Cube,
   synthesis: Brain,
+  reflection: ShieldCheck,
   conclusion: ShieldCheck,
 };
 
