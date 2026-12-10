@@ -6,10 +6,14 @@ import {
   GlobeHemisphereEast,
   Lightning,
   ShieldCheck,
+  Target,
   TrendUp,
   WarningCircle,
 } from "@phosphor-icons/react/dist/ssr";
 import AppHeader from "@/components/app-header";
+import FeedbackPool from "@/components/feedback-pool";
+import benchmarkResult from "@/lib/eval/benchmark-result.json";
+import ablationResult from "@/lib/eval/ablation-result.json";
 import { categoryStats, trendData } from "@/lib/demo-data";
 import styles from "@/app/workspace.module.css";
 
@@ -31,16 +35,16 @@ export default function InsightsPage() {
           <div>
             <span className={styles.kicker}><ChartBar size={16} weight="fill" />THREAT INSIGHTS</span>
             <h1>研判数据洞察</h1>
-            <p>本页为演示数据（非真实统计），仅用于展示页面布局。真实识别效果请以消融实验为准：运行 npx tsx scripts/ablation.ts 得到 200 条样本的准确率、漏报、误报与平均耗时。</p>
+            <p>下方「评测基准」与「消融实验」为 250 条留出集上的真实评测结果，可用 npx tsx scripts/benchmark.ts 与 npx tsx scripts/eval-ablation.ts 复现；趋势与分布卡片仍为演示数据。</p>
           </div>
-          <div className={styles.headingMeta}><span className={styles.liveBadge}>演示数据 · 非真实统计</span></div>
+          <div className={styles.headingMeta}><span className={styles.liveBadge}>评测结果 · 可复现</span></div>
         </header>
 
         <section className={styles.statsGrid} aria-label="平台核心指标">
-          <article className={styles.statCard}><span className={styles.statIcon}><Database size={25} weight="duotone" /></span><div><strong>200</strong><small>评测样本量（真实）</small></div></article>
-          <article className={styles.statCard}><span className={styles.statIcon}><ShieldCheck size={25} weight="duotone" /></span><div><strong>见消融</strong><small>识别准确率（实测）</small></div></article>
-          <article className={styles.statCard}><span className={styles.statIcon}><Lightning size={25} weight="duotone" /></span><div><strong>见消融</strong><small>平均耗时（实测）</small></div></article>
-          <article className={styles.statCard}><span className={styles.statIcon}><Clock size={25} weight="duotone" /></span><div><strong>99.94%</strong><small>演示链路可用率</small></div></article>
+          <article className={styles.statCard}><span className={styles.statIcon}><Database size={25} weight="duotone" /></span><div><strong>{benchmarkResult.dataset.total}</strong><small>留出集样本量</small></div></article>
+          <article className={styles.statCard}><span className={styles.statIcon}><ShieldCheck size={25} weight="duotone" /></span><div><strong>{(benchmarkResult.overall.f1 * 100).toFixed(1)}%</strong><small>风险识别 F1</small></div></article>
+          <article className={styles.statCard}><span className={styles.statIcon}><Lightning size={25} weight="duotone" /></span><div><strong>{benchmarkResult.latency.p50} ms</strong><small>研判时延 P50</small></div></article>
+          <article className={styles.statCard}><span className={styles.statIcon}><Clock size={25} weight="duotone" /></span><div><strong>{(benchmarkResult.refusalRate * 100).toFixed(1)}%</strong><small>拒答率（转人工）</small></div></article>
         </section>
 
         <div className={styles.dashboardGrid}>
@@ -66,6 +70,123 @@ export default function InsightsPage() {
             </div>
           </section>
         </div>
+
+
+        <section className={`${styles.panel} ${styles.sectionGap}`} aria-label="评测基准结果">
+          <div className={styles.panelHeader}>
+            <div className={styles.panelIconTitle}>
+              <span><Target size={21} /></span>
+              <div><h2>评测基准（250 条留出集）</h2><p>风险 vs 非风险二分类，按分组拆分；单类分组 P/R 无定义，记 N/A</p></div>
+            </div>
+            <span className={styles.softBadge}>F1 {(benchmarkResult.overall.f1 * 100).toFixed(1)}%</span>
+          </div>
+          <table className={styles.evalTable}>
+            <thead>
+              <tr><th>分组</th><th>样本</th><th>正例</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+            </thead>
+            <tbody>
+              {benchmarkResult.perGroup.map((group) => (
+                <tr key={group.group}>
+                  <td>{group.group}</td>
+                  <td>{group.size}</td>
+                  <td>{group.positives}</td>
+                  <td>{group.positives === 0 ? "N/A" : `${(group.precision * 100).toFixed(1)}%`}</td>
+                  <td>{group.positives === 0 ? "N/A" : `${(group.recall * 100).toFixed(1)}%`}</td>
+                  <td>{group.positives === 0 ? "N/A" : `${(group.f1 * 100).toFixed(1)}%`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className={styles.evalNote}>
+            总体：TP {benchmarkResult.overall.tp} / FP {benchmarkResult.overall.fp} / TN {benchmarkResult.overall.tn} / FN{" "}
+            {benchmarkResult.overall.fn}；时延 P50 {benchmarkResult.latency.p50}ms、P95 {benchmarkResult.latency.p95}ms。
+          </p>
+        </section>
+
+        <div className={styles.dashboardGrid}>
+          <section className={styles.panel}>
+            <div className={styles.panelHeader}>
+              <div className={styles.panelIconTitle}>
+                <span><ChartBar size={21} /></span>
+                <div><h2>保形校准曲线</h2><p>覆盖率越高，阈值越低，漏报更少、误报更多</p></div>
+              </div>
+              <span className={styles.softBadge}>95% 覆盖率</span>
+            </div>
+            <table className={styles.evalTable}>
+              <thead><tr><th>目标覆盖率</th><th>风险阈值</th><th>漏报率</th><th>误报率</th></tr></thead>
+              <tbody>
+                {benchmarkResult.calibration.curve.map((point) => (
+                  <tr key={point.coverage}>
+                    <td>{(point.coverage * 100).toFixed(0)}%</td>
+                    <td>{point.threshold}</td>
+                    <td>{(point.errorRate * 100).toFixed(1)}%</td>
+                    <td>{(point.falsePositiveRate * 100).toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className={styles.evalNote}>
+              95% 覆盖率下：风险阈值 {benchmarkResult.calibration.thresholds.riskThreshold}，弃权线{" "}
+              {benchmarkResult.calibration.thresholds.abstainBelow}，错误率 {(benchmarkResult.calibration.thresholds.errorRate * 100).toFixed(1)}%。
+            </p>
+          </section>
+
+          <section className={styles.panel}>
+            <div className={styles.panelHeader}>
+              <div className={styles.panelIconTitle}>
+                <span><TrendUp size={21} /></span>
+                <div><h2>消融实验（四组对照）</h2><p>证明每个环节的增量价值</p></div>
+              </div>
+              <span className={styles.softBadge}>同一留出集</span>
+            </div>
+            <table className={styles.evalTable}>
+              <thead><tr><th>配置</th><th>P</th><th>R</th><th>F1</th><th>拒答</th></tr></thead>
+              <tbody>
+                {ablationResult.configs.map((config) => (
+                  <tr key={config.id}>
+                    <td>{config.id} {config.name}</td>
+                    <td>{(config.precision * 100).toFixed(1)}%</td>
+                    <td>{(config.recall * 100).toFixed(1)}%</td>
+                    <td>{(config.f1 * 100).toFixed(1)}%</td>
+                    <td>{(config.refusalRate * 100).toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className={styles.evalNote}>
+              平均单条耗时 {ablationResult.avgLatencyMs}ms。拒答比例即「转人工复核」的样本占比，覆盖率 = 1 − 拒答率。
+            </p>
+          </section>
+        </div>
+
+        <section className={`${styles.panel} ${styles.sectionGap}`} aria-label="混淆矩阵">
+          <div className={styles.panelHeader}>
+            <div className={styles.panelIconTitle}>
+              <span><ShieldCheck size={21} /></span>
+              <div><h2>五级混淆矩阵</h2><p>行=真实标签，列=模型判定，对角线之外即误判</p></div>
+            </div>
+          </div>
+          <table className={styles.evalTable}>
+            <thead>
+              <tr>
+                <th>真实 \ 预测</th>
+                {["安全", "待核验", "可疑", "高危", "诈骗"].map((level) => <th key={level}>{level}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {["安全", "待核验", "可疑", "高危", "诈骗"].map((label) => (
+                <tr key={label}>
+                  <td>{label}</td>
+                  {["安全", "待核验", "可疑", "高危", "诈骗"].map((level) => (
+                    <td key={level}>{(benchmarkResult.confusionMatrix as Record<string, Record<string, number>>)[label][level]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <FeedbackPool />
 
         <section className={`${styles.panel} ${styles.sectionGap}`}>
           <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><GlobeHemisphereEast size={21} /></span><div><h2>威胁情报概览</h2><p>沙箱与 IOC 检测产生的主要风险信号</p></div></div><span className={styles.softBadge}>多源聚合</span></div>

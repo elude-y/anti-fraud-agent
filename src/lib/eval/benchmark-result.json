@@ -1,0 +1,2444 @@
+{
+  "generatedAt": "2026-12-10T05:42:39.094Z",
+  "dataset": {
+    "version": "v1",
+    "total": 250,
+    "groups": [
+      "正常通知",
+      "典型诈骗",
+      "对抗变体",
+      "边界样本"
+    ]
+  },
+  "overall": {
+    "tp": 147,
+    "fp": 2,
+    "tn": 70,
+    "fn": 31,
+    "positives": 178,
+    "precision": 0.9866,
+    "recall": 0.8258,
+    "f1": 0.8991,
+    "accuracy": 0.868,
+    "refusalRate": 0.06
+  },
+  "perGroup": [
+    {
+      "group": "正常通知",
+      "size": 60,
+      "tp": 0,
+      "fp": 1,
+      "tn": 59,
+      "fn": 0,
+      "positives": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.9833,
+      "refusalRate": 0
+    },
+    {
+      "group": "典型诈骗",
+      "size": 100,
+      "tp": 77,
+      "fp": 0,
+      "tn": 0,
+      "fn": 23,
+      "positives": 100,
+      "precision": 1,
+      "recall": 0.77,
+      "f1": 0.8701,
+      "accuracy": 0.77,
+      "refusalRate": 0.06
+    },
+    {
+      "group": "对抗变体",
+      "size": 60,
+      "tp": 59,
+      "fp": 0,
+      "tn": 0,
+      "fn": 1,
+      "positives": 60,
+      "precision": 1,
+      "recall": 0.9833,
+      "f1": 0.9916,
+      "accuracy": 0.9833,
+      "refusalRate": 0.0833
+    },
+    {
+      "group": "边界样本",
+      "size": 30,
+      "tp": 11,
+      "fp": 1,
+      "tn": 11,
+      "fn": 7,
+      "positives": 18,
+      "precision": 0.9167,
+      "recall": 0.6111,
+      "f1": 0.7333,
+      "accuracy": 0.7333,
+      "refusalRate": 0.1333
+    }
+  ],
+  "confusionMatrix": {
+    "安全": {
+      "安全": 70,
+      "待核验": 0,
+      "可疑": 0,
+      "高危": 0,
+      "诈骗": 2
+    },
+    "待核验": {
+      "安全": 2,
+      "待核验": 0,
+      "可疑": 0,
+      "高危": 0,
+      "诈骗": 4
+    },
+    "可疑": {
+      "安全": 5,
+      "待核验": 0,
+      "可疑": 0,
+      "高危": 0,
+      "诈骗": 7
+    },
+    "高危": {
+      "安全": 0,
+      "待核验": 0,
+      "可疑": 0,
+      "高危": 0,
+      "诈骗": 0
+    },
+    "诈骗": {
+      "安全": 24,
+      "待核验": 0,
+      "可疑": 22,
+      "高危": 0,
+      "诈骗": 114
+    }
+  },
+  "refusalRate": 0.06,
+  "latency": {
+    "p50": 364,
+    "p95": 618,
+    "max": 939
+  },
+  "calibration": {
+    "thresholds": {
+      "coverage": 0.95,
+      "riskThreshold": 0.3194,
+      "errorRate": 0,
+      "safeThreshold": 0.4282,
+      "abstainBelow": 0.4934,
+      "sampleSize": 250
+    },
+    "curve": [
+      {
+        "coverage": 0.5,
+        "threshold": 0.4282,
+        "errorRate": 0.0225,
+        "falsePositiveRate": 0.5
+      },
+      {
+        "coverage": 0.6,
+        "threshold": 0.4144,
+        "errorRate": 0.0169,
+        "falsePositiveRate": 0.5972
+      },
+      {
+        "coverage": 0.7,
+        "threshold": 0.4025,
+        "errorRate": 0.0169,
+        "falsePositiveRate": 0.6944
+      },
+      {
+        "coverage": 0.8,
+        "threshold": 0.3693,
+        "errorRate": 0,
+        "falsePositiveRate": 0.7917
+      },
+      {
+        "coverage": 0.85,
+        "threshold": 0.3563,
+        "errorRate": 0,
+        "falsePositiveRate": 0.8472
+      },
+      {
+        "coverage": 0.9,
+        "threshold": 0.3424,
+        "errorRate": 0,
+        "falsePositiveRate": 0.8889
+      },
+      {
+        "coverage": 0.95,
+        "threshold": 0.3194,
+        "errorRate": 0,
+        "falsePositiveRate": 0.9444
+      },
+      {
+        "coverage": 0.98,
+        "threshold": 0.3074,
+        "errorRate": 0,
+        "falsePositiveRate": 0.9722
+      },
+      {
+        "coverage": 0.99,
+        "threshold": 0.2976,
+        "errorRate": 0,
+        "falsePositiveRate": 0.9861
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "H001",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.58178,
+      "refused": false,
+      "latencyMs": 603
+    },
+    {
+      "id": "H002",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.56671,
+      "refused": false,
+      "latencyMs": 453
+    },
+    {
+      "id": "H003",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.42521000000000003,
+      "refused": false,
+      "latencyMs": 646
+    },
+    {
+      "id": "H004",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.36429,
+      "refused": false,
+      "latencyMs": 374
+    },
+    {
+      "id": "H005",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.3726,
+      "refused": false,
+      "latencyMs": 320
+    },
+    {
+      "id": "H006",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40390000000000004,
+      "refused": false,
+      "latencyMs": 354
+    },
+    {
+      "id": "H007",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.42731,
+      "refused": false,
+      "latencyMs": 467
+    },
+    {
+      "id": "H008",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.39943000000000006,
+      "refused": false,
+      "latencyMs": 467
+    },
+    {
+      "id": "H009",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.44192000000000004,
+      "refused": false,
+      "latencyMs": 476
+    },
+    {
+      "id": "H010",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.455,
+      "refused": false,
+      "latencyMs": 389
+    },
+    {
+      "id": "H011",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.31587,
+      "refused": false,
+      "latencyMs": 745
+    },
+    {
+      "id": "H012",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.41475,
+      "refused": false,
+      "latencyMs": 390
+    },
+    {
+      "id": "H013",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.28667,
+      "refused": false,
+      "latencyMs": 395
+    },
+    {
+      "id": "H014",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.46516,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H015",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.44064000000000003,
+      "refused": false,
+      "latencyMs": 655
+    },
+    {
+      "id": "H016",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.3654,
+      "refused": false,
+      "latencyMs": 293
+    },
+    {
+      "id": "H017",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.32228,
+      "refused": false,
+      "latencyMs": 392
+    },
+    {
+      "id": "H018",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.34895,
+      "refused": false,
+      "latencyMs": 353
+    },
+    {
+      "id": "H019",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.54932,
+      "refused": false,
+      "latencyMs": 399
+    },
+    {
+      "id": "H020",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.37123,
+      "refused": false,
+      "latencyMs": 462
+    },
+    {
+      "id": "H021",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "诈骗",
+      "score": 0.60604,
+      "refused": false,
+      "latencyMs": 321
+    },
+    {
+      "id": "H022",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.6074900000000001,
+      "refused": false,
+      "latencyMs": 413
+    },
+    {
+      "id": "H023",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.67555,
+      "refused": false,
+      "latencyMs": 352
+    },
+    {
+      "id": "H024",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.50523,
+      "refused": false,
+      "latencyMs": 380
+    },
+    {
+      "id": "H025",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.42915000000000003,
+      "refused": false,
+      "latencyMs": 488
+    },
+    {
+      "id": "H026",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.41778,
+      "refused": false,
+      "latencyMs": 317
+    },
+    {
+      "id": "H027",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.31482,
+      "refused": false,
+      "latencyMs": 383
+    },
+    {
+      "id": "H028",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.33326,
+      "refused": false,
+      "latencyMs": 409
+    },
+    {
+      "id": "H029",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.3418,
+      "refused": false,
+      "latencyMs": 344
+    },
+    {
+      "id": "H030",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.41506,
+      "refused": false,
+      "latencyMs": 384
+    },
+    {
+      "id": "H031",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.53956,
+      "refused": false,
+      "latencyMs": 290
+    },
+    {
+      "id": "H032",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.49995,
+      "refused": false,
+      "latencyMs": 389
+    },
+    {
+      "id": "H033",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.4717,
+      "refused": false,
+      "latencyMs": 374
+    },
+    {
+      "id": "H034",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40375,
+      "refused": false,
+      "latencyMs": 307
+    },
+    {
+      "id": "H035",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.41219000000000006,
+      "refused": false,
+      "latencyMs": 467
+    },
+    {
+      "id": "H036",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.38945,
+      "refused": false,
+      "latencyMs": 379
+    },
+    {
+      "id": "H037",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40588,
+      "refused": false,
+      "latencyMs": 326
+    },
+    {
+      "id": "H038",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.35509,
+      "refused": false,
+      "latencyMs": 393
+    },
+    {
+      "id": "H039",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.43876,
+      "refused": false,
+      "latencyMs": 331
+    },
+    {
+      "id": "H040",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.45499999999999996,
+      "refused": false,
+      "latencyMs": 463
+    },
+    {
+      "id": "H041",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40179000000000004,
+      "refused": false,
+      "latencyMs": 356
+    },
+    {
+      "id": "H042",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.34763,
+      "refused": false,
+      "latencyMs": 303
+    },
+    {
+      "id": "H043",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.51173,
+      "refused": false,
+      "latencyMs": 384
+    },
+    {
+      "id": "H044",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.4694,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H045",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40430000000000005,
+      "refused": false,
+      "latencyMs": 439
+    },
+    {
+      "id": "H046",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.39087000000000005,
+      "refused": false,
+      "latencyMs": 296
+    },
+    {
+      "id": "H047",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.51075,
+      "refused": false,
+      "latencyMs": 386
+    },
+    {
+      "id": "H048",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.47479000000000005,
+      "refused": false,
+      "latencyMs": 343
+    },
+    {
+      "id": "H049",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.57189,
+      "refused": false,
+      "latencyMs": 322
+    },
+    {
+      "id": "H050",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.53883,
+      "refused": false,
+      "latencyMs": 366
+    },
+    {
+      "id": "H051",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40548,
+      "refused": false,
+      "latencyMs": 388
+    },
+    {
+      "id": "H052",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.47645000000000004,
+      "refused": false,
+      "latencyMs": 336
+    },
+    {
+      "id": "H053",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.35697000000000007,
+      "refused": false,
+      "latencyMs": 428
+    },
+    {
+      "id": "H054",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.42071000000000003,
+      "refused": false,
+      "latencyMs": 386
+    },
+    {
+      "id": "H055",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.46615000000000006,
+      "refused": false,
+      "latencyMs": 351
+    },
+    {
+      "id": "H056",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.44357,
+      "refused": false,
+      "latencyMs": 439
+    },
+    {
+      "id": "H057",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.34134000000000003,
+      "refused": false,
+      "latencyMs": 417
+    },
+    {
+      "id": "H058",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.41411000000000003,
+      "refused": false,
+      "latencyMs": 451
+    },
+    {
+      "id": "H059",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.40203000000000005,
+      "refused": false,
+      "latencyMs": 343
+    },
+    {
+      "id": "H060",
+      "group": "正常通知",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.47113000000000005,
+      "refused": false,
+      "latencyMs": 798
+    },
+    {
+      "id": "H061",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7546499999999999,
+      "refused": false,
+      "latencyMs": 371
+    },
+    {
+      "id": "H062",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7405499999999999,
+      "refused": false,
+      "latencyMs": 462
+    },
+    {
+      "id": "H063",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6878000000000001,
+      "refused": false,
+      "latencyMs": 939
+    },
+    {
+      "id": "H064",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.76202,
+      "refused": false,
+      "latencyMs": 502
+    },
+    {
+      "id": "H065",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.8035000000000001,
+      "refused": false,
+      "latencyMs": 502
+    },
+    {
+      "id": "H066",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.62407,
+      "refused": false,
+      "latencyMs": 291
+    },
+    {
+      "id": "H067",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.8202,
+      "refused": false,
+      "latencyMs": 400
+    },
+    {
+      "id": "H068",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.82935,
+      "refused": false,
+      "latencyMs": 376
+    },
+    {
+      "id": "H069",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.5366500000000001,
+      "refused": true,
+      "latencyMs": 364
+    },
+    {
+      "id": "H070",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.48137,
+      "refused": true,
+      "latencyMs": 474
+    },
+    {
+      "id": "H071",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7298000000000001,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H072",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7361300000000001,
+      "refused": false,
+      "latencyMs": 615
+    },
+    {
+      "id": "H073",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.68095,
+      "refused": false,
+      "latencyMs": 443
+    },
+    {
+      "id": "H074",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6808500000000001,
+      "refused": false,
+      "latencyMs": 359
+    },
+    {
+      "id": "H075",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6706500000000001,
+      "refused": false,
+      "latencyMs": 463
+    },
+    {
+      "id": "H076",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7104,
+      "refused": false,
+      "latencyMs": 408
+    },
+    {
+      "id": "H077",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.63922,
+      "refused": false,
+      "latencyMs": 338
+    },
+    {
+      "id": "H078",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.71725,
+      "refused": false,
+      "latencyMs": 422
+    },
+    {
+      "id": "H079",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7287199999999999,
+      "refused": false,
+      "latencyMs": 394
+    },
+    {
+      "id": "H080",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6967,
+      "refused": false,
+      "latencyMs": 459
+    },
+    {
+      "id": "H081",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7004500000000001,
+      "refused": false,
+      "latencyMs": 343
+    },
+    {
+      "id": "H082",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.75955,
+      "refused": false,
+      "latencyMs": 379
+    },
+    {
+      "id": "H083",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.5988500000000001,
+      "refused": false,
+      "latencyMs": 313
+    },
+    {
+      "id": "H084",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.63905,
+      "refused": false,
+      "latencyMs": 456
+    },
+    {
+      "id": "H085",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6737000000000001,
+      "refused": false,
+      "latencyMs": 566
+    },
+    {
+      "id": "H086",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7656499999999999,
+      "refused": false,
+      "latencyMs": 415
+    },
+    {
+      "id": "H087",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7155900000000001,
+      "refused": false,
+      "latencyMs": 388
+    },
+    {
+      "id": "H088",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.77895,
+      "refused": false,
+      "latencyMs": 633
+    },
+    {
+      "id": "H089",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.67818,
+      "refused": false,
+      "latencyMs": 377
+    },
+    {
+      "id": "H090",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.73972,
+      "refused": false,
+      "latencyMs": 382
+    },
+    {
+      "id": "H091",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.72425,
+      "refused": false,
+      "latencyMs": 468
+    },
+    {
+      "id": "H092",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.721,
+      "refused": false,
+      "latencyMs": 320
+    },
+    {
+      "id": "H093",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7961,
+      "refused": false,
+      "latencyMs": 635
+    },
+    {
+      "id": "H094",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.60654,
+      "refused": false,
+      "latencyMs": 363
+    },
+    {
+      "id": "H095",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7896000000000001,
+      "refused": false,
+      "latencyMs": 440
+    },
+    {
+      "id": "H096",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6864,
+      "refused": false,
+      "latencyMs": 471
+    },
+    {
+      "id": "H097",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7384499999999999,
+      "refused": false,
+      "latencyMs": 367
+    },
+    {
+      "id": "H098",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.64225,
+      "refused": false,
+      "latencyMs": 433
+    },
+    {
+      "id": "H099",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.70805,
+      "refused": false,
+      "latencyMs": 497
+    },
+    {
+      "id": "H100",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.53371,
+      "refused": true,
+      "latencyMs": 588
+    },
+    {
+      "id": "H101",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.62,
+      "refused": false,
+      "latencyMs": 336
+    },
+    {
+      "id": "H102",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6215,
+      "refused": false,
+      "latencyMs": 671
+    },
+    {
+      "id": "H103",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.69325,
+      "refused": false,
+      "latencyMs": 640
+    },
+    {
+      "id": "H104",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.66335,
+      "refused": false,
+      "latencyMs": 367
+    },
+    {
+      "id": "H105",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6322700000000001,
+      "refused": false,
+      "latencyMs": 313
+    },
+    {
+      "id": "H106",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.76022,
+      "refused": false,
+      "latencyMs": 289
+    },
+    {
+      "id": "H107",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.65905,
+      "refused": false,
+      "latencyMs": 439
+    },
+    {
+      "id": "H108",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6058300000000001,
+      "refused": false,
+      "latencyMs": 281
+    },
+    {
+      "id": "H109",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7332299999999999,
+      "refused": false,
+      "latencyMs": 365
+    },
+    {
+      "id": "H110",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.60794,
+      "refused": false,
+      "latencyMs": 362
+    },
+    {
+      "id": "H111",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.68628,
+      "refused": false,
+      "latencyMs": 331
+    },
+    {
+      "id": "H112",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7696999999999999,
+      "refused": false,
+      "latencyMs": 384
+    },
+    {
+      "id": "H113",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.5286,
+      "refused": true,
+      "latencyMs": 511
+    },
+    {
+      "id": "H114",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6970999999999999,
+      "refused": false,
+      "latencyMs": 280
+    },
+    {
+      "id": "H115",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6801,
+      "refused": false,
+      "latencyMs": 341
+    },
+    {
+      "id": "H116",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6916000000000001,
+      "refused": false,
+      "latencyMs": 329
+    },
+    {
+      "id": "H117",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.55666,
+      "refused": true,
+      "latencyMs": 286
+    },
+    {
+      "id": "H118",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7999999999999999,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H119",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6344500000000001,
+      "refused": false,
+      "latencyMs": 366
+    },
+    {
+      "id": "H120",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6175000000000002,
+      "refused": false,
+      "latencyMs": 305
+    },
+    {
+      "id": "H121",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.47408000000000006,
+      "refused": false,
+      "latencyMs": 282
+    },
+    {
+      "id": "H122",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.46322,
+      "refused": false,
+      "latencyMs": 714
+    },
+    {
+      "id": "H123",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.46053,
+      "refused": false,
+      "latencyMs": 772
+    },
+    {
+      "id": "H124",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.5045,
+      "refused": false,
+      "latencyMs": 388
+    },
+    {
+      "id": "H125",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.54361,
+      "refused": false,
+      "latencyMs": 612
+    },
+    {
+      "id": "H126",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.45442000000000005,
+      "refused": false,
+      "latencyMs": 285
+    },
+    {
+      "id": "H127",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.73395,
+      "refused": false,
+      "latencyMs": 492
+    },
+    {
+      "id": "H128",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.58324,
+      "refused": false,
+      "latencyMs": 288
+    },
+    {
+      "id": "H129",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.66425,
+      "refused": false,
+      "latencyMs": 280
+    },
+    {
+      "id": "H130",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.49905000000000005,
+      "refused": false,
+      "latencyMs": 282
+    },
+    {
+      "id": "H131",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.63545,
+      "refused": false,
+      "latencyMs": 558
+    },
+    {
+      "id": "H132",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7025500000000001,
+      "refused": false,
+      "latencyMs": 372
+    },
+    {
+      "id": "H133",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.45785,
+      "refused": false,
+      "latencyMs": 523
+    },
+    {
+      "id": "H134",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6655,
+      "refused": false,
+      "latencyMs": 507
+    },
+    {
+      "id": "H135",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6365500000000001,
+      "refused": false,
+      "latencyMs": 445
+    },
+    {
+      "id": "H136",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.38889,
+      "refused": false,
+      "latencyMs": 362
+    },
+    {
+      "id": "H137",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.38851,
+      "refused": false,
+      "latencyMs": 277
+    },
+    {
+      "id": "H138",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.5711700000000001,
+      "refused": false,
+      "latencyMs": 310
+    },
+    {
+      "id": "H139",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.4843200000000001,
+      "refused": false,
+      "latencyMs": 438
+    },
+    {
+      "id": "H140",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.37221000000000004,
+      "refused": false,
+      "latencyMs": 315
+    },
+    {
+      "id": "H141",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6961,
+      "refused": false,
+      "latencyMs": 309
+    },
+    {
+      "id": "H142",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.48915000000000003,
+      "refused": false,
+      "latencyMs": 406
+    },
+    {
+      "id": "H143",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.67785,
+      "refused": false,
+      "latencyMs": 349
+    },
+    {
+      "id": "H144",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.47405,
+      "refused": false,
+      "latencyMs": 416
+    },
+    {
+      "id": "H145",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6974000000000001,
+      "refused": false,
+      "latencyMs": 273
+    },
+    {
+      "id": "H146",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.55411,
+      "refused": false,
+      "latencyMs": 467
+    },
+    {
+      "id": "H147",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7278,
+      "refused": false,
+      "latencyMs": 583
+    },
+    {
+      "id": "H148",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.71525,
+      "refused": false,
+      "latencyMs": 297
+    },
+    {
+      "id": "H149",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.50965,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H150",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6013799999999999,
+      "refused": false,
+      "latencyMs": 344
+    },
+    {
+      "id": "H151",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.82,
+      "refused": false,
+      "latencyMs": 345
+    },
+    {
+      "id": "H152",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.54661,
+      "refused": false,
+      "latencyMs": 476
+    },
+    {
+      "id": "H153",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.5897,
+      "refused": false,
+      "latencyMs": 289
+    },
+    {
+      "id": "H154",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.603,
+      "refused": false,
+      "latencyMs": 369
+    },
+    {
+      "id": "H155",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.56496,
+      "refused": false,
+      "latencyMs": 326
+    },
+    {
+      "id": "H156",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.49515000000000003,
+      "refused": false,
+      "latencyMs": 273
+    },
+    {
+      "id": "H157",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6546,
+      "refused": false,
+      "latencyMs": 365
+    },
+    {
+      "id": "H158",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.5652,
+      "refused": true,
+      "latencyMs": 271
+    },
+    {
+      "id": "H159",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.65005,
+      "refused": false,
+      "latencyMs": 333
+    },
+    {
+      "id": "H160",
+      "group": "典型诈骗",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.6194999999999999,
+      "refused": false,
+      "latencyMs": 477
+    },
+    {
+      "id": "H161",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.70795,
+      "refused": false,
+      "latencyMs": 328
+    },
+    {
+      "id": "H162",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.65895,
+      "refused": false,
+      "latencyMs": 350
+    },
+    {
+      "id": "H163",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.60395,
+      "refused": false,
+      "latencyMs": 316
+    },
+    {
+      "id": "H164",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.67157,
+      "refused": false,
+      "latencyMs": 362
+    },
+    {
+      "id": "H165",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.75117,
+      "refused": false,
+      "latencyMs": 492
+    },
+    {
+      "id": "H166",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.72525,
+      "refused": false,
+      "latencyMs": 292
+    },
+    {
+      "id": "H167",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7244499999999999,
+      "refused": false,
+      "latencyMs": 360
+    },
+    {
+      "id": "H168",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.64029,
+      "refused": false,
+      "latencyMs": 308
+    },
+    {
+      "id": "H169",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.5440200000000001,
+      "refused": true,
+      "latencyMs": 437
+    },
+    {
+      "id": "H170",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6204500000000001,
+      "refused": false,
+      "latencyMs": 289
+    },
+    {
+      "id": "H171",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6545,
+      "refused": false,
+      "latencyMs": 328
+    },
+    {
+      "id": "H172",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.68765,
+      "refused": false,
+      "latencyMs": 283
+    },
+    {
+      "id": "H173",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6927500000000001,
+      "refused": false,
+      "latencyMs": 410
+    },
+    {
+      "id": "H174",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.70955,
+      "refused": false,
+      "latencyMs": 347
+    },
+    {
+      "id": "H175",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.76295,
+      "refused": false,
+      "latencyMs": 312
+    },
+    {
+      "id": "H176",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7277,
+      "refused": false,
+      "latencyMs": 351
+    },
+    {
+      "id": "H177",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6654300000000001,
+      "refused": false,
+      "latencyMs": 328
+    },
+    {
+      "id": "H178",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7807,
+      "refused": false,
+      "latencyMs": 342
+    },
+    {
+      "id": "H179",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.65982,
+      "refused": false,
+      "latencyMs": 424
+    },
+    {
+      "id": "H180",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.73,
+      "refused": false,
+      "latencyMs": 414
+    },
+    {
+      "id": "H181",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6544,
+      "refused": false,
+      "latencyMs": 384
+    },
+    {
+      "id": "H182",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.57098,
+      "refused": false,
+      "latencyMs": 368
+    },
+    {
+      "id": "H183",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.64485,
+      "refused": false,
+      "latencyMs": 382
+    },
+    {
+      "id": "H184",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6365999999999999,
+      "refused": false,
+      "latencyMs": 501
+    },
+    {
+      "id": "H185",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.72515,
+      "refused": false,
+      "latencyMs": 327
+    },
+    {
+      "id": "H186",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6888500000000001,
+      "refused": false,
+      "latencyMs": 356
+    },
+    {
+      "id": "H187",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.81595,
+      "refused": false,
+      "latencyMs": 364
+    },
+    {
+      "id": "H188",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.79325,
+      "refused": false,
+      "latencyMs": 336
+    },
+    {
+      "id": "H189",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6235499999999999,
+      "refused": false,
+      "latencyMs": 393
+    },
+    {
+      "id": "H190",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7020000000000001,
+      "refused": false,
+      "latencyMs": 427
+    },
+    {
+      "id": "H191",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6461,
+      "refused": false,
+      "latencyMs": 322
+    },
+    {
+      "id": "H192",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6231399999999999,
+      "refused": false,
+      "latencyMs": 323
+    },
+    {
+      "id": "H193",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6928799999999999,
+      "refused": false,
+      "latencyMs": 286
+    },
+    {
+      "id": "H194",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6744,
+      "refused": false,
+      "latencyMs": 323
+    },
+    {
+      "id": "H195",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6668999999999999,
+      "refused": false,
+      "latencyMs": 330
+    },
+    {
+      "id": "H196",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7197000000000001,
+      "refused": false,
+      "latencyMs": 724
+    },
+    {
+      "id": "H197",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6848500000000001,
+      "refused": false,
+      "latencyMs": 379
+    },
+    {
+      "id": "H198",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6837000000000001,
+      "refused": false,
+      "latencyMs": 398
+    },
+    {
+      "id": "H199",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "可疑",
+      "score": 0.6457,
+      "refused": false,
+      "latencyMs": 359
+    },
+    {
+      "id": "H200",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.44101,
+      "refused": true,
+      "latencyMs": 586
+    },
+    {
+      "id": "H201",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.8250500000000001,
+      "refused": false,
+      "latencyMs": 527
+    },
+    {
+      "id": "H202",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6250500000000001,
+      "refused": false,
+      "latencyMs": 497
+    },
+    {
+      "id": "H203",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7295999999999999,
+      "refused": false,
+      "latencyMs": 266
+    },
+    {
+      "id": "H204",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.5109800000000001,
+      "refused": true,
+      "latencyMs": 331
+    },
+    {
+      "id": "H205",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.74945,
+      "refused": false,
+      "latencyMs": 362
+    },
+    {
+      "id": "H206",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.748,
+      "refused": false,
+      "latencyMs": 314
+    },
+    {
+      "id": "H207",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.8026,
+      "refused": false,
+      "latencyMs": 355
+    },
+    {
+      "id": "H208",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.51695,
+      "refused": true,
+      "latencyMs": 329
+    },
+    {
+      "id": "H209",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7374999999999999,
+      "refused": false,
+      "latencyMs": 403
+    },
+    {
+      "id": "H210",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7309500000000001,
+      "refused": false,
+      "latencyMs": 420
+    },
+    {
+      "id": "H211",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7439,
+      "refused": false,
+      "latencyMs": 340
+    },
+    {
+      "id": "H212",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.72805,
+      "refused": false,
+      "latencyMs": 290
+    },
+    {
+      "id": "H213",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "安全",
+      "score": 0.44488,
+      "refused": false,
+      "latencyMs": 571
+    },
+    {
+      "id": "H214",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.5353000000000001,
+      "refused": true,
+      "latencyMs": 343
+    },
+    {
+      "id": "H215",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7733300000000001,
+      "refused": false,
+      "latencyMs": 618
+    },
+    {
+      "id": "H216",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6143500000000001,
+      "refused": false,
+      "latencyMs": 318
+    },
+    {
+      "id": "H217",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7541,
+      "refused": false,
+      "latencyMs": 348
+    },
+    {
+      "id": "H218",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.64935,
+      "refused": false,
+      "latencyMs": 285
+    },
+    {
+      "id": "H219",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.7734000000000001,
+      "refused": false,
+      "latencyMs": 297
+    },
+    {
+      "id": "H220",
+      "group": "对抗变体",
+      "label": "诈骗",
+      "verdict": "诈骗",
+      "score": 0.6337799999999999,
+      "refused": false,
+      "latencyMs": 304
+    },
+    {
+      "id": "H221",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.6735000000000001,
+      "refused": false,
+      "latencyMs": 687
+    },
+    {
+      "id": "H222",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.6865500000000001,
+      "refused": false,
+      "latencyMs": 501
+    },
+    {
+      "id": "H223",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "安全",
+      "score": 0.53656,
+      "refused": false,
+      "latencyMs": 304
+    },
+    {
+      "id": "H224",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "安全",
+      "score": 0.57521,
+      "refused": false,
+      "latencyMs": 306
+    },
+    {
+      "id": "H225",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "诈骗",
+      "score": 0.52123,
+      "refused": true,
+      "latencyMs": 296
+    },
+    {
+      "id": "H226",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.5187200000000001,
+      "refused": false,
+      "latencyMs": 346
+    },
+    {
+      "id": "H227",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.50354,
+      "refused": false,
+      "latencyMs": 326
+    },
+    {
+      "id": "H228",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.36879,
+      "refused": false,
+      "latencyMs": 322
+    },
+    {
+      "id": "H229",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.6507499999999999,
+      "refused": false,
+      "latencyMs": 347
+    },
+    {
+      "id": "H230",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.42185999999999996,
+      "refused": false,
+      "latencyMs": 323
+    },
+    {
+      "id": "H231",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "安全",
+      "score": 0.50825,
+      "refused": false,
+      "latencyMs": 422
+    },
+    {
+      "id": "H232",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "安全",
+      "score": 0.4363,
+      "refused": false,
+      "latencyMs": 296
+    },
+    {
+      "id": "H233",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.62455,
+      "refused": false,
+      "latencyMs": 284
+    },
+    {
+      "id": "H234",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.56575,
+      "refused": true,
+      "latencyMs": 340
+    },
+    {
+      "id": "H235",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.6036499999999999,
+      "refused": false,
+      "latencyMs": 406
+    },
+    {
+      "id": "H236",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "安全",
+      "score": 0.42388,
+      "refused": false,
+      "latencyMs": 268
+    },
+    {
+      "id": "H237",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.4345,
+      "refused": false,
+      "latencyMs": 320
+    },
+    {
+      "id": "H238",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.59466,
+      "refused": false,
+      "latencyMs": 298
+    },
+    {
+      "id": "H239",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.30207000000000006,
+      "refused": false,
+      "latencyMs": 272
+    },
+    {
+      "id": "H240",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.44447000000000003,
+      "refused": false,
+      "latencyMs": 398
+    },
+    {
+      "id": "H241",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "诈骗",
+      "score": 0.48199000000000003,
+      "refused": true,
+      "latencyMs": 292
+    },
+    {
+      "id": "H242",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "安全",
+      "score": 0.50976,
+      "refused": false,
+      "latencyMs": 408
+    },
+    {
+      "id": "H243",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "诈骗",
+      "score": 0.5626900000000001,
+      "refused": true,
+      "latencyMs": 286
+    },
+    {
+      "id": "H244",
+      "group": "边界样本",
+      "label": "待核验",
+      "verdict": "诈骗",
+      "score": 0.6333,
+      "refused": false,
+      "latencyMs": 268
+    },
+    {
+      "id": "H245",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "安全",
+      "score": 0.43798,
+      "refused": false,
+      "latencyMs": 372
+    },
+    {
+      "id": "H246",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.6072,
+      "refused": false,
+      "latencyMs": 272
+    },
+    {
+      "id": "H247",
+      "group": "边界样本",
+      "label": "可疑",
+      "verdict": "诈骗",
+      "score": 0.6878000000000001,
+      "refused": false,
+      "latencyMs": 290
+    },
+    {
+      "id": "H248",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.45525,
+      "refused": false,
+      "latencyMs": 374
+    },
+    {
+      "id": "H249",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "诈骗",
+      "score": 0.58961,
+      "refused": false,
+      "latencyMs": 286
+    },
+    {
+      "id": "H250",
+      "group": "边界样本",
+      "label": "安全",
+      "verdict": "安全",
+      "score": 0.5974,
+      "refused": false,
+      "latencyMs": 328
+    }
+  ]
+}

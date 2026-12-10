@@ -4,6 +4,7 @@ import { z } from "zod";
 import { computeConfidence } from "@/lib/agent/confidence";
 import { normalize } from "@/lib/agent/normalize";
 import { computeRuleScore } from "@/lib/agent/rules";
+import { decideRefusal } from "@/lib/agent/calibration";
 import { decidePath } from "@/lib/agent/stateMachine";
 import { isTrustedDomainSafe, maxRisk } from "@/lib/agent/synthesize";
 import { synthesizeWithLLM } from "@/lib/agent/llm-synthesis";
@@ -162,6 +163,15 @@ function buildResult(input: {
         ? "证据尚不足以确认恶意。请勿填写敏感信息，通过官方渠道核实链接来源后再决定是否访问。"
         : "请立即停止访问或继续沟通，不要填写银行卡、密码或验证码；保留截图和原始消息，并通过官方渠道报警或核实。";
 
+  // 不确定性拒答（方向三）：证据不足或分数贴近校准阈值时，不给硬结论
+  const ruleScore = computeRuleScore(normalized);
+  const refusal = decideRefusal({
+    score: confidenceScore,
+    verdict,
+    hasTrustedMatch: Boolean(trustedMatch),
+    hasSandbox: Boolean(sandbox),
+    ruleScore,
+  });
   const riskyIocCount = sandbox?.result.iocHits.filter(
     (item) => !/白名单|低风险|暂无|暂未|安全/.test(item.verdict),
   ).length ?? 0;
@@ -201,6 +211,7 @@ function buildResult(input: {
     verdict,
     confidence: confidenceScore,
     suggestion,
+    refusal,
     summary,
     inputType: mode,
     normalized,
@@ -456,6 +467,7 @@ export async function POST(request: Request) {
           confidence: analyzed.confidence,
           suggestion: analyzed.suggestion,
           evidenceChain,
+          refusal: analyzed.refusal,
         };
         const result: AnalysisStreamResult = {
           ...verdictResult,

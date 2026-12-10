@@ -11,6 +11,7 @@ import {
   WarningCircle,
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "framer-motion";
+import FeedbackBar from "@/components/feedback-bar";
 import { useState } from "react";
 import type { AnalysisStreamResult, RiskLevel } from "@/lib/contracts";
 import { buildRiskReasons, type RiskReasonId } from "@/lib/risk-explanation";
@@ -115,6 +116,19 @@ export default function ResultCard({ result }: ResultCardProps) {
         </div>
       </div>
 
+      {result.refusal?.refused && (
+        <div className={styles.refusalBox} role="note">
+          <strong>证据不足，暂不给确定结论</strong>
+          <p>{result.refusal.reason}</p>
+          <p className={styles.refusalCandidates}>
+            候选结论：
+            {result.refusal.candidates.map((candidate) => (
+              <span key={candidate}>{candidate}</span>
+            ))}
+          </p>
+        </div>
+      )}
+
       <section className={styles.reasonSection} aria-label={`为什么判为${result.verdict}`}>
         <div className={styles.reasonHeader}>
           <span>{dangerous ? "为什么判为危险" : "为什么判为安全"}</span>
@@ -142,6 +156,8 @@ export default function ResultCard({ result }: ResultCardProps) {
       </div>
 
       <p className={styles.suggestion}>{result.suggestion}</p>
+
+      <FeedbackBar input={result.input} verdict={result.verdict} confidence={result.confidence} />
 
       <button className={styles.copyButton} type="button" onClick={copyReport}>
         {copyState === "copied" ? <CheckCircle size={16} weight="fill" /> : <ClipboardText size={16} />}

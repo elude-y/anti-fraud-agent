@@ -163,6 +163,15 @@ export interface VerdictResult {
   confidence: number; // [0,1]
   suggestion: string; // 处置建议
   evidenceChain: EvidenceNode[];
+  /** 不确定性拒答（方向三）：候选集合过大或证据不足时给出 */
+  refusal?: RefusalInfo;
+}
+
+/** 保形预测校准后的拒答信息 */
+export interface RefusalInfo {
+  refused: boolean;
+  candidates: RiskLevel[];
+  reason: string;
 }
 
 export type AnalysisStage =
