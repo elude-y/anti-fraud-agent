@@ -56,7 +56,7 @@ async function main() {
     const ruleScore = computeRuleScore(normalized);
     const rag = await rag_search(normalized.raw);
     const confidence = computeConfidence(rag.topSimilarity, rag.labelAgreement, rag.coverageScore, ruleScore);
-    const verdict = deriveVerdict(confidence, rag.matches, null);
+    const verdict = deriveVerdict(confidence, rag.matches, null, normalized.raw);
     const isRiskLabel = sample.label !== "安全";
     if (!isRiskLabel || verdict !== "安全") continue;
 

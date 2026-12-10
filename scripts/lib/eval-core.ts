@@ -46,7 +46,7 @@ export async function evaluateSample(sample: HoldoutSample): Promise<EvaluatedCa
   const rag = await rag_search(normalized.raw);
   const confidence = computeConfidence(rag.topSimilarity, rag.labelAgreement, rag.coverageScore, ruleScore);
   const hasTrustedMatch = rag.matches.some((m) => m.similarity >= 0.6);
-  const ragVerdict = deriveVerdict(confidence, rag.matches, null);
+  const ragVerdict = deriveVerdict(confidence, rag.matches, null, normalized.raw);
   const refusal = decideRefusal({
     score: confidence.score,
     verdict: ragVerdict,

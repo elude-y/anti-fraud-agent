@@ -1,6 +1,8 @@
 // src/lib/agent/synthesize.ts —— 综合研判：确定性分级 + 处置建议
 import type { RiskLevel, SandboxResult } from '@/lib/contracts';
 import type { ConfidenceResult } from './confidence';
+import { analyzeIntent, INTENT_RISK_THRESHOLD } from './intent';
+import { analyzeTextUrls } from './intent-url';
 
 const RISK_RANK: Record<RiskLevel, number> = { "安全": 0, "待核验": 1, "可疑": 2, "高危": 3, "诈骗": 4 };
 
@@ -25,6 +27,7 @@ export function deriveVerdict(
   confidence: ConfidenceResult,
   matches: Array<{ riskLabel: RiskLevel; similarity: number }>,
   sandbox: SandboxResult | null,
+  rawText = "",
 ): RiskLevel {
   // 1) 白名单可信域名：权威安全，不被 RAG 覆盖
   if (isTrustedDomainSafe(sandbox)) return "安全";
@@ -41,8 +44,14 @@ export function deriveVerdict(
   if (sandboxVerdict || ragVerdict) {
     return maxRisk(sandboxVerdict, ragVerdict);
   }
-  // 4) 无沙箱无高置信 RAG：只认规则信号（向量相似度对正常文本有 0.3~0.6 虚高，不再用于兜底）
-  const hasSignal = confidence.signals.rule >= 0.3;
+  // 4) 无沙箱无高置信 RAG：认规则信号 + 意图组合信号
+  //    （向量相似度对正常文本有 0.3~0.6 虚高，不作为兜底依据）
+  const intent = rawText ? analyzeIntent(rawText) : null;
+  const urlIntent = rawText ? analyzeTextUrls(rawText) : null;
+  const hasSignal =
+    confidence.signals.rule >= 0.3 ||
+    (intent?.score ?? 0) >= INTENT_RISK_THRESHOLD ||
+    (urlIntent?.score ?? 0) >= INTENT_RISK_THRESHOLD;
   return hasSignal ? '可疑' : '安全';
 }
 

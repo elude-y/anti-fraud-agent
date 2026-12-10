@@ -5,6 +5,8 @@ import { computeConfidence } from "@/lib/agent/confidence";
 import { normalize } from "@/lib/agent/normalize";
 import { computeRuleScore } from "@/lib/agent/rules";
 import { decideRefusal } from "@/lib/agent/calibration";
+import { analyzeIntent, INTENT_RISK_THRESHOLD } from "@/lib/agent/intent";
+import { analyzeTextUrls } from "@/lib/agent/intent-url";
 import { decidePath } from "@/lib/agent/stateMachine";
 import { isTrustedDomainSafe, maxRisk } from "@/lib/agent/synthesize";
 import { synthesizeWithLLM } from "@/lib/agent/llm-synthesis";
@@ -149,11 +151,15 @@ function buildResult(input: {
   const ragLevel = trustedMatch && trustedMatch.riskLabel !== "安全" ? trustedMatch.riskLabel : null;
   // 综合判定：白名单可信域名 → 权威安全；否则取沙箱与 RAG 中风险更高的一方；
   // 无任何有效证据时标「待核验」
+  const intent = analyzeIntent(normalized.raw);
+  const urlIntent = analyzeTextUrls(normalized.raw);
   const verdict: RiskLevel = isTrustedDomainSafe(sandbox?.result ?? null)
     ? "安全"
     : (sandboxLevel || ragLevel)
       ? maxRisk(sandboxLevel ?? "安全", ragLevel ?? "安全")
-      : "待核验";
+      : intent.score >= INTENT_RISK_THRESHOLD || (urlIntent?.score ?? 0) >= INTENT_RISK_THRESHOLD
+        ? "可疑"
+        : "待核验";
 
   const suggestion = verdict === "安全"
     ? "当前未发现明确恶意行为。建议仍通过官方 App、官网或客服电话独立核验后再操作。"
