@@ -1,9 +1,10 @@
-import type { IocHit, RiskLevel, SandboxEnvelope, SandboxResult } from "@/lib/contracts";
+import type { IocHit, RiskLevel, SandboxEnvelope, SandboxResult, VisionFinding } from "@/lib/contracts";
 import { getTrustedDomain } from "@/lib/trusted-domains";
 import { analyzeWithTier0 } from "./tier0";
 import { captureLocalScreenshot, clearGeneratedScreenshots } from "./local-screenshot";
 import { analyzeWithUrlscan, isUrlscanConfigured } from "./urlscan";
 import { analyzeWithLightweight, type LightweightAnalysis } from "./lightweight";
+import { analyzeVision, describeVision } from "./vision";
 import { extractHttpUrl, getExternalAnalysisSkipReason } from "./url-utils";
 import { checkIoc, isVirusTotalConfigured, type VirusTotalLookup } from "./virustotal";
 
@@ -125,6 +126,28 @@ export async function sandboxAnalyze(
     localScreenshotPromise,
   ]);
 
+  // ⑤ 视觉研判：拿到截图就交给 VLM 读（未配置/失败时退化为页面文本启发式）
+  let vision: VisionFinding | null = null;
+  try {
+    const screenshotPath = screenshotState.status === "fulfilled" ? screenshotState.value : null;
+    const contextText = [
+      lightweight?.result.brandImpersonation ?? "",
+      ...(lightweight?.result.formFields ?? []),
+      ...((lightweight?.result.raw as { riskWords?: string[] } | undefined)?.riskWords ?? []),
+    ]
+      .filter(Boolean)
+      .join(" ");
+    vision = await analyzeVision({
+      screenshotPath,
+      domText: contextText,
+      title: targetUrl.hostname,
+      url: targetUrl.toString(),
+    });
+    if (vision && !vision.consistent) fallbackReasons.push("视觉结论与页面文本不一致，已标记存疑");
+  } catch (e) {
+    fallbackReasons.push(`视觉研判: ${e instanceof Error ? e.message : "失败"}`);
+  }
+
   if (urlscanState.status === "fulfilled") providers.urlscan = "used";
   else if (needUrlscan && isUrlscanConfigured()) {
     providers.urlscan = "failed";
@@ -157,6 +180,9 @@ export async function sandboxAnalyze(
     ...base,
     screenshotUrl: localScreenshot ?? base.screenshotUrl,
     iocHits: mergeIocHits(base.iocHits, vtHits),
+    // 视觉结论优先于轻量检查的品牌猜测
+    brandImpersonation: vision?.brandImpersonation && vision.brand ? vision.brand : base.brandImpersonation,
+    vision: vision ?? undefined,
     verdict: vtLookups.length ? maxRisk(base.verdict, vtRisk(vtLookups)) : base.verdict,
     raw: {
       source,
@@ -165,6 +191,8 @@ export async function sandboxAnalyze(
       offlineFallback: !urlscanResult && !lightweightResult,
       screenshotType: localScreenshot ? "captured" : undefined,
       screenshotProvider: localScreenshot ? "local-browser" : undefined,
+      visionSource: vision?.source,
+      visionSummary: vision ? describeVision(vision) : undefined,
     },
   };
 

@@ -392,6 +392,31 @@ export async function POST(request: Request) {
           };
           sandboxNode = evidenceNode("sandbox", "沙箱行为证据已回传", sandboxPayload, 3);
           await emitEvidence(sandboxNode);
+
+          // 视觉研判证据节点：沙箱看「页面在冒充谁」
+          const vision = sandbox.result.vision;
+          if (vision) {
+            const visionSummary = [
+              vision.brandImpersonation && vision.brand ? `疑似仿冒「${vision.brand}」官方页面` : "未判定为品牌仿冒",
+              vision.sensitiveForm ? "页面索取敏感信息" : "未发现敏感信息索取",
+              vision.urgency ? "存在施压措辞" : "无施压措辞",
+              vision.consistent ? "视觉与文本一致" : "视觉与文本不一致（存疑）",
+            ].join("；");
+            const visionNode = evidenceNode(
+              "sandbox",
+              `视觉研判：${visionSummary}`,
+              {
+                description: vision.notes.join("；") || visionSummary,
+                tags: [
+                  vision.source === "vlm" ? "VLM 视觉模型" : "页面文本启发式",
+                  `置信度 ${(vision.confidence * 100).toFixed(0)}%`,
+                  ...(vision.brand ? [vision.brand] : []),
+                ],
+              },
+              3,
+            );
+            await emitEvidence(visionNode);
+          }
           await emitStage("sandbox", "done");
         } else {
           await emitStage("sandbox", "skipped");

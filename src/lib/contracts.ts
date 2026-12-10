@@ -75,9 +75,24 @@ export interface SandboxResult {
   formFields: string[]; // ['密码','银行卡号','验证码','身份证',...]
   jsBehaviors: string[]; // ['cookie读取','表单外发','键盘监听','隐藏iframe',...]
   brandImpersonation?: string; // 仿冒品牌
+  /** 视觉研判结论（VLM 读截图 + DOM 交叉验证） */
+  vision?: VisionFinding;
   iocHits: IocHit[];
   verdict: string;
   raw?: unknown;
+}
+
+/** 视觉研判结论：沙箱看「页面在冒充谁」 */
+export interface VisionFinding {
+  brandImpersonation: boolean;
+  brand: string | null;
+  sensitiveForm: boolean;
+  urgency: boolean;
+  /** 视觉结论与页面文本是否自洽 */
+  consistent: boolean;
+  confidence: number;
+  source: "vlm" | "heuristic";
+  notes: string[];
 }
 
 export type SandboxSource =
