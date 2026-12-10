@@ -40,6 +40,7 @@ async function main() {
     verdict: c.ragVerdict,
     score: c.score,
     refused: c.refused,
+    degraded: c.degraded,
     latencyMs: c.latencyMs,
   }));
 
@@ -63,6 +64,7 @@ async function main() {
     perGroup,
     confusionMatrix: matrix,
     refusalRate: overall.refusalRate,
+    degradedRate: Number((rows.filter((r) => r.degraded).length / rows.length).toFixed(4)),
     latency: { p50: percentile(latencies, 0.5), p95: percentile(latencies, 0.95), max: Math.max(...latencies) },
     calibration: { thresholds: calibrated, curve },
     rows,
@@ -78,6 +80,7 @@ async function main() {
   md.push(`- 生成时间：${result.generatedAt}`);
   md.push(`- 留出集：${holdout.total} 条（v${holdout.version}）`);
   md.push(`- 拒答率：${(overall.refusalRate * 100).toFixed(1)}%`);
+  md.push(`- 检索降级率：${(result.degradedRate * 100).toFixed(1)}%（降级样本未隐藏）`);
   md.push(`- 时延：P50 ${result.latency.p50}ms / P95 ${result.latency.p95}ms / Max ${result.latency.max}ms`);
   md.push("");
   md.push("## 总体（风险 vs 非风险）");

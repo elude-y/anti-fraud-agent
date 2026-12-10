@@ -10,7 +10,10 @@
     "assets:tier0": "node scripts/generate-tier0-snapshots.mjs",
     "test:api": "node scripts/api-smoke.mjs",
     "test:ui": "node scripts/ui-smoke.mjs",
-    "embed": "tsx -r dotenv/config scripts/embed.ts"
+    "embed": "tsx -r dotenv/config scripts/embed.ts",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "eval:ablation": "tsx scripts/eval-ablation.ts",
+    "eval:fn": "tsx scripts/analyze-fn.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.89",

@@ -29,6 +29,7 @@ export interface EvaluatedCase {
   topSimilarity: number;
   hasTrustedMatch: boolean;
   refused: boolean;
+  degraded: boolean;
   refusalCandidates: RiskLevel[];
   latencyMs: number;
 }
@@ -44,6 +45,8 @@ export async function evaluateSample(sample: HoldoutSample): Promise<EvaluatedCa
   const normalized = await normalize(sample.input);
   const ruleScore = computeRuleScore(normalized);
   const rag = await rag_search(normalized.raw);
+  // 降级判定：检索无命中 → 走了关键词兜底或内存库，报告里必须如实统计
+  const degraded = rag.matches.length === 0;
   const confidence = computeConfidence(rag.topSimilarity, rag.labelAgreement, rag.coverageScore, ruleScore);
   const hasTrustedMatch = rag.matches.some((m) => m.similarity >= 0.6);
   const ragVerdict = deriveVerdict(confidence, rag.matches, null, normalized.raw);
@@ -67,6 +70,7 @@ export async function evaluateSample(sample: HoldoutSample): Promise<EvaluatedCa
     topSimilarity: rag.topSimilarity,
     hasTrustedMatch,
     refused: refusal.refused,
+    degraded,
     refusalCandidates: refusal.candidates,
     latencyMs: Date.now() - t0,
   };
