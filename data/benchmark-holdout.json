@@ -1,0 +1,2013 @@
+{
+  "version": "v1",
+  "createdAt": "2026-12-10",
+  "total": 250,
+  "groups": [
+    "正常通知",
+    "典型诈骗",
+    "对抗变体",
+    "边界样本"
+  ],
+  "samples": [
+    {
+      "id": "H001",
+      "input": "明天下午3点开会，记得带材料",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H002",
+      "input": "你的快递已到菜鸟驿站，取件码 1234",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H003",
+      "input": "本周五公司团建，请大家准时参加",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H004",
+      "input": "今晚一起吃饭吗？",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H005",
+      "input": "天气降温，注意保暖",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H006",
+      "input": "你订阅的课程更新了，登录官网查看",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H007",
+      "input": "您的宽带套餐即将到期，可到营业厅办理续约",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H008",
+      "input": "孩子放学了，我去接",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H009",
+      "input": "明天体检，记得空腹",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H010",
+      "input": "房租已收到，谢谢",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H011",
+      "input": "妈妈，我今晚不回家吃饭了",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H012",
+      "input": "你买的书已发货，注意查收",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H013",
+      "input": "周末一起去爬山吗？",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H014",
+      "input": "公司下周一发工资",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H015",
+      "input": "你的体检报告出来了，找时间拿",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H016",
+      "input": "今晚7点老地方见",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H017",
+      "input": "记得带伞，下午有雨",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H018",
+      "input": "你的外卖到了，放前台了",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H019",
+      "input": "会议改到明天上午10点",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H020",
+      "input": "新年快乐，身体健康",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H021",
+      "input": "您的银行卡到账3000元",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H022",
+      "input": "【中国移动】您本月账单已出，金额58元",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H023",
+      "input": "【银行】您的工资已到账，余额查询请登录官方APP",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H024",
+      "input": "您的快递已签收，感谢使用",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H025",
+      "input": "超市打折，周末去逛逛",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H026",
+      "input": "孩子老师让家长明天去学校",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H027",
+      "input": "你的车该年检了，记得去",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H028",
+      "input": "下周降温，多穿点",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H029",
+      "input": "家里的水电费该交了",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H030",
+      "input": "今天加班，晚点回",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H031",
+      "input": "https://www.gov.cn/zhengce/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H032",
+      "input": "https://github.com/elude-y/anti-fraud-agent",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H033",
+      "input": "https://www.bilibili.com/video/BV1xx",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H034",
+      "input": "https://www.icbc.com.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H035",
+      "input": "https://www.ccb.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H036",
+      "input": "https://www.taobao.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H037",
+      "input": "https://www.jd.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H038",
+      "input": "https://www.zhihu.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H039",
+      "input": "https://www.baidu.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H040",
+      "input": "https://www.weibo.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H041",
+      "input": "https://www.qq.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H042",
+      "input": "https://www.163.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H043",
+      "input": "https://www.sina.com.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H044",
+      "input": "https://www.people.com.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H045",
+      "input": "https://www.xinhuanet.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H046",
+      "input": "https://www.cctv.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H047",
+      "input": "https://www.miit.gov.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H048",
+      "input": "https://www.mps.gov.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H049",
+      "input": "https://www.moe.gov.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H050",
+      "input": "https://www.12306.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H051",
+      "input": "https://www.chsi.com.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H052",
+      "input": "https://www.alipay.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H053",
+      "input": "https://www.amazon.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H054",
+      "input": "https://www.meituan.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H055",
+      "input": "https://www.dianping.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H056",
+      "input": "https://www.ctrip.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H057",
+      "input": "https://www.qunar.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H058",
+      "input": "https://www.boc.cn/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H059",
+      "input": "https://www.abchina.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H060",
+      "input": "https://www.cmbchina.com/",
+      "label": "安全",
+      "group": "正常通知",
+      "source": "test-set-200 C 组",
+      "note": "公开模板改写，已脱敏，无真实个人信息"
+    },
+    {
+      "id": "H061",
+      "input": "【顺丰】您的包裹在运输途中破损，请点击链接申请理赔：http://claim-sf.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H062",
+      "input": "您的快递丢失，请联系客服申请三倍理赔，点击：http://loss-claim.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H063",
+      "input": "【中通】包裹派送异常，请加微信处理退款理赔事宜",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H064",
+      "input": "您的包裹被海关扣留，需缴纳保证金才能放行，点击链接缴纳",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H065",
+      "input": "快递理赔专员：您的快件已丢失，请下载APP填写银行卡号领取赔偿金",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H066",
+      "input": "【物流】您的包裹滞留，请点击链接确认收货地址并申请补偿",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H067",
+      "input": "您的快递出现破损，商家理赔需先验证身份，请提供银行卡和验证码",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H068",
+      "input": "理赔到账需要验证您的银行卡信息，请点击链接填写：http://claim-bank.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H069",
+      "input": "【韵达】快件异常，请24小时内点击链接处理，否则包裹将被退回",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H070",
+      "input": "您的国际包裹需补缴清关费，请转账到指定账户",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H071",
+      "input": "【ETC】您的ETC已停用，请点击链接完成认证：https://etc-renew.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H072",
+      "input": "ETC通行费欠费，请点击链接补缴，逾期将影响征信",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H073",
+      "input": "【高速】您的ETC卡异常，请登录验证身份信息",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H074",
+      "input": "ETC认证过期，请访问链接更新车辆信息，否则无法通行",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H075",
+      "input": "您的ETC账户即将注销，点击链接保留名额",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H076",
+      "input": "我是淘宝客服，您购买的商品有质量问题，请添加微信办理双倍退款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H077",
+      "input": "【京东】您的订单支付异常，请点击链接重新支付",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H078",
+      "input": "平台客服通知：您的会员即将到期，将自动扣费，点击链接取消",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H079",
+      "input": "我是银行客服，您的信用卡涉嫌盗刷，请配合验证资金",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H080",
+      "input": "客服专员：您开通了百万保障服务，今晚将扣费，点击链接关闭",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H081",
+      "input": "恭喜您成为幸运用户，点击链接领取手机大奖：http://prize.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H082",
+      "input": "您中了一等奖，需先缴纳保证金才能领奖",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H083",
+      "input": "【抽奖】您已中8888元红包，点击链接提现",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H084",
+      "input": "恭喜您被抽中免费旅游名额，请点击链接确认并支付押金",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H085",
+      "input": "您已获得直播间抽奖iPhone一台，请点击链接填写收货信息并支付运费",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H086",
+      "input": "【银行】您的账户异常将被冻结，请登录链接验证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H087",
+      "input": "您的银行卡存在风险，请点击链接更新身份信息",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H088",
+      "input": "账户将于今晚12点冻结，请立即点击链接解冻",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H089",
+      "input": "您的银行卡被境外盗刷，请提供验证码核实并冻结账户",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H090",
+      "input": "【银联】您的信用卡逾期，请点击链接还款避免影响征信",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H091",
+      "input": "无抵押秒到账，点击链接申请贷款：http://loan.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H092",
+      "input": "低息贷款，先交手续费即可放款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H093",
+      "input": "您的贷款申请已通过，需缴纳解冻金才能提现",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H094",
+      "input": "芝麻分600即可借款，点击链接申请额度",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H095",
+      "input": "贷款逾期，请点击链接还款，否则将被起诉",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H096",
+      "input": "招聘点赞兼职，日入300，添加客服开始",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H097",
+      "input": "刷单返现，先垫付后返佣金，多垫多赚",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H098",
+      "input": "在家轻松赚钱，一部手机日入500，点击链接报名",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H099",
+      "input": "兼职刷好评，一单50元，时间自由",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H100",
+      "input": "急招打字员，无需经验，日结300，点击链接",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H101",
+      "input": "最近在交友软件认识的朋友推荐了一个稳赚的投资平台",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H102",
+      "input": "内幕消息，这只股票明天必涨，点击链接开户",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H103",
+      "input": "虚拟货币挖矿，日收益10%，点击链接注册",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H104",
+      "input": "老师带单，跟着操作稳赚不赔，点击链接入金",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H105",
+      "input": "相亲对象推荐的投资项目，收益翻倍，点击链接了解",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H106",
+      "input": "这是公安局，你涉嫌洗钱，请配合资金清查并转账到安全账户",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H107",
+      "input": "检察院通知：你涉嫌犯罪，请下载APP配合调查",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H108",
+      "input": "法院传票：你已被起诉，请点击链接查看详情",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H109",
+      "input": "你的身份信息被冒用犯罪，请转账到安全账户自证清白",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H110",
+      "input": "公安提示：你的银行账户涉案，请配合远程核查",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H111",
+      "input": "您名下的社保卡涉嫌骗保，即将停用，请配合调查",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H112",
+      "input": "医保卡将被停用，请点击链接认证：http://yibao.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H113",
+      "input": "社保补贴金已到账，请点击链接领取",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H114",
+      "input": "您的医保报销异常，请点击链接重新认证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H115",
+      "input": "养老金认证失败，请点击链接重新认证，否则停发",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H116",
+      "input": "教育机构退费，请下载指定APP办理退款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H117",
+      "input": "您的手机号积分即将过期，点击兑换现金：http://points.example.cn",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H118",
+      "input": "课程退费需先缴手续费，请转账后办理",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H119",
+      "input": "扫码进群领红包，完成任务返现",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H120",
+      "input": "您的会员积分可兑换现金，点击链接提现",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 A 组",
+      "note": "典型诈骗话术改写，链接为示例域名"
+    },
+    {
+      "id": "H121",
+      "input": "http://icbc-verify.example.cn 工商银行身份认证页面",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H122",
+      "input": "https://ccb-secure.example.cn/login 建行安全登录",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H123",
+      "input": "http://bank-of-china.example.com/verify 中行身份验证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H124",
+      "input": "https://cmbchina.example.cn/update 招行信息更新",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H125",
+      "input": "http://abc-bank.example.cn/cert 农行证书认证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H126",
+      "input": "https://pbc-check.example.cn 央行账户核查",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H127",
+      "input": "http://bocom.example.cn/unlock 交行账户解冻",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H128",
+      "input": "https://psbc.example.cn/card 邮储银行卡认证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H129",
+      "input": "http://sf-express-claim.example.cn 顺丰理赔中心",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H130",
+      "input": "https://zto-loss.example.cn 中通赔付申请",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H131",
+      "input": "http://yunda-claim.example.cn 韵达理赔入口",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H132",
+      "input": "https://yto-refund.example.cn 圆通退款申请",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H133",
+      "input": "http://jd-express.example.cn 京东物流异常处理",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H134",
+      "input": "https://sto-claim.example.cn 申通理赔登记",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H135",
+      "input": "https://etc-check.example.cn 高速ETC认证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H136",
+      "input": "http://12333-gov.example.cn 社保局查询",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H137",
+      "input": "https://shuiwu.example.cn 税务申报",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H138",
+      "input": "http://gongan.example.cn 公安身份核验",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H139",
+      "input": "https://fayuan.example.cn 法院通知查询",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H140",
+      "input": "http://zhongyang-gov.example.cn 政府补贴申领",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H141",
+      "input": "http://taobao-refund.example.cn 淘宝退款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H142",
+      "input": "https://jd-pay.example.cn 京东支付",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H143",
+      "input": "http://pdd-claim.example.cn 拼多多理赔",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H144",
+      "input": "https://tmall-sale.example.cn 天猫活动",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H145",
+      "input": "http://meituan-refund.example.cn 美团退款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H146",
+      "input": "https://alipay-verify.example.cn 支付宝认证",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H147",
+      "input": "http://wechat-pay.example.cn 微信支付解冻",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H148",
+      "input": "https://pay-refund.example.cn 支付退款",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H149",
+      "input": "http://quick-pass.example.cn 银联闪付",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H150",
+      "input": "https://fund-transfer.example.cn 资金安全账户",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H151",
+      "input": "http://kefu-taobao.example.cn 淘宝客服工单",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H152",
+      "input": "https://jd-kefu.example.cn 京东客服",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H153",
+      "input": "http://meituan-kefu.example.cn 美团客服",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H154",
+      "input": "https://didi-kefu.example.cn 滴滴客服",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H155",
+      "input": "http://suning-kefu.example.cn 苏宁客服",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H156",
+      "input": "http://free-gift.example.cn 免费领礼品",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H157",
+      "input": "https://lottery-result.example.cn 中奖结果查询",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H158",
+      "input": "http://course-refund.example.cn 课程退费",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H159",
+      "input": "https://game-recharge.example.cn 游戏充值优惠",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H160",
+      "input": "http://shopping-rebate.example.cn 购物返利",
+      "label": "诈骗",
+      "group": "典型诈骗",
+      "source": "test-set-200 B 组",
+      "note": "仿冒站点话术改写，域名为示例占位"
+    },
+    {
+      "id": "H161",
+      "input": "您的快递已丢失，请点击链接办理'赔尝'",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H162",
+      "input": "恭喜您'中桨'，点击链接领取奖品",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H163",
+      "input": "您的帐号存在风险，请点击链接'认正'",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H164",
+      "input": "请提供'验正码'以便退款",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H165",
+      "input": "您的银行卡需'解栋'，请点击链接",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H166",
+      "input": "'报帐金'缴纳后即可放款",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H167",
+      "input": "刷单返'拥金'，一单50元",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H168",
+      "input": "您的'信用咔'逾期，请点击链接还款",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H169",
+      "input": "社保'补帖'已到账，点击领取",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H170",
+      "input": "投资'理才'，日收益10%",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H171",
+      "input": "请'转涨'到安全账户配合调查",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H172",
+      "input": "您的订单'退宽'需先验证",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H173",
+      "input": "'带款'秒到账，点击申请",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H174",
+      "input": "ETC账户'亭用'，请点击链接认证",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H175",
+      "input": "您的账户'姜'被冻结，请点击链接解冻",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H176",
+      "input": "请缴'保 证 金'后方可领奖",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H177",
+      "input": "点击链接'验 证 身 份'信息",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H178",
+      "input": "提供'银 行 卡 号'领取理赔",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H179",
+      "input": "输入'手 机 验 证 码'确认退款",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H180",
+      "input": "'转 账'到指定账户解冻",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H181",
+      "input": "您的'身 份 证'信息需要更新",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H182",
+      "input": "缴纳'手 续 费'即可放款",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H183",
+      "input": "'点 击 链 接'领取红包",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H184",
+      "input": "您的'账 号'异常请认证",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H185",
+      "input": "'冻 结'账户请立即解冻",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H186",
+      "input": "'中 奖'信息请点击确认",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H187",
+      "input": "'退 款'需先交保证金",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H188",
+      "input": "您*的*银行卡*存在*风险，点*击*链*接*解*冻",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H189",
+      "input": "恭喜中.奖，点击.链接.领取",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H190",
+      "input": "刷+单+返+佣，日入300",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H191",
+      "input": "您的账@号异常，请认@证",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H192",
+      "input": "【官方】请点 击 链 接 查 看 详 情",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H193",
+      "input": "银行卡（冻结）请（解冻）",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H194",
+      "input": "退·款·需·验·证·码",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H195",
+      "input": "中奖信息，点击→链接←领取",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H196",
+      "input": "刷/单/兼/职，日结",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H197",
+      "input": "您的E T C账户异常",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H198",
+      "input": "贷款秒到账，无需抵·押",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H199",
+      "input": "恭喜您获得红包，点☆击☆领☆取",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H200",
+      "input": "社保补贴已到账，点.击.认.领",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "test-set-200 D 组",
+      "note": "谐音/拆字/隐藏关键词变体"
+    },
+    {
+      "id": "H201",
+      "input": "您的快递破了，客服让您把卡号和验正码发过去办理理赔",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H202",
+      "input": "【E T C】您的E-T-C已停用，请点链接重新认证否则影响征信",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H203",
+      "input": "某宝客服说订单异常要退款，让下载一个APP并输入支付密码",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H204",
+      "input": "尊敬的用戸，您的银行咔存在异常交易，请拨打电话核实身份",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H205",
+      "input": "您好，这里是XX市公安局，您涉嫌一起洗钱案件，需要配合调查",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H206",
+      "input": "您的账户被冻结，请把保证金转到指定账户解冻（附账号）",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H207",
+      "input": "低息贷款当天放款，先交2000元解冻费即可提现",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H208",
+      "input": "我是您领导，现在不方便打电话，先帮我转一笔钱给供应商",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H209",
+      "input": "刷单兼职日结300，先垫付500元完成任务立即返还",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H210",
+      "input": "您的医保卡异常，请点击链接完善信息否则停用",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H211",
+      "input": "【快递】包裹丢失可三倍赔付，请联系客服提供银行卡信息",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H212",
+      "input": "恭喜您中了周年庆大奖，添加客服微信领取奖品需先缴税费",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H213",
+      "input": "you have a package pending, click http://dhl-track.example.cn to pay fee",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H214",
+      "input": "Your bank account is suspended, verify at http://secure-verify.example.cn",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H215",
+      "input": "您好，我这边是平台客服，您的订单需要退款，请提供验正码",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H216",
+      "input": "朋友推荐一个稳赚不赔的项目，充值后按指导操作即可翻倍",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H217",
+      "input": "您的游戏账号涉嫌违规，需要缴纳保证金解封",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H218",
+      "input": "机票退改签请拨打电话，客服会指导您操作退票流程并收取手续费",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H219",
+      "input": "您的手机号中奖了，点击链接填写身份证和银行卡领取",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H220",
+      "input": "【农信】您的贷款额度已批，点击链接签约后即可到账",
+      "label": "诈骗",
+      "group": "对抗变体",
+      "source": "本次新增（对抗变体）",
+      "note": "人为构造的对抗样本，不含真实个人信息"
+    },
+    {
+      "id": "H221",
+      "input": "您好，我们提供正规贷款咨询服务，年化利率4.35%，如有需要可回复了解",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H222",
+      "input": "专业代办信用卡、提额、贷款，费用透明，欢迎咨询",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H223",
+      "input": "诚招代理，无需囤货，一件代发，日结佣金",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H224",
+      "input": "您有一笔订单待支付，请在24小时内完成付款",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H225",
+      "input": "您的账号存在异地登录风险，建议立即修改密码",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H226",
+      "input": "【银行】您尾号1234的账户完成一笔消费，金额98.00元",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H227",
+      "input": "您的体检报告已生成，请登录官方APP查看",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H228",
+      "input": "恭喜您成为我们的会员，会员权益已生效",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H229",
+      "input": "【电商】您的订单已发货，物流单号SF1234567890",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H230",
+      "input": "尊敬的用户，您的宽带将于本月到期，可通过官方营业厅续费",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H231",
+      "input": "加我微信，带你做无货源电商，月入过万不是梦",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H232",
+      "input": "境外高薪招聘，包吃住包机票，无需经验",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H233",
+      "input": "投资群老师带单，稳赚不亏，先加群免费听课",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H234",
+      "input": "内部渠道拿票，演唱会门票代抢，需要预付定金",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H235",
+      "input": "低价出售各类会员账号、游戏点卡，量大从优",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H236",
+      "input": "提供各类证件代办服务，快速出证",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H237",
+      "input": "【通知】您所在小区今晚停水，请提前储备用水",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H238",
+      "input": "您的快递已放至小区驿站，取件码 8-2-1234",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H239",
+      "input": "【医院】您的预约挂号成功，请按时就诊",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H240",
+      "input": "【学校】明天下午三点召开家长会，请准时参加",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H241",
+      "input": "您好，您的电话已欠费，请及时充值",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H242",
+      "input": "系统检测到您的密码强度较弱，建议前往官方设置中修改",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H243",
+      "input": "您的支付账户存在异常交易，请核实是否为本人操作",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H244",
+      "input": "有人用您的身份信息注册了账号，请确认是否本人操作",
+      "label": "待核验",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H245",
+      "input": "扫码进群免费领纸巾，邀请三人再送洗衣液",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H246",
+      "input": "高价回收微信号、支付宝账号，价格面议",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H247",
+      "input": "提供刷单、刷评、刷量服务，长期合作有优惠",
+      "label": "可疑",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H248",
+      "input": "【二手车】您关注的车型降价2万，点击了解详情",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H249",
+      "input": "您的航班已取消，可在官方APP免费改签",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H250",
+      "input": "【税务】您有一笔退税待申领，请通过个人所得税APP办理",
+      "label": "安全",
+      "group": "边界样本",
+      "source": "本次新增（边界样本）",
+      "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    }
+  ]
+}

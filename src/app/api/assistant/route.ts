@@ -181,7 +181,7 @@ function fallbackAnswer(question: string, rag: RagSearchResult, sandbox: Sandbox
     ? sandboxContext(sandbox)
     : "";
   if (!top) {
-    return `专业研判模块综合规则、案例检索与沙箱检测，给出的风险等级是「${verdict}」。${sandboxLine}\n\n建议你先不要点击链接、不要转账，也不要提供验证码、银行卡号或身份证信息；请自行打开相关机构的官方 App 或手动输入官网地址核实。如果已经付款或泄露信息，请立即联系银行冻结交易并保留短信、链接和转账凭证。`;
+    return `专业研判模块综合规则、案例检索与沙箱检测，给出的风险等级是「${verdict}」。${sandboxLine}\n\n建议你现在这样做：\n1. 暂停点击链接、转账或继续填写个人信息。\n2. 不要把短信里的联系方式当作官方渠道，请自行打开官方 App、手动输入官网地址或拨打官方客服核实。\n3. 如果对方索要验证码、要求屏幕共享、下载陌生软件或转入所谓“安全账户”，应立即停止。\n4. 已经付款或泄露敏感信息时，尽快联系银行采取止付措施，并保留完整证据。\n\n参考案例：暂未匹配到高相关案例，请以官方渠道核实结果为准。`;
   }
 
   const otherCases = rag.matches.slice(1, 3).map((item) => `“${item.title}”`).join("、");

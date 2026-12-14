@@ -14,7 +14,7 @@ import { keywordScore, hasSpecificElements } from "./signals";
 
 const W_VECTOR = 0.7;
 const W_KEYWORD = 0.3;
-const LLM_TIMEOUT_MS = 8000;
+const LLM_TIMEOUT_MS = 2500; // 重排超时收敛：慢模型直接降级到本地混合打分，判定结果不受影响
 
 export function hybridScore(query: string, m: RagMatch): number {
   const kw = keywordScore(query, `${m.title} ${m.content}`);
