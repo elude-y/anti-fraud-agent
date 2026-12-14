@@ -3,10 +3,18 @@
 // 设计原则：
 //   1) 自检不是重新自由研判，而是按检查表审查「已有结论是否被证据支撑」。
 //   2) 确定性规则自检（无额外 LLM 调用，离线可跑，时延可控）。
-//   3) 允许降级，不允许无证据升级：证据不足时降为「待核验」。
+//   3) 允许一次受控补查；补查后仍缺关键证据则降级，不允许无证据升级。
 //   4) 所有修正可解释：每条检查输出结构化 reason，前端展示摘要，不暴露思维链。
 
-import type { RagMatch, ReflectionCheck, ReflectionResult, RiskLevel, SandboxEnvelope } from "@/lib/contracts";
+import type {
+  RagMatch,
+  ReflectionCheck,
+  ReflectionConflict,
+  ReflectionResult,
+  ReflectionRetrySuggestion,
+  RiskLevel,
+  SandboxEnvelope,
+} from "@/lib/contracts";
 
 export interface ReflectionContext {
   input: string;
@@ -18,6 +26,8 @@ export interface ReflectionContext {
   ragMatch: RagMatch | null;
   sandbox: SandboxEnvelope | null;
   hasUrl: boolean;
+  /** retry 最多执行一次；第二次自检必须传 true，避免循环补查。 */
+  retryAttempted?: boolean;
 }
 
 /** 疑似提示词注入：把系统指令 / 越狱 / 角色扮演当作数据，不执行 */
@@ -33,6 +43,37 @@ function critical(id: ReflectionCheck["id"], label: string, reason: string): Ref
   return { id, label, passed: false, severity: "critical", reason };
 }
 
+function retrySuggestionFor(ctx: ReflectionContext): ReflectionRetrySuggestion {
+  if (ctx.hasUrl && !ctx.sandbox) {
+    return {
+      tool: "sandbox_analyze",
+      reason: "高风险结论缺少页面行为证据，先做一次沙箱复核。",
+    };
+  }
+
+  return {
+    tool: "rag_search",
+    query: ctx.input.slice(0, 160),
+    reason: "当前案例证据不足，使用原文本补查一次相关案例。",
+  };
+}
+
+function conflictFor(ctx: ReflectionContext, trustedSafe: boolean, hasRuleEvidence: boolean, hasRagEvidence: boolean): ReflectionConflict | undefined {
+  if (!trustedSafe || (!hasRuleEvidence && !hasRagEvidence)) return undefined;
+  const ragLevel = ctx.ragMatch && ctx.ragMatch.riskLabel !== "安全" ? ctx.ragMatch.riskLabel : null;
+  const contentLevel: RiskLevel = ragLevel ?? (ctx.ruleScore >= 0.5 ? "高危" : "可疑");
+  return {
+    id: "trusted-domain-vs-content-risk",
+    title: "可信域名 ≠ 消息安全",
+    summary: "网址或域名信誉给出安全信号，但消息内容仍命中了风险规则；两类证据不能相互覆盖。",
+    leftLabel: "网址 / 域名信誉",
+    leftConclusion: "安全",
+    rightLabel: "消息内容规则",
+    rightConclusion: contentLevel,
+    resolution: `最终按内容风险裁定为「${ctx.verdict}」。如果后续补充到发送方、官方核实结果或真实页面行为，可再次复核。`,
+  };
+}
+
 export function runReflection(ctx: ReflectionContext): ReflectionResult {
   const highRisk = ctx.verdict === "诈骗" || ctx.verdict === "高危";
   const checks: ReflectionCheck[] = [];
@@ -42,15 +83,16 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
   const hasRuleEvidence = ctx.ruleScore >= 0.3;
   const hasRagEvidence = Boolean(ctx.ragMatch && ctx.ragMatch.riskLabel !== "安全");
   const covered = sandboxMalicious || hasRuleEvidence || hasRagEvidence;
+  const coverageCritical = highRisk && !covered;
   checks.push(
-    highRisk && !covered
+    coverageCritical
       ? critical("evidence_coverage", "证据覆盖", "高风险结论缺少规则、案例或沙箱证据支撑")
       : info("evidence_coverage", "证据覆盖", true, "结论有对应证据支撑"),
   );
 
   // 检查②：工具冲突 —— 白名单安全 vs 高风险话术并存
   const trustedSafe = ctx.sandbox?.source === "tier0" && ctx.sandbox.result.verdict === "安全";
-  const conflict = trustedSafe && hasRuleEvidence;
+  const conflict = trustedSafe && (hasRuleEvidence || hasRagEvidence);
   checks.push(
     conflict
       ? warn("tool_contradiction", "工具冲突", "可信域名命中与高风险话术并存，已按内容风险单独判断")
@@ -90,16 +132,22 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
       : info("action_safety", "处置安全", true, "处置建议符合反诈安全原则"),
   );
 
-  const hasCritical = checks.some((check) => check.severity === "critical");
-  const action: ReflectionResult["action"] = hasCritical ? "downgrade" : "accept";
-  const suggestedVerdict: RiskLevel = hasCritical ? "待核验" : ctx.verdict;
+  const criticalChecks = checks.filter((check) => check.severity === "critical");
+  const onlyCoverageCritical = criticalChecks.length === 1 && criticalChecks[0]?.id === "evidence_coverage";
+  const canRetry = Boolean(coverageCritical && onlyCoverageCritical && !ctx.retryAttempted);
+  const action: ReflectionResult["action"] = canRetry ? "retry" : criticalChecks.length ? "downgrade" : "accept";
+  const suggestedVerdict: RiskLevel = action === "downgrade" ? "待核验" : ctx.verdict;
 
   const failed = checks.filter((check) => !check.passed);
-  const summary = hasCritical
-    ? `自检发现 ${failed.length} 项关键问题：${failed.map((c) => c.label).join("、")}，已降级为「待核验」。`
-    : failed.length
-      ? `自检发现 ${failed.length} 项提示（${failed.map((c) => c.label).join("、")}），结论保持「${ctx.verdict}」。`
-      : "六项自检全部通过，结论可被证据支撑。";
+  const summary = action === "retry"
+    ? `自检发现证据覆盖不足，可执行一次受控补查（${retrySuggestionFor(ctx).tool}），补查后重新自检。`
+    : action === "downgrade"
+      ? `自检发现 ${failed.length} 项关键问题：${failed.map((c) => c.label).join("、")}，已降级为「待核验」。`
+      : failed.length
+        ? `自检发现 ${failed.length} 项提示（${failed.map((c) => c.label).join("、")}），结论保持「${ctx.verdict}」。`
+        : "六项自检全部通过，结论可被证据支撑。";
+
+  const detectedConflict = conflictFor(ctx, trustedSafe, hasRuleEvidence, hasRagEvidence);
 
   return {
     action,
@@ -107,5 +155,8 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
     beforeVerdict: ctx.verdict,
     suggestedVerdict,
     summary,
+    ...(action === "retry" ? { retrySuggestion: retrySuggestionFor(ctx) } : {}),
+    ...(detectedConflict ? { conflict: detectedConflict } : {}),
+    ...(ctx.retryAttempted ? { retryAttempted: true } : {}),
   };
 }

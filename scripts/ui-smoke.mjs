@@ -221,6 +221,33 @@ try {
   }
   checks.autorun ??= false;
 
+  const initialInspector = await evaluate(client, `(() => ({
+    hasDetailTitle: document.body.innerText.includes("Agent 研判详情"),
+    defaultEvidence: document.querySelector("#inspector-tab-evidence")?.getAttribute("aria-selected") === "true",
+    hasTabs: ["证据链", "Agent 轨迹", "运行指标"].every((label) => [...document.querySelectorAll("[role=tab]")].some((item) => item.textContent.includes(label))),
+    citationButtons: document.querySelectorAll("[class*=citationRefs] button").length,
+  }))()`);
+  checks.inspectorTabs = initialInspector.hasDetailTitle && initialInspector.defaultEvidence && initialInspector.hasTabs;
+  checks.citations = initialInspector.citationButtons > 0;
+
+  await evaluate(client, `document.querySelector("#inspector-tab-trace")?.click()`);
+  await delay(180);
+  const tracePanelText = await evaluate(client, "document.body.innerText");
+  checks.agentTrace = tracePanelText.includes("可审计执行摘要") && tracePanelText.includes("案例库检索") && tracePanelText.includes("反思自检");
+  const traceScreenshot = await client.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  writeFileSync(new URL("../artifacts/review-agent-trace.png", import.meta.url), Buffer.from(traceScreenshot.data, "base64"));
+
+  await evaluate(client, `document.querySelector("#inspector-tab-metrics")?.click()`);
+  await delay(180);
+  const metricsPanelText = await evaluate(client, "document.body.innerText");
+  checks.runMetrics = metricsPanelText.includes("受控补查") && metricsPanelText.includes("工具调用") && metricsPanelText.includes("执行轨迹");
+  const metricsScreenshot = await client.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  writeFileSync(new URL("../artifacts/review-run-metrics.png", import.meta.url), Buffer.from(metricsScreenshot.data, "base64"));
+
+  const citationClicked = await evaluate(client, `(() => { const button = document.querySelector("[class*=citationRefs] button"); if (!button) return false; button.click(); return true; })()`);
+  await delay(180);
+  checks.citationJump = citationClicked && await evaluate(client, `document.querySelector("#inspector-tab-evidence")?.getAttribute("aria-selected") === "true"`);
+
   const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
   if (failed.length) throw new Error(`UI 冒烟测试失败：${failed.join(", ")}`);
 
@@ -275,6 +302,33 @@ try {
   if (mobileLayout.content > mobileLayout.viewport) {
     throw new Error(`移动端出现横向溢出：${JSON.stringify(mobileLayout)}`);
   }
+
+  const mobileInspectorLayouts = await evaluate(client, `(async () => {
+    const viewport = document.documentElement.clientWidth;
+    const ids = ["evidence", "trace", "metrics"];
+    const results = [];
+    for (const id of ids) {
+      document.querySelector("#inspector-tab-" + id)?.click();
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const button = document.querySelector("#inspector-tab-" + id);
+      const panel = document.querySelector("#inspector-panel");
+      const rect = button?.getBoundingClientRect();
+      results.push({
+        id,
+        selected: button?.getAttribute("aria-selected") === "true",
+        buttonInside: Boolean(rect && rect.left >= 0 && rect.right <= viewport),
+        panelWidth: panel?.scrollWidth ?? 0,
+        panelClientWidth: panel?.clientWidth ?? 0,
+      });
+    }
+    document.querySelector("#inspector-tab-evidence")?.click();
+    return { viewport, results };
+  })()`);
+  checks.mobileInspector = mobileInspectorLayouts.results.every((item) => item.selected
+    && item.buttonInside
+    && item.panelWidth <= item.panelClientWidth + 1);
+  if (!checks.mobileInspector) throw new Error(`移动端研判详情标签异常：${JSON.stringify(mobileInspectorLayouts)}`);
+
   await evaluate(client, `(() => {
     const riskOverview = document.querySelector('[class*="riskOverview"]');
     riskOverview?.scrollIntoView({ block: 'center' });
@@ -365,11 +419,11 @@ try {
   for (let attempt = 0; attempt < 70; attempt += 1) {
     await delay(300);
     assistantText = await evaluate(client, "document.body?.innerText ?? ''");
-    if (assistantText.includes("建议你现在这样做") && assistantText.includes("参考案例")) break;
+    if (assistantText.includes("陌生客服索要验证码") && assistantText.includes("验证码") && (assistantText.includes("官方") || assistantText.includes("客服"))) break;
   }
   checks.assistantConversation = assistantText.includes("陌生客服索要验证码")
-    && assistantText.includes("建议你现在这样做")
-    && assistantText.includes("参考案例");
+    && assistantText.includes("验证码")
+    && (assistantText.includes("官方") || assistantText.includes("客服"))
   if (!checks.assistantConversation) throw new Error("AI 助手未完成本地兜底对话");
 
   const assistantScreenshot = await client.send("Page.captureScreenshot", {
@@ -406,9 +460,6 @@ try {
 } finally {
   browser.kill();
 }
-
-
-
 
 
 

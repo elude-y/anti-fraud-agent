@@ -15,7 +15,7 @@ export interface NormalizedInput {
 const URL_RE = /(https?:\/\/[^\s"'<>，。；;！!？?）)\]}]+)/g;
 
 // 无协议的裸域名/短链（如 g5d.cn/IiOIDu），补 http:// 协议
-const BARE_URL_RE = /(?:^|[^\w])((?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+(?:com|cn|net|org|io|vip|xyz|top|cc|me|club|site|app|shop|info|biz|tv|link|co|live|plus|icu)(?:\/[^\s"'<>，。；;！!？?）)\]}]*)?)/g;
+const BARE_URL_RE = /(?:^|[^\w@])((?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+(?:com|cn|net|org|io|vip|xyz|top|cc|me|club|site|app|shop|info|biz|tv|link|co|live|plus|icu)(?:\/[^\s"'<>，。；;！!？?）)\]}]*)?)/g;
 
 // 常见短链域名（可扩充）
 const SHORT_DOMAINS = ['t.cn', 'dwz.cn', 'url.cn', 'bit.ly', 't.co', 'suo.im'];

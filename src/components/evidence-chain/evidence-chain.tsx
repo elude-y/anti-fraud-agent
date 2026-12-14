@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowClockwise,
   ArrowRight,
   ArrowsOut,
   Brain,
@@ -21,7 +22,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { EvidenceNode, SandboxEvidencePayload } from "@/lib/contracts";
+import type { EvidenceConflict, EvidenceNode, SandboxEvidencePayload } from "@/lib/contracts";
 import {
   buildAttackChain,
   buildRiskSignals,
@@ -36,6 +37,7 @@ const nodeIcons = {
   rag: MagnifyingGlass,
   confidence: Gauge,
   sandbox: Cube,
+  repair: ArrowClockwise,
   synthesis: Brain,
   reflection: ShieldCheck,
   conclusion: ShieldCheck,
@@ -68,6 +70,28 @@ function isSandboxPayload(payload: unknown): payload is SandboxEvidencePayload {
   return "sandbox" in payload && "sandboxMeta" in payload;
 }
 
+interface VisualView {
+  brandImpersonation: string | null;
+  solicitsSensitive: boolean;
+  pressureTactics: boolean;
+  summary: string;
+}
+
+/** 从沙箱 raw.visualAnalysis 提取视觉研判结果（未配置 VLM 时为 null） */
+function visualFromSandbox(sandbox: SandboxEvidencePayload["sandbox"]): VisualView | null {
+  const raw = sandbox.raw;
+  if (!raw || typeof raw !== "object") return null;
+  const visual = (raw as Record<string, unknown>).visualAnalysis;
+  if (!visual || typeof visual !== "object") return null;
+  const o = visual as Record<string, unknown>;
+  return {
+    brandImpersonation: typeof o.brandImpersonation === "string" ? o.brandImpersonation : null,
+    solicitsSensitive: Boolean(o.solicitsSensitive),
+    pressureTactics: Boolean(o.pressureTactics),
+    summary: typeof o.summary === "string" ? o.summary : "",
+  };
+}
+
 function payloadView(node: EvidenceNode) {
   if (!node.payload || typeof node.payload !== "object") {
     return { description: "已记录该阶段的结构化证据。", tags: [] as string[] };
@@ -87,9 +111,12 @@ function riskIcon(node: EvidenceNode) {
 
 interface EvidenceChainProps {
   evidence: EvidenceNode[];
+  conflicts?: EvidenceConflict[];
+  focusEvidenceId?: string | null;
+  onEvidenceFocus?: (id: string) => void;
 }
 
-export default function EvidenceChain({ evidence }: EvidenceChainProps) {
+export default function EvidenceChain({ evidence, conflicts, focusEvidenceId, onEvidenceFocus }: EvidenceChainProps) {
   const reduceMotion = useReducedMotion();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [readyScreenshots, setReadyScreenshots] = useState<Set<string>>(() => new Set());
@@ -109,6 +136,14 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
     };
   }, [previewUrl]);
 
+  useEffect(() => {
+    if (!focusEvidenceId) return;
+    const target = document.getElementById(`evidence-${focusEvidenceId}`);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    target.scrollIntoView({ behavior, block: "center" });
+  }, [focusEvidenceId]);
   if (!evidence.length) {
     return (
       <div className={styles.empty}>
@@ -120,9 +155,51 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
     );
   }
 
+  const labelOf = (id: string) => evidence.find((node) => node.id === id)?.label ?? id;
+
   return (
-    <div className={styles.list} aria-label="研判证据链" aria-live="polite">
-      {evidence.map((node, index) => {
+    <div className={styles.list} aria-label="研判证据链">
+      {conflicts?.length ? (
+        <section className={styles.conflictCard} aria-label="证据冲突与裁决">
+          <div className={styles.conflictHeading}>
+            <span><ShieldWarning size={18} weight="fill" />证据存在分歧</span>
+            <small>冲突不会被简单取最高分，下面说明最终裁定依据</small>
+          </div>
+          {conflicts.map((conflict) => (
+            <article className={styles.conflictItem} id={`conflict-${conflict.id}`} key={conflict.id}>
+              <h3>{conflict.title}</h3>
+              <p>{conflict.summary}</p>
+              <div className={styles.conflictSides}>
+                <div className={styles.conflictSide}>
+                  <span>安全侧信号</span>
+                  <strong>{conflict.left.conclusion}</strong>
+                  <p>{conflict.left.label}</p>
+                  <div className={styles.conflictEvidence}>
+                    {conflict.left.evidenceIds.map((id) => (
+                      <button type="button" key={id} onClick={() => onEvidenceFocus?.(id)}>{labelOf(id)}</button>
+                    ))}
+                  </div>
+                </div>
+                <div className={styles.conflictDivider}>VS</div>
+                <div className={styles.conflictSide}>
+                  <span>风险侧信号</span>
+                  <strong>{conflict.right.conclusion}</strong>
+                  <p>{conflict.right.label}</p>
+                  <div className={styles.conflictEvidence}>
+                    {conflict.right.evidenceIds.map((id) => (
+                      <button type="button" key={id} onClick={() => onEvidenceFocus?.(id)}>{labelOf(id)}</button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className={styles.conflictResolution}>
+                <strong>最终裁定</strong>
+                <p>{conflict.resolution}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+      ) : null}      {evidence.map((node, index) => {
         const Icon = riskIcon(node);
         const view = payloadView(node);
         const sandboxPayload = isSandboxPayload(node.payload) ? node.payload : null;
@@ -136,10 +213,18 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
         const screenshotUrl = sandboxPayload && !simulatedScreenshot ? sandboxPayload.sandbox.screenshotUrl : undefined;
         const screenshotReady = Boolean(screenshotUrl && readyScreenshots.has(screenshotUrl));
         const screenshotFailed = Boolean(screenshotUrl && failedScreenshots.has(screenshotUrl));
+        const visual = sandboxPayload ? visualFromSandbox(sandboxPayload.sandbox) : null;
+        // 交叉验证：视觉「索取敏感信息/仿冒品牌」应与 DOM 敏感字段或异常行为一致，不一致标存疑
+        const visualSuspect = Boolean(visual && sandboxPayload && (
+          (visual.solicitsSensitive && sandboxPayload.sandbox.formFields.length === 0)
+          || (visual.brandImpersonation && sandboxPayload.sandbox.formFields.length === 0 && sandboxPayload.sandbox.jsBehaviors.length === 0)
+        ));
 
         return (
           <motion.article
-            className={`${styles.node} ${node.type === "conclusion" ? styles.conclusion : ""}`}
+            id={`evidence-${node.id}`}
+            tabIndex={-1}
+            className={`${styles.node} ${node.type === "conclusion" ? styles.conclusion : ""} ${focusEvidenceId === node.id ? styles.nodeFocused : ""}`}
             key={node.id}
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -149,12 +234,12 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
             <div className={styles.nodeBody}>
               <div className={styles.nodeHeader}>
                 <div>
-                  <span className={styles.nodeType}>{node.type.toUpperCase()}</span>
+                  <span className={styles.nodeType}>E{index + 1} · {node.type.toUpperCase()}</span>
                   <strong>{node.label}</strong>
                 </div>
                 <time>{new Date(node.ts).toLocaleTimeString("zh-CN", { hour12: false })}</time>
               </div>
-              {!["input", "rag", "confidence"].includes(node.type) && <p>{view.description}</p>}
+              <p>{view.description}</p>
               {view.tags.length > 0 && (
                 <div className={styles.chips}>
                   {view.tags.map((tag, tagIndex) => <span key={`${tag}-${tagIndex}`}>{tag}</span>)}
@@ -322,6 +407,19 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
                     </section>
                   </div>
 
+                  {visual && (
+                    <section className={styles.visualBlock} aria-label="多模态视觉研判">
+                      <div className={styles.detailTitle}><ImageSquare size={16} />视觉研判（VLM）</div>
+                      <p>{visual.summary}</p>
+                      <div className={styles.signalChips}>
+                        {visual.brandImpersonation && <span>仿冒：{visual.brandImpersonation}</span>}
+                        {visual.solicitsSensitive && <span>索取敏感信息</span>}
+                        {visual.pressureTactics && <span>施压/限时话术</span>}
+                      </div>
+                      {visualSuspect && <p className={styles.muted}>视觉结论与页面文本/字段存在分歧，已标记「存疑」。</p>}
+                    </section>
+                  )}
+
                   <div className={styles.providerRow}>
                     <span>urlscan.io <strong>{providerLabels[sandboxPayload.sandboxMeta.providers.urlscan]}</strong></span>
                     <span>VirusTotal <strong>{providerLabels[sandboxPayload.sandboxMeta.providers.virustotal]}</strong></span>
@@ -351,9 +449,5 @@ export default function EvidenceChain({ evidence }: EvidenceChainProps) {
     </div>
   );
 }
-
-
-
-
 
 

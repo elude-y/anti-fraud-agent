@@ -14,6 +14,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import type { AnalysisStreamResult, RiskLevel } from "@/lib/contracts";
 import { buildRiskReasons, type RiskReasonId } from "@/lib/risk-explanation";
+import FeedbackBar from "@/components/feedback-bar";
 import styles from "./result-card.module.css";
 
 function riskClass(level: RiskLevel, classes: Record<string, string>) {
@@ -29,6 +30,8 @@ function sourceLabel(source: NonNullable<AnalysisStreamResult["sandboxMeta"]>["s
   if (source === "tier0") return "Tier0 离线模板";
   if (source === "urlscan") return "urlscan.io";
   if (source === "urlscan+virustotal") return "双源在线";
+  if (source === "lightweight") return "轻量动态检查";
+  if (source === "lightweight+virustotal") return "轻量检查 + VirusTotal";
   return "VirusTotal + Tier0";
 }
 
@@ -54,9 +57,10 @@ const toneClasses = {
 
 interface ResultCardProps {
   result: AnalysisStreamResult | null;
+  onCitationClick?: (evidenceId: string) => void;
 }
 
-export default function ResultCard({ result }: ResultCardProps) {
+export default function ResultCard({ result, onCitationClick }: ResultCardProps) {
   const reduceMotion = useReducedMotion();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
@@ -73,6 +77,13 @@ export default function ResultCard({ result }: ResultCardProps) {
 
   const dangerous = result.verdict !== "安全";
   const reasons = buildRiskReasons(result).slice(0, 4);
+  const citations = result.citations ?? [];
+  const conflicts = result.conflicts ?? [];
+  const evidenceLabel = (id: string) => result.evidenceChain.find((node) => node.id === id)?.label ?? id;
+  const evidenceNumber = new Map(result.evidenceChain.map((node, index) => [node.id, `E${index + 1}`]));
+  const evidenceRefLabel = (id: string) => `${evidenceNumber.get(id) ?? "E?"} · ${evidenceLabel(id)}`;
+  const reflectionLabel = result.reflection?.action === "accept" ? "通过" : result.reflection?.action === "retry" ? "已补查" : "降级";
+  const claimTypeLabel = (type: string) => type === "observed_fact" ? "观测事实" : type === "case_similarity" ? "案例相似" : type === "unverified_assumption" ? "待核验推断" : "规则推断";
   const copyReport = async () => {
     const report = [
       `SafeAgent 研判报告`,
@@ -83,6 +94,8 @@ export default function ResultCard({ result }: ResultCardProps) {
       `主要依据：${reasons.map((reason) => `${reason.label}（${reason.detail}）`).join("；")}`,
       `证据节点：${result.evidenceChain.length} 个`,
       `沙箱来源：${sourceLabel(result.sandboxMeta?.source ?? null)}`,
+      `逐句引用：${citations.map((claim) => `${claim.text} [${claim.evidenceIds.map(evidenceRefLabel).join("、")}]`).join("；") || "无"}`,
+      `证据冲突：${conflicts.map((conflict) => `${conflict.title}；${conflict.resolution}`).join("；") || "无"}`,
     ].join("\n");
 
     try {
@@ -97,8 +110,6 @@ export default function ResultCard({ result }: ResultCardProps) {
   return (
     <motion.div
       className={styles.body}
-      role="status"
-      aria-live="polite"
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.35 }}
@@ -113,6 +124,53 @@ export default function ResultCard({ result }: ResultCardProps) {
         </div>
       </div>
 
+      {result.refusal?.refused && (
+        <div className={styles.refusalBox} role="note">
+          <strong>证据不足，暂不给确定结论</strong>
+          <p>{result.refusal.reason}</p>
+          <p className={styles.refusalCandidates}>
+            候选结论：{result.refusal.candidates.map((candidate) => <span key={candidate}>{candidate}</span>)}
+          </p>
+        </div>
+      )}
+
+      {citations.length > 0 && (
+        <section className={styles.citations} aria-label="逐句证据引用">
+          <div className={styles.citationHeader}>
+            <span>逐句证据引用</span>
+            <strong>{citations.length} 条</strong>
+          </div>
+          <div className={styles.citationList}>
+            {citations.map((claim, index) => (
+              <div className={styles.citationItem} key={claim.id}>
+                <div className={styles.citationCopy}>
+                  <span>{index + 1}</span>
+                  <p>{claim.text}</p>
+                </div>
+                <div className={styles.citationRefs}>
+                  <small>{claimTypeLabel(claim.claimType)} · 该句置信度 {(claim.confidence * 100).toFixed(0)}%</small>
+                  {claim.evidenceIds.map((id) => (
+                    <button
+                      type="button"
+                      key={id}
+                      aria-label={`查看证据：${evidenceRefLabel(id)}`}
+                      onClick={() => onCitationClick?.(id)}
+                    >
+                      <LinkSimple size={11} />{evidenceRefLabel(id)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {conflicts.length > 0 && (
+        <div className={styles.conflictNotice}>
+          <WarningCircle size={14} weight="fill" />
+          证据存在分歧，已在证据链顶部解释最终裁定依据。
+        </div>
+      )}
       <section className={styles.reasonSection} aria-label={`为什么判为${result.verdict}`}>
         <div className={styles.reasonHeader}>
           <span>{result.verdict === "待核验" ? "还缺哪些证据" : dangerous ? "为什么判为危险" : "为什么判为安全"}</span>
@@ -141,6 +199,8 @@ export default function ResultCard({ result }: ResultCardProps) {
 
       <p className={styles.suggestion}>{result.suggestion}</p>
 
+      <FeedbackBar input={result.input} verdict={result.verdict} confidence={result.confidence} />
+
       <button className={styles.copyButton} type="button" onClick={copyReport}>
         {copyState === "copied" ? <CheckCircle size={16} weight="fill" /> : <ClipboardText size={16} />}
         {copyState === "copied" ? "检测报告已复制" : copyState === "failed" ? "复制失败，请重试" : "一键复制检测报告"}
@@ -150,9 +210,9 @@ export default function ResultCard({ result }: ResultCardProps) {
         <span><ShieldCheck size={15} />证据节点<strong>{result.evidenceChain.length} 个</strong></span>
         <span><Cube size={15} />沙箱来源<strong>{sourceLabel(result.sandboxMeta?.source ?? null)}</strong></span>
         <span><Clock size={15} />沙箱响应<strong>{result.sandboxMeta ? `${result.sandboxMeta.latencyMs} ms` : "无需调用"}</strong></span>
-        <span><CheckCircle size={15} />链路状态<strong>可回放</strong></span>
+        <span><CheckCircle size={15} />快照状态<strong>已保存到本机</strong></span>
         {result.reflection && (
-          <span><ShieldCheck size={15} />自检<strong>{result.reflection.action === "accept" ? "通过" : "降级"}</strong></span>
+          <span><ShieldCheck size={15} />自检<strong>{reflectionLabel}</strong></span>
         )}
       </div>
     </motion.div>

@@ -75,6 +75,12 @@ checks.malicious = malicious.verdict === "诈骗"
   && malicious.sandbox.formFields.includes("银行卡号")
   && malicious.sandbox.screenshotUrl === undefined
   && malicious.sandbox.raw?.screenshotType === "not-captured";
+checks.agentContract = malicious.reflection?.checks?.length === 6
+  && malicious.trace?.some((step) => step.kind === "reflection")
+  && malicious.trace?.some((step) => step.kind === "final")
+  && malicious.citations?.length > 0
+  && malicious.citations.every((claim) => claim.evidenceIds?.length > 0)
+  && malicious.metrics?.reflectionChecks === 6
 
 const safe = await analyze("https://www.gov.cn/zhengce/", "link");
 checks.safe = safe.verdict === "安全"
@@ -152,7 +158,6 @@ console.log(JSON.stringify({
     message: pii.verdict,
   },
 }, null, 2));
-
 
 
 

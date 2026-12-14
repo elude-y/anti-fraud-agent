@@ -3,21 +3,27 @@
 import { useChat } from "@ai-sdk/react";
 import {
   ArrowClockwise,
+  Brain,
+  ChartBar,
   ChatCircleDots,
   Cube,
   DownloadSimple,
   Gauge,
+  ImageSquare,
   LinkSimple,
   Sparkle,
 } from "@phosphor-icons/react";
 import { DefaultChatTransport } from "ai";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import EvidenceChain from "@/components/evidence-chain/evidence-chain";
+import AgentTrace from "@/components/agent-trace/agent-trace";
+import RunMetrics from "@/components/run-metrics/run-metrics";
 import ResultCard from "@/components/result-card/result-card";
 import ScreenshotInput from "@/components/screenshot-input";
 import StageTimeline from "@/components/stages/stage-timeline";
 import { loadStoredAnalysis, saveStoredAnalysis } from "@/lib/analysis-store";
 import type {
+  AgentTraceStep,
   AnalysisStage,
   AnalysisStreamResult,
   EvidenceNode,
@@ -28,7 +34,8 @@ import type {
 import type { HistoryRecord } from "@/lib/demo-data";
 import styles from "@/app/workspace.module.css";
 
-type Mode = "link" | "message";
+type Mode = "link" | "message" | "screenshot";
+type InspectorTab = "evidence" | "trace" | "metrics";
 
 const transport = new DefaultChatTransport<SafeAgentUIMessage>({
   api: "/api/analyze",
@@ -51,7 +58,7 @@ const runningLabels: Record<string, string> = {
   reflection: "反思自检中",
 };
 
-const samples = {
+const samples: Record<Mode, string[]> = {
   link: [
     "https://claim-express.example.cn/refund",
     "https://etc-renew.example.cn/security",
@@ -62,6 +69,7 @@ const samples = {
     "【ETC】您的账户已过期失效，请点击链接续约，逾期将停用：https://etc-renew.example.cn",
     "我是平台客服，您的订单异常需要办理退款，请添加客服并提供验证码",
   ],
+  screenshot: [],
 };
 
 function sourceLabel(source: NonNullable<AnalysisStreamResult["sandboxMeta"]>["source"] | null) {
@@ -112,6 +120,29 @@ function buildReportText(result: AnalysisStreamResult, evidence: EvidenceNode[])
     }
   });
   lines.push("");
+  if (result.citations?.length) {
+    lines.push("## 逐句证据引用");
+    result.citations.forEach((claim, index) => {
+      const labels = claim.evidenceIds.map((id) => { const index = evidence.findIndex((node) => node.id === id); return index >= 0 ? `E${index + 1} ${evidence[index].label}` : "E? 引用缺失"; }).join("、");
+      lines.push(`${index + 1}. ${claim.text}（证据：${labels}；置信度 ${(claim.confidence * 100).toFixed(0)}%）`);
+    });
+    lines.push("");
+  }
+  if (result.conflicts?.length) {
+    lines.push("## 证据冲突与裁决");
+    result.conflicts.forEach((conflict) => {
+      lines.push(`- ${conflict.title}：${conflict.left.label}=${conflict.left.conclusion}；${conflict.right.label}=${conflict.right.conclusion}。裁决：${conflict.resolution}`);
+    });
+    lines.push("");
+  }
+  if (result.trace?.length) {
+    lines.push("## Agent 执行轨迹（可审计摘要）");
+    result.trace.forEach((step) => {
+      const duration = typeof step.durationMs === "number" ? `${step.durationMs}ms` : "未记录";
+      lines.push(`${step.step}. [${step.kind}] ${step.title}：${step.status}；耗时 ${duration}${step.outputSummary ? `；${step.outputSummary}` : ""}`);
+    });
+    lines.push("");
+  }
   lines.push("---");
   lines.push("本报告由 SafeAgent 自动生成，仅供风险提示参考，不构成正式安全认定。");
   return lines.join("\n");
@@ -131,6 +162,9 @@ export default function AnalysisWorkbench() {
   const [replayLabel, setReplayLabel] = useState("");
   const persistedRef = useRef(false);
   const [caseSource, setCaseSource] = useState<{ url: string; title: string } | null>(null);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>("evidence");
+  const [liveTrace, setLiveTrace] = useState<AgentTraceStep[]>([]);
+  const [focusedEvidenceId, setFocusedEvidenceId] = useState<string | null>(null);
 
   function resetRunState() {
     setActiveStage(-1);
@@ -142,8 +176,36 @@ export default function AnalysisWorkbench() {
     setError("");
     setReplayLabel("");
     persistedRef.current = false;
+    setInspectorTab("evidence");
+    setLiveTrace([]);
+    setFocusedEvidenceId(null);
   }
 
+  function focusEvidence(id: string) {
+    setInspectorTab("evidence");
+    setFocusedEvidenceId(id);
+    window.setTimeout(() => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      document.getElementById(`evidence-${id}`)?.scrollIntoView({ behavior, block: "center" });
+      setFocusedEvidenceId(null);
+    }, 80);
+  }
+
+  function handleInspectorKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const tabs: InspectorTab[] = ["evidence", "trace", "metrics"];
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const nextIndex = event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? tabs.length - 1
+        : event.key === "ArrowLeft"
+          ? (index - 1 + tabs.length) % tabs.length
+          : (index + 1) % tabs.length;
+    const nextTab = tabs[nextIndex];
+    setInspectorTab(nextTab);
+    window.setTimeout(() => document.getElementById(`inspector-tab-${nextTab}`)?.focus(), 0);
+  }
   function persistResult(analysis: AnalysisStreamResult) {
     if (persistedRef.current) return;
     persistedRef.current = true;
@@ -235,7 +297,19 @@ export default function AnalysisWorkbench() {
 
       if (part.type === "data-evidence") {
         const node = part.data as EvidenceNode;
-        setEvidence((current) => current.some((n) => n.id === node.id) ? current : [...current, node]);
+        setEvidence((current) => current.some((n) => n.id === node.id) ? current.map((item) => item.id === node.id ? node : item) : [...current, node]);
+        return;
+      }
+
+      if (part.type === "data-trace") {
+        const step = part.data as AgentTraceStep;
+        setLiveTrace((current) => {
+          const index = current.findIndex((item) => item.id === step.id);
+          if (index < 0) return [...current, step];
+          const next = [...current];
+          next[index] = step;
+          return next;
+        });
         return;
       }
 
@@ -243,6 +317,7 @@ export default function AnalysisWorkbench() {
         const result = part.data as AnalysisStreamResult;
         setResult(result);
         setEvidence(result.evidenceChain);
+        setLiveTrace(result.trace ?? []);
         setCompletedStages(7);
         setActiveStage(-1);
         setActiveTool("");
@@ -278,6 +353,8 @@ export default function AnalysisWorkbench() {
           setMode(snapshot.mode);
           setEvidence(snapshot.result.evidenceChain);
           setResult(snapshot.result);
+          setLiveTrace(snapshot.result.trace ?? []);
+          setInspectorTab("evidence");
           setCompletedStages(7);
           setSkippedStages(snapshot.result.path === "fast" && snapshot.result.decision?.action !== "reputation" ? [3] : []);
           setReplayLabel(`已载入 ${snapshot.result.verdict} 研判快照`);
@@ -317,14 +394,14 @@ export default function AnalysisWorkbench() {
   const runAnalysis = () => {
     const nextInput = input.trim();
     if (!nextInput) {
-      setError(`请先输入需要研判的${mode === "link" ? "链接" : "短信内容"}`);
+      setError(`请先输入需要研判的${mode === "link" ? "链接" : mode === "screenshot" ? "截图内容" : "短信内容"}`);
       return;
     }
 
     clearError();
     resetRunState();
     setMessages([]);
-    void sendMessage({ text: nextInput }, { body: { mode } });
+    void sendMessage({ text: nextInput }, { body: { mode: mode === "screenshot" ? "message" : mode } });
   };
 
   const switchMode = (nextMode: Mode) => {
@@ -350,6 +427,9 @@ export default function AnalysisWorkbench() {
               <button className={mode === "message" ? styles.modeActive : ""} type="button" role="tab" aria-selected={mode === "message"} onClick={() => switchMode("message")}>
                 <ChatCircleDots size={16} />短信
               </button>
+              <button className={mode === "screenshot" ? styles.modeActive : ""} type="button" role="tab" aria-selected={mode === "screenshot"} onClick={() => switchMode("screenshot")}>
+                <ImageSquare size={16} />截图 / 二维码
+              </button>
             </div>
           </div>
 
@@ -359,10 +439,10 @@ export default function AnalysisWorkbench() {
                 ref={inputRef}
                 value={input}
                 maxLength={500}
-                aria-label={mode === "link" ? "输入可疑链接" : "输入可疑短信"}
+                aria-label={mode === "link" ? "输入可疑链接" : mode === "screenshot" ? "截图识别文本" : "输入可疑短信"}
                 aria-invalid={Boolean(displayedError)}
                 aria-describedby={displayedError ? "analysis-input-error" : undefined}
-                placeholder={mode === "link" ? "粘贴需要研判的链接，例如：https://example.com" : "粘贴完整短信内容，保留发送方、话术和链接信息"}
+                placeholder={mode === "link" ? "粘贴需要研判的链接，例如：https://example.com" : mode === "screenshot" ? "上传截图后自动识别文字，可手动补充或修改" : "粘贴完整短信内容，保留发送方、话术和链接信息"}
                 onChange={(event) => { setInput(event.target.value); setError(""); }}
                 disabled={running}
                 onKeyDown={(event) => {
@@ -371,7 +451,7 @@ export default function AnalysisWorkbench() {
               />
               <span className={styles.charCount}>{input.length}/500</span>
             </div>
-            {mode === "message" && <ScreenshotInput disabled={running} onText={(text) => { setInput(text); setError(""); setCaseSource(null); }} />}
+            {mode !== "link" && <ScreenshotInput disabled={running} onText={(text) => { setInput(text); setError(""); setCaseSource(null); }} />}
             {displayedError && <p className={styles.inputError} id="analysis-input-error" role="alert">{displayedError}</p>}
             {caseSource && (
               <div className={styles.caseSource} role="note">
@@ -415,21 +495,79 @@ export default function AnalysisWorkbench() {
       </div>
 
       <div className={styles.resultsGrid}>
-        <section className={styles.panel}>
+        <section className={`${styles.panel} ${styles.analysisDetail}`}>
           <div className={styles.panelHeader}>
             <div className={styles.panelIconTitle}>
               <span><Cube size={21} /></span>
-              <h2>证据链</h2>
+              <h2>Agent 研判详情</h2>
             </div>
             {evidence.length > 0 && (
-              <button className={styles.textButton} type="button" onClick={resetAnalysis}>
-                <ArrowClockwise size={15} />重新研判
-              </button>
+              <div className={styles.panelHeaderActions}>
+                <button className={styles.textButton} type="button" onClick={resetAnalysis}>
+                  <ArrowClockwise size={15} />重新研判
+                </button>
+              </div>
             )}
           </div>
-          <EvidenceChain evidence={evidence} />
+          <div className={styles.inspectorTabs} role="tablist" aria-label="研判详情视图">
+            <button
+              id="inspector-tab-evidence"
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === "evidence"}
+              aria-controls="inspector-panel"
+              tabIndex={inspectorTab === "evidence" ? 0 : -1}
+              className={inspectorTab === "evidence" ? styles.inspectorTabActive : ""}
+              onClick={() => setInspectorTab("evidence")}
+              onKeyDown={(event) => handleInspectorKeyDown(event, 0)}
+            >
+              <Cube size={15} />证据链
+            </button>
+            <button
+              id="inspector-tab-trace"
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === "trace"}
+              aria-controls="inspector-panel"
+              tabIndex={inspectorTab === "trace" ? 0 : -1}
+              className={inspectorTab === "trace" ? styles.inspectorTabActive : ""}
+              onClick={() => setInspectorTab("trace")}
+              onKeyDown={(event) => handleInspectorKeyDown(event, 1)}
+            >
+              <Brain size={15} />Agent 轨迹
+            </button>
+            <button
+              id="inspector-tab-metrics"
+              type="button"
+              role="tab"
+              aria-selected={inspectorTab === "metrics"}
+              aria-controls="inspector-panel"
+              tabIndex={inspectorTab === "metrics" ? 0 : -1}
+              className={inspectorTab === "metrics" ? styles.inspectorTabActive : ""}
+              onClick={() => setInspectorTab("metrics")}
+              onKeyDown={(event) => handleInspectorKeyDown(event, 2)}
+            >
+              <ChartBar size={15} />运行指标
+            </button>
+          </div>
+          <div
+            id="inspector-panel"
+            role="tabpanel"
+            aria-labelledby={`inspector-tab-${inspectorTab}`}
+            className={styles.inspectorPanel}
+          >
+            {inspectorTab === "evidence" && (
+              <EvidenceChain
+                evidence={evidence}
+                conflicts={result?.conflicts}
+                focusEvidenceId={focusedEvidenceId}
+                onEvidenceFocus={focusEvidence}
+              />
+            )}
+            {inspectorTab === "trace" && <AgentTrace trace={result?.trace?.length ? result.trace : liveTrace} />}
+            {inspectorTab === "metrics" && <RunMetrics result={result} />}
+          </div>
         </section>
-
         <aside className={styles.panel + " " + styles.analysisConclusion}>
           <div className={styles.panelHeader}>
             <div className={styles.panelIconTitle}>
@@ -442,7 +580,7 @@ export default function AnalysisWorkbench() {
               </button>
             )}
           </div>
-          <ResultCard result={result} />
+          <ResultCard result={result} onCitationClick={focusEvidence} />
           {result?.followUp && (
             <div className={styles.followUp}>
               <p>{result.followUp}</p>

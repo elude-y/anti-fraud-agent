@@ -6,12 +6,17 @@ import { normalize } from "@/lib/agent/normalize";
 import { computeRuleScore, isPreventionNotice, isRoutineNotice } from "@/lib/agent/rules";
 import { decidePath } from "@/lib/agent/stateMachine";
 import { finalizeVerdict } from "@/lib/agent/synthesize";
+import { buildCitedClaims } from "@/lib/agent/citation";
+import { AgentTraceBuilder } from "@/lib/agent/trace";
 import { runReflection } from "@/lib/agent/reflection";
-import { asRiskLevel, inputCategory, MIN_RAG_SIMILARITY, relevantRagMatch } from "@/lib/agent/verdict";
+import { decideRefusal } from "@/lib/agent/calibration";
+import { asRiskLevel, inputCategory, relevantRagMatch } from "@/lib/agent/verdict";
 import type {
+  AgentTraceStep,
   AnalysisStage,
   AnalysisStreamResult,
   AnalysisTool,
+  EvidenceConflict,
   EvidenceNode,
   RiskLevel,
   SafeAgentUIMessage,
@@ -82,10 +87,57 @@ function sandboxSourceLabel(source: SandboxEnvelope["source"]) {
   return "Tier0 离线模板";
 }
 
+function makeSandboxPayload(
+  normalized: Awaited<ReturnType<typeof normalize>>,
+  sandbox: SandboxEnvelope,
+): SandboxEvidencePayload {
+  const simulated = sandbox.source === "tier0" || sandbox.source === "virustotal+tier0";
+  const jumpVerb = simulated ? "离线模板推演" : "检查得到";
+  return {
+    description: normalized.urls.length
+      ? `${jumpVerb} ${sandbox.result.redirectChain.length} 段跳转、${sandbox.result.formFields.length} 个表单字段与 ${sandbox.result.jsBehaviors.length} 项脚本行为${simulated ? "（模板推演，页面行为未验证）" : "。"}`
+      : "未提取到链接，沙箱仅对短信文本及可用威胁线索进行离线评估。",
+    tags: [
+      sandboxSourceLabel(sandbox.source),
+      ...sandbox.result.formFields.slice(0, 3),
+      ...sandbox.result.jsBehaviors.slice(0, 2),
+    ],
+    sandbox: sandbox.result,
+    sandboxMeta: {
+      source: sandbox.source,
+      latencyMs: sandbox.latencyMs,
+      providers: sandbox.providers,
+      fallbackReasons: sandbox.fallbackReasons,
+    },
+  };
+}
+
+function makeSandboxNode(
+  normalized: Awaited<ReturnType<typeof normalize>>,
+  sandbox: SandboxEnvelope,
+  sequence: number,
+): EvidenceNode {
+  const simulated = sandbox.source === "tier0" || sandbox.source === "virustotal+tier0";
+  return evidenceNode("sandbox", simulated ? "离线模板与域名线索" : "在线链接检查结果", makeSandboxPayload(normalized, sandbox), sequence);
+}
+
+async function withTimeout<T>(task: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      task,
+      new Promise<T>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${label}超时`)), ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 function finalConfidenceScore(
   baseScore: number,
   sandbox: SandboxEnvelope | null,
-  _trustedMatch: Awaited<ReturnType<typeof rag_search>>["matches"][number] | null,
 ) {
   if (!sandbox) return baseScore;
 
@@ -222,6 +274,15 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
       writer.write({ type: "start", messageId: crypto.randomUUID() });
 
       try {
+        const runStartedAt = Date.now();
+        const runId = crypto.randomUUID();
+        const trace = new AgentTraceBuilder(runId, (step) => {
+          writer.write({
+            type: "data-trace",
+            id: `trace-${step.id}-${step.status}`,
+            data: step,
+          });
+        });
         emitStage("normalize", "active");
         const normalized = await normalize(input);
         const redactedInput = redactInput(input, normalized.urls);
@@ -238,13 +299,28 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
         }, 0);
         emitEvidence(inputNode);
         emitStage("normalize", "done");
+        const planTraceId = trace.start("plan", "制定研判路径", {
+          inputSummary: normalized.urls.length > 0
+            ? `已识别 ${normalized.urls.length} 个链接、${normalized.riskKeywords.length} 个风险词。`
+            : `已识别短信文本与 ${normalized.riskKeywords.length} 个风险词。`,
+        });
 
         emitStage("rag", "active");
+        const ragTraceId = trace.start("tool", "案例库检索", {
+          toolName: "rag_search",
+          inputSummary: "使用脱敏文本检索案例库。",
+        });
         emitTool("rag_search", "start", { query: redactedInput });
         const rag = variant === "rule-only" || isPreventionNotice(normalized) || isRoutineNotice(normalized)
           ? { matches: [], topSimilarity: 0, labelAgreement: 0, coverageScore: 0 }
           : await rag_search(redactedInput);
         emitTool("rag_search", "done", rag);
+        trace.finish(ragTraceId, {
+          status: rag.matches.length > 0 ? "success" : "success",
+          outputSummary: rag.matches.length
+            ? `返回 ${rag.matches.length} 条案例，Top-1 相似度 ${(rag.topSimilarity * 100).toFixed(0)}%。`
+            : "未检索到高相关案例。",
+        });
         const ragNode = evidenceNode("rag", "案例库检索完成", {
           description: rag.matches.length
             ? `返回 ${rag.matches.length} 条相似案例，Top-1 相似度 ${(rag.topSimilarity * 100).toFixed(0)}%。`
@@ -265,14 +341,47 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
         const pathDecision = variant === "full"
           ? await decidePath(confidence, normalized, redactedInput, trustedMatch, canCheckReputation)
           : { action: "finish" as const, planner: "rule" as const, reason: "仅使用当前评测组允许的信号。", query: undefined, inducement: undefined, prevention: undefined };
+        let repairNode: EvidenceNode | null = null;
+        let repairBudgetUsed = false;
         if (pathDecision.action === "retrieve" && pathDecision.query) {
-          emitTool("rag_search", "start");
-          const refined = await rag_search(redactedInput + " " + pathDecision.query);
-          trustedMatch ??= relevantRagMatch(refined, normalized);
-          emitTool("rag_search", "done");
+          repairBudgetUsed = true;
+          const plannerRepairTraceId = trace.start("repair", "规划器补查案例", {
+            toolName: "rag_search",
+            inputSummary: `按「${pathDecision.query}」类别补充检索。`,
+          });
+          emitTool("rag_search", "start", { reason: "规划器判断需要补充案例" });
+          const refined = await withTimeout(
+            rag_search(redactedInput + " " + pathDecision.query),
+            6_000,
+            "规划器案例补查",
+          );
+          const refinedMatch = relevantRagMatch(refined, normalized);
+          if (refinedMatch) trustedMatch ??= refinedMatch;
+          repairNode = evidenceNode("repair", "规划器补查结果", {
+            description: refinedMatch ? `补查采信案例：${refinedMatch.title}。` : "补查未找到可采信案例。",
+            tags: ["规划器补查", pathDecision.query],
+            succeeded: Boolean(refinedMatch),
+          }, 7);
+          emitEvidence(repairNode);
+          emitTool("rag_search", "done", { succeeded: Boolean(refinedMatch) });
+          trace.finish(plannerRepairTraceId, {
+            status: refinedMatch ? "success" : "failed",
+            outputSummary: refinedMatch ? `补查采信案例：${refinedMatch.title}。` : "补查未找到可采信案例。",
+            evidenceIds: [repairNode.id],
+          });
         }
+        trace.finish(planTraceId, {
+          outputSummary: pathDecision.reason,
+          evidenceIds: [inputNode.id],
+        });
         let needsSandbox = pathDecision.action === "sandbox";
         const pathReason = pathDecision.reason;
+        let finalDecisionAction = pathDecision.action;
+        let finalDecisionReason = pathDecision.reason;
+        const needsContext = pathDecision.action === "clarify";
+        const confidenceTraceId = trace.start("observation", "评估前置证据", {
+          inputSummary: `规则分 ${(ruleScore * 100).toFixed(0)}%，Top-1 ${(rag.topSimilarity * 100).toFixed(0)}%。`,
+        });
         const confidenceNode = evidenceNode("confidence", "前置检索信号评估", {
           description: `沙箱前证据充分度 ${(confidence.score * 100).toFixed(0)}%，标签一致性 ${(rag.labelAgreement * 100).toFixed(0)}%，关键要素覆盖度 ${(rag.coverageScore * 100).toFixed(0)}%。${pathReason}`,
           tags: [
@@ -287,6 +396,10 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           action: pathDecision.action,
         }, 2);
         emitEvidence(confidenceNode);
+        trace.finish(confidenceTraceId, {
+          outputSummary: `证据充分度 ${(confidence.score * 100).toFixed(0)}%，路径决策：${pathReason}`,
+          evidenceIds: [confidenceNode.id],
+        });
         emitStage("confidence", "done");
 
         let sandbox: SandboxEnvelope | null = null;
@@ -294,6 +407,10 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
         // 纯文本（无 URL）不进沙箱：沙箱只能对链接做动态验证，无链接时由 RAG + 规则定论
         let reputation: { verdict: RiskLevel; detail: string } | undefined;
         if (pathDecision.action === "reputation" && reputationTarget) {
+          const reputationTraceId = trace.start("tool", "查询域名信誉", {
+            toolName: "check_ioc",
+            inputSummary: "仅查询域名信誉，不提交页面内容。",
+          });
           emitStage("sandbox", "active");
           emitTool("check_ioc", "start");
           try {
@@ -307,11 +424,19 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
             // An unavailable or inconclusive reputation check proceeds to the existing verification path.
           }
           emitTool("check_ioc", "done");
+          trace.finish(reputationTraceId, {
+            status: reputation ? "success" : "skipped",
+            outputSummary: reputation?.detail ?? "域名信誉未形成额外风险信号。",
+          });
           needsSandbox = !reputation;
           if (reputation) emitStage("sandbox", "done");
         }
-        const path = needsSandbox ? "sandbox" : "fast";
+        let path: "fast" | "sandbox" = needsSandbox ? "sandbox" : "fast";
         if (needsSandbox && normalized.urls.length > 0) {
+          const sandboxTraceId = trace.start("tool", "链接行为验证", {
+            toolName: "sandbox_analyze",
+            inputSummary: "仅对规范化后的公网链接执行验证。",
+          });
           emitStage("sandbox", "active");
           emitTool("sandbox_analyze", "start", {
             url: normalized.urls[0] ? redactUrlForDisplay(normalized.urls[0]) : null,
@@ -324,52 +449,49 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
             providers: sandbox.providers,
             fallbackReasons: sandbox.fallbackReasons,
           });
-          const simulated = sandbox.source === "tier0" || sandbox.source === "virustotal+tier0";
-          const jumpVerb = simulated ? "离线模板推演" : "检查得到";
-          const sandboxPayload: SandboxEvidencePayload = {
-            description: normalized.urls.length
-              ? `${jumpVerb} ${sandbox.result.redirectChain.length} 段跳转、${sandbox.result.formFields.length} 个表单字段与 ${sandbox.result.jsBehaviors.length} 项脚本行为${simulated ? "（模板推演，页面行为未验证）" : "。"}`
-              : "未提取到链接，沙箱仅对短信文本及可用威胁线索进行离线评估。",
-            tags: [
-              sandboxSourceLabel(sandbox.source),
-              ...sandbox.result.formFields.slice(0, 3),
-              ...sandbox.result.jsBehaviors.slice(0, 2),
-            ],
-            sandbox: sandbox.result,
-            sandboxMeta: {
-              source: sandbox.source,
-              latencyMs: sandbox.latencyMs,
-              providers: sandbox.providers,
-              fallbackReasons: sandbox.fallbackReasons,
-            },
-          };
-          sandboxNode = evidenceNode("sandbox", simulated ? "离线模板与域名线索" : "在线链接检查结果", sandboxPayload, 3);
+          sandboxNode = makeSandboxNode(normalized, sandbox, 3);
           emitEvidence(sandboxNode);
+          trace.finish(sandboxTraceId, {
+            outputSummary: `沙箱来源：${sandboxSourceLabel(sandbox.source)}；结论：${sandbox.result.verdict}。`,
+            evidenceIds: [sandboxNode.id],
+          });
           emitStage("sandbox", "done");
         } else if (!reputation) {
           emitStage("sandbox", "skipped");
+          const sandboxTraceId = trace.start("observation", "链接行为验证", {
+            inputSummary: "本次输入没有可执行的链接。",
+          });
+          trace.skip(sandboxTraceId, "已跳过沙箱，结论由文本、案例与规则证据形成。");
         }
 
         emitStage("synthesis", "active");
-        const baseline = buildResult({ normalized, sandbox, trustedMatch, ruleScore, needsContext: false, reputation });
+        const baseline = buildResult({ normalized, sandbox, trustedMatch, ruleScore, needsContext, reputation });
         const prevention = pathDecision.prevention;
         if (prevention) trustedMatch = null;
         const semanticScore = prevention ? 0 : pathDecision.inducement ? Math.max(0.3, ruleScore) : ruleScore;
-        const analyzed = buildResult({
-          normalized, sandbox, trustedMatch, ruleScore: semanticScore, prevention, reputation,
-          needsContext: false,
+        const synthesisTraceId = trace.start("observation", "综合研判", {
+          inputSummary: `规则分 ${(semanticScore * 100).toFixed(0)}%，采信案例：${trustedMatch ? trustedMatch.category : "无"}。`,
         });
-        const previousVerdict = baseline.verdict !== analyzed.verdict ? baseline.verdict : undefined;
-        const followUp = analyzed.verdict === "待核验"
+        let analyzed = buildResult({
+          normalized, sandbox, trustedMatch, ruleScore: semanticScore, prevention, reputation,
+          needsContext,
+        });
+        let previousVerdict = baseline.verdict !== analyzed.verdict ? baseline.verdict : undefined;
+        let followUp = analyzed.verdict === "待核验"
           ? "请补充消息来自谁，以及对方具体要求你做什么。"
           : undefined;
-        const templateOnly = sandbox && (sandbox.source === "tier0" || sandbox.source === "virustotal+tier0")
-          && !isReservedAnalysisHost(extractHttpUrl(normalized.urls[0] ?? "")?.hostname ?? "")
-          && (sandbox.result.verdict !== "安全" || analyzed.verdict !== "安全");
-        const confidenceScore = templateOnly
-          ? Math.max(confidence.score, sandbox?.observedVerdict ? 0.65 : 0)
-          : finalConfidenceScore(confidence.score, sandbox, trustedMatch);
-        const synthesisNode = evidenceNode("synthesis", "综合研判依据", {
+        const scoreConfidence = (current: typeof analyzed) => {
+          const trustedSafe = sandbox?.source === "tier0" && sandbox.result.verdict === "安全" && current.verdict === "安全";
+          if (trustedSafe) return Math.max(confidence.score, 0.9);
+          const templateOnly = sandbox && (sandbox.source === "tier0" || sandbox.source === "virustotal+tier0")
+            && !isReservedAnalysisHost(extractHttpUrl(normalized.urls[0] ?? "")?.hostname ?? "")
+            && (sandbox.result.verdict !== "安全" || current.verdict !== "安全");
+          return templateOnly
+            ? Math.max(confidence.score, sandbox?.observedVerdict ? 0.65 : 0)
+            : finalConfidenceScore(confidence.score, sandbox);
+        };
+        let confidenceScore = scoreConfidence(analyzed);
+        let synthesisNode = evidenceNode("synthesis", "综合研判依据", {
           description: analyzed.summary,
           tags: [
             trustedMatch?.category ?? "无采信案例",
@@ -380,12 +502,19 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           ],
         }, 4);
         emitEvidence(synthesisNode);
+        trace.finish(synthesisTraceId, {
+          outputSummary: analyzed.summary,
+          evidenceIds: [synthesisNode.id],
+        });
         emitStage("synthesis", "done");
 
-        // ── 反思自检（Reflection）：结论输出前审查证据是否自洽 ──
+        // ── 反思自检（Reflection）：先审查，再决定是否执行一次受控补查 ──
         emitStage("reflection", "active");
-        emitTool("reflection", "start");
-        const reflection = runReflection({
+        emitTool("reflection", "start", { round: 1 });
+        const reflectionTraceId = trace.start("reflection", "执行反思自检", {
+          inputSummary: "检查证据覆盖、冲突、上下文与处置安全。",
+        });
+        let reflection = runReflection({
           input: redactedInput,
           verdict: analyzed.verdict,
           confidence: confidenceScore,
@@ -395,39 +524,182 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           ragMatch: trustedMatch,
           sandbox,
           hasUrl: normalized.urls.length > 0,
+          retryAttempted: repairBudgetUsed,
         });
         emitTool("reflection", "done", reflection);
+        trace.finish(reflectionTraceId, {
+          status: reflection.action === "downgrade" ? "failed" : "success",
+          outputSummary: reflection.summary,
+          evidenceIds: [synthesisNode.id, confidenceNode.id],
+        });
+
+        let retryAttempted = repairBudgetUsed;
+        if (reflection.action === "retry" && reflection.retrySuggestion) {
+          retryAttempted = true;
+          finalDecisionReason = "自检触发一次受控补查，补查后重新研判。";
+          const suggestion = reflection.retrySuggestion;
+          const repairTraceId = trace.start("repair", "执行一次受控补查", {
+            toolName: suggestion.tool,
+            inputSummary: suggestion.reason,
+          });
+          emitTool(suggestion.tool, "start", { reason: suggestion.reason });
+          let repairSucceeded = false;
+          let repairDescription = "补查未获得新的有效证据。";
+          try {
+            if (suggestion.tool === "rag_search") {
+              const refined = await withTimeout(
+                rag_search(suggestion.query ?? redactedInput),
+                6_000,
+                "案例补查",
+              );
+              const retriedMatch = relevantRagMatch(refined, normalized);
+              if (retriedMatch) {
+                trustedMatch ??= retriedMatch;
+                repairDescription = `补查采信案例：${retriedMatch.title}。`;
+                repairSucceeded = true;
+              }
+            } else if (suggestion.tool === "sandbox_analyze" && normalized.urls[0]) {
+              sandbox = await withTimeout(
+                sandboxAnalyze(normalized.urls[0], input, { forceTier0: parsed.data.forceTier0 }),
+                6_000,
+                "沙箱补查",
+              );
+              sandboxNode = makeSandboxNode(normalized, sandbox, 7);
+              emitEvidence(sandboxNode);
+              path = "sandbox";
+              finalDecisionAction = "sandbox";
+              repairDescription = `补查沙箱来源：${sandboxSourceLabel(sandbox.source)}。`;
+              repairSucceeded = true;
+            } else if (suggestion.tool === "check_ioc" && reputationTarget) {
+              const found = await withTimeout(
+                checkIoc(reputationTarget.hostname, "domain"),
+                6_000,
+                "信誉补查",
+              );
+              if (found.malicious || found.suspicious) {
+                reputation = { verdict: found.malicious >= 3 ? "高危" : "可疑", detail: found.hit.verdict + "。仅核查域名信誉。" };
+                repairDescription = reputation.detail;
+                repairSucceeded = true;
+              }
+            }
+          } catch (error) {
+            repairDescription = error instanceof Error ? error.message : "补查失败";
+          }
+          emitTool(suggestion.tool, "done", { succeeded: repairSucceeded, description: repairDescription });
+          trace.finish(repairTraceId, {
+            status: repairSucceeded ? "success" : "failed",
+            outputSummary: repairDescription,
+            toolName: suggestion.tool,
+            ...(repairSucceeded ? {} : { error: repairDescription }),
+          });
+          repairNode = evidenceNode("repair", "受控补查结果", {
+            description: repairDescription,
+            tags: [repairSucceeded ? "补查成功" : "补查失败", suggestion.tool],
+            tool: suggestion.tool,
+            succeeded: repairSucceeded,
+          }, 7);
+          emitEvidence(repairNode);
+
+          analyzed = buildResult({
+            normalized, sandbox, trustedMatch, ruleScore: semanticScore, prevention, reputation,
+            needsContext,
+          });
+          previousVerdict = baseline.verdict !== analyzed.verdict ? baseline.verdict : previousVerdict;
+          followUp = analyzed.verdict === "待核验"
+            ? "请补充消息来自谁，以及对方具体要求你做什么。"
+            : undefined;
+          confidenceScore = scoreConfidence(analyzed);
+          Object.assign(confidenceNode.payload as Record<string, unknown>, {
+            description: `补查后证据充分度 ${(confidenceScore * 100).toFixed(0)}%，复核结果：${analyzed.verdict}。`,
+            score: confidenceScore,
+            path,
+          });
+          emitEvidence(confidenceNode);
+          synthesisNode = evidenceNode("synthesis", "补查后综合研判", {
+            description: analyzed.summary,
+            tags: [
+              trustedMatch?.category ?? "无采信案例",
+              "补查后复核",
+              sandbox ? sandboxSourceLabel(sandbox.source) : "文本研判",
+            ],
+          }, 4);
+          emitEvidence(synthesisNode);
+
+          emitTool("reflection", "start", { round: 2 });
+          const secondReflectionTraceId = trace.start("reflection", "补查后复检", {
+            inputSummary: "补查已执行一次，复核是否仍缺关键证据。",
+          });
+          reflection = runReflection({
+            input: redactedInput,
+            verdict: analyzed.verdict,
+            confidence: confidenceScore,
+            ruleScore: semanticScore,
+            summary: analyzed.summary,
+            suggestion: analyzed.suggestion,
+            ragMatch: trustedMatch,
+            sandbox,
+            hasUrl: normalized.urls.length > 0,
+            retryAttempted: true,
+          });
+          emitTool("reflection", "done", reflection);
+          trace.finish(secondReflectionTraceId, {
+            status: reflection.action === "downgrade" ? "failed" : "success",
+            outputSummary: reflection.summary,
+            evidenceIds: [synthesisNode.id, confidenceNode.id, ...(repairNode ? [repairNode.id] : [])],
+          });
+        }
 
         let finalVerdict = analyzed.verdict;
+        let finalSummary = analyzed.summary;
         let finalSuggestion = analyzed.suggestion;
         let finalFollowUp = followUp;
         if (reflection.action === "downgrade") {
           finalVerdict = reflection.suggestedVerdict;
           finalSuggestion = "自检发现证据不足以支撑原结论，已降级为「待核验」。请勿填写敏感信息，通过官方渠道核实后再操作。";
           finalFollowUp = "请补充消息来自谁，以及对方具体要求你做什么。";
+          confidenceScore = Math.min(confidenceScore, 0.45);
+          finalSummary = analyzed.summary + "自检说明：" + reflection.summary;
+          synthesisNode = evidenceNode("synthesis", "自检后综合研判", {
+            description: finalSummary,
+            tags: ["自检降级", "摘要已追加自检结论"],
+          }, 4);
+          emitEvidence(synthesisNode);
         }
+        // 不确定性拒答（方向三）：保形校准后的拒答判定，供结论卡与洞察页展示
+        const refusal = decideRefusal({
+          score: confidenceScore,
+          verdict: finalVerdict,
+          hasTrustedMatch: Boolean(trustedMatch),
+          hasSandbox: Boolean(sandbox),
+          ruleScore: semanticScore,
+        });
         const reflectionNode = evidenceNode("reflection", reflection.action === "accept" ? "反思校验通过" : "反思校验降级", {
           description: reflection.summary,
           tags: [
             reflection.action === "accept" ? "自检通过" : "自检降级",
+            ...(retryAttempted ? ["已执行一次补查"] : []),
             ...reflection.checks.filter((c) => !c.passed).map((c) => `${c.label}${c.severity === "critical" ? "（关键）" : ""}`),
           ],
           checks: reflection.checks,
           action: reflection.action,
           beforeVerdict: reflection.beforeVerdict,
           suggestedVerdict: reflection.suggestedVerdict,
+          ...(reflection.retrySuggestion ? { retrySuggestion: reflection.retrySuggestion } : {}),
+          ...(reflection.conflict ? { conflict: reflection.conflict } : {}),
+          retryAttempted: reflection.retryAttempted ?? retryAttempted,
         }, 5);
         emitEvidence(reflectionNode);
         emitStage("reflection", "done");
 
         emitStage("done", "active");
+        const conclusionEvidenceCount = 6 + (sandboxNode ? 1 : 0) + (repairNode ? 1 : 0);
         const conclusionNode = evidenceNode("conclusion", `研判结论：${finalVerdict}`, {
           description: finalSuggestion,
           tags: [
             `证据充分程度 ${(confidenceScore * 100).toFixed(0)}%`,
-            `证据 ${sandboxNode ? 7 : 6} 个`,
+            `证据 ${conclusionEvidenceCount} 个`,
             sandbox ? sandboxSourceLabel(sandbox.source) : "文本研判",
-            reflection.action === "downgrade" ? "自检降级" : "自检通过",
+            reflection.action === "downgrade" ? "自检降级" : retryAttempted ? "补查后通过" : "自检通过",
           ],
           verdict: finalVerdict,
           confidence: confidenceScore,
@@ -438,15 +710,51 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           ragNode,
           confidenceNode,
           ...(sandboxNode ? [sandboxNode] : []),
+          ...(repairNode ? [repairNode] : []),
           synthesisNode,
           reflectionNode,
           conclusionNode,
         ];
+        const citations = buildCitedClaims(finalSummary, evidenceChain, confidenceScore);
+        const conflicts: EvidenceConflict[] = reflection.conflict ? [{
+          id: reflection.conflict.id,
+          title: reflection.conflict.title,
+          summary: reflection.conflict.summary,
+          left: {
+            label: reflection.conflict.leftLabel,
+            conclusion: reflection.conflict.leftConclusion,
+            evidenceIds: sandboxNode ? [sandboxNode.id] : [],
+          },
+          right: {
+            label: reflection.conflict.rightLabel,
+            conclusion: reflection.conflict.rightConclusion,
+            evidenceIds: [confidenceNode.id, ...(trustedMatch ? [ragNode.id] : [])],
+          },
+          resolution: reflection.action === "downgrade" ? `出现冲突后仍未能补足关键证据，最终降级为「待核验」。${reflection.conflict.resolution}` : reflection.conflict.resolution,
+        }] : [];
+        const finalTraceId = trace.start("final", "生成最终结论", {
+          inputSummary: "汇总结论、证据引用和运行指标。",
+        });
+        trace.finish(finalTraceId, {
+          outputSummary: `最终结论：${finalVerdict}；引用 ${citations.length} 条 claim。`,
+          evidenceIds: [conclusionNode.id],
+        });
+        const traceSnapshot: AgentTraceStep[] = trace.snapshot();
+        const metrics = {
+          totalMs: Date.now() - runStartedAt,
+          toolCalls: trace.getToolCallCount(),
+          retryCount: trace.getRetryCount(),
+          sandboxLatencyMs: sandbox?.latencyMs ?? null,
+          evidenceCount: evidenceChain.length,
+          citationCount: citations.length,
+          reflectionChecks: reflection.checks.length,
+        };
         const verdictResult: VerdictResult = {
           verdict: finalVerdict,
           confidence: confidenceScore,
           suggestion: finalSuggestion,
           evidenceChain,
+          refusal,
         };
         const result: AnalysisStreamResult = {
           ...verdictResult,
@@ -460,11 +768,15 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
             providers: sandbox.providers,
             fallbackReasons: sandbox.fallbackReasons,
           } : null,
-          summary: analyzed.summary,
+          summary: finalSummary,
           acceptedMatch: trustedMatch,
-          decision: { action: pathDecision.action, planner: pathDecision.planner, reason: pathDecision.reason, previousVerdict },
+          decision: { action: finalDecisionAction, planner: pathDecision.planner, reason: finalDecisionReason, previousVerdict },
           followUp: finalFollowUp,
           reflection,
+          trace: traceSnapshot,
+          citations,
+          conflicts,
+          metrics,
         };
         writer.write({
           type: "data-result",

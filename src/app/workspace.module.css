@@ -1551,3 +1551,202 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Agent 研判详情：三标签与响应式容器 */
+.analysisDetail {
+  min-width: 0;
+}
+
+.panelHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.inspectorTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 22px;
+  padding: 4px;
+  border: 1px solid rgba(113, 138, 179, 0.14);
+  border-radius: 13px;
+  background: rgba(235, 240, 249, 0.72);
+}
+
+.inspectorTabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  color: #687991;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.inspectorTabs button:hover {
+  color: #2e6df6;
+}
+
+.inspectorTabs .inspectorTabActive {
+  color: #2e6df6;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(69, 104, 159, 0.09);
+}
+
+.inspectorTabs button:focus-visible {
+  outline: 3px solid rgba(46, 109, 246, 0.2);
+  outline-offset: 1px;
+}
+
+.inspectorPanel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .panelHeaderActions {
+    align-self: flex-end;
+  }
+
+  .inspectorTabs {
+    margin-inline: 15px;
+  }
+
+  .inspectorTabs button {
+    gap: 5px;
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+}
+
+
+/* ===== 方向三新增：洞察页网格背景 ===== */
+.gridPage {
+  background-color: #eff3f9;
+  background-image:
+    linear-gradient(to right, rgba(84, 112, 155, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(84, 112, 155, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(84, 112, 155, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(84, 112, 155, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-position: center top;
+}
+
+.gridPage::before { display: none; }
+
+.gridPage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(120% 80% at 50% 0%, transparent 45%, rgba(224, 231, 242, 0.55));
+}
+
+/* ===== 方向三新增：研判反馈 bar ===== */
+.feedbackBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 0.5px solid rgba(120, 150, 190, 0.28);
+  border-radius: 12px;
+  background: rgba(245, 249, 255, 0.7);
+}
+
+.feedbackTitle { font-size: 12px; color: #5d7188; }
+
+.feedbackButtons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.feedbackButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 0.5px solid rgba(120, 150, 190, 0.4);
+  border-radius: 999px;
+  background: #fff;
+  color: #47617f;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.feedbackButton:hover { border-color: rgba(90, 130, 180, 0.7); color: #2f5c8f; }
+
+.feedbackButtonActive {
+  border-color: #3f6ea8;
+  background: rgba(63, 110, 168, 0.1);
+  color: #2f5c8f;
+  font-weight: 700;
+}
+
+/* ===== 方向三新增：评测表格 ===== */
+.evalTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.evalTable th,
+.evalTable td {
+  padding: 6px 8px;
+  border-bottom: 0.5px solid rgba(120, 150, 190, 0.22);
+  text-align: right;
+}
+
+.evalTable th:first-child,
+.evalTable td:first-child { text-align: left; }
+
+.evalTable th { color: #5d7188; font-weight: 600; font-size: 11px; }
+
+.evalTable tbody tr:hover { background: rgba(236, 244, 255, 0.6); }
+
+/* ===== 方向三新增：反馈待复核列表 ===== */
+.feedbackList { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+
+.feedbackItem {
+  padding: 8px 10px;
+  border: 0.5px solid rgba(120, 150, 190, 0.24);
+  border-radius: 10px;
+  background: rgba(250, 252, 255, 0.8);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.feedbackItemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: #5d7188;
+  font-size: 11px;
+}
+
+.feedbackTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(120, 150, 190, 0.16);
+  color: #3f6ea8;
+  font-weight: 600;
+}
+
+.feedbackInput { color: #3b4c5f; word-break: break-all; }
+
+/* ===== 方向三新增：评测说明 ===== */
+.evalNote { margin-top: 8px; color: #7b8ea3; font-size: 11.5px; line-height: 1.6; }

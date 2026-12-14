@@ -1,0 +1,96 @@
+.body { padding: 14px 22px 24px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(112, 139, 183, .13);
+  border-radius: 13px;
+  background: rgba(249, 251, 255, .9);
+}
+
+.card > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 9px;
+  place-items: center;
+  color: #4f7ee2;
+  border-radius: 9px;
+  background: #edf4ff;
+}
+
+.card small { display: block; color: #8b99ab; font-size: 9px; }
+.card strong { display: block; margin-top: 3px; color: #2f405a; font-size: 18px; font-variant-numeric: tabular-nums; }
+.card p { margin: 5px 0 0; color: #99a5b5; font-size: 8px; line-height: 1.5; }
+
+.reflection {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid rgba(112, 139, 183, .13);
+  border-radius: 14px;
+  background: rgba(247, 250, 255, .86);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #61748e;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.sectionHeader span { display: inline-flex; align-items: center; gap: 6px; }
+.sectionHeader strong { color: #2f6ee9; font-size: 9px; }
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 7px;
+  padding: 8px;
+  border-radius: 9px;
+}
+
+.check > span { display: grid; width: 19px; height: 19px; place-items: center; border-radius: 6px; font-size: 10px; font-weight: 800; }
+.check div { min-width: 0; }
+.check strong { display: block; font-size: 9px; }
+.check p { margin: 3px 0 0; font-size: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.checkPassed { color: #227b68; background: #edf9f5; }
+.checkPassed > span { color: #0b987b; background: #dff5ed; }
+.checkFailed { color: #a76167; background: #fff4f5; }
+.checkFailed > span { color: #d65d66; background: #ffe4e7; }
+.summary { margin: 11px 0 0; color: #72839a; font-size: 9px; line-height: 1.6; }
+
+.empty {
+  display: grid;
+  min-height: 330px;
+  padding: 35px;
+  place-items: center;
+  text-align: center;
+}
+.emptyIcon { display: grid; width: 76px; height: 76px; margin: 0 auto 13px; place-items: center; color: #6c91df; border-radius: 24px; background: linear-gradient(145deg, #f0f5ff, #e5edff); }
+.empty h3 { margin: 0; color: #2d3d56; font-size: 17px; }
+.empty p { max-width: 360px; margin: 8px auto 0; color: #8b99ab; font-size: 10px; line-height: 1.65; }
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .body { padding-inline: 14px; }
+  .grid, .checkGrid { grid-template-columns: 1fr; }
+  .sectionHeader { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

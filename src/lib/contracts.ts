@@ -143,6 +143,7 @@ export type EvidenceNodeType =
   | 'rag'
   | 'confidence'
   | 'sandbox'
+  | 'repair'
   | 'synthesis'
   | 'reflection'
   | 'conclusion';
@@ -165,6 +166,15 @@ export interface VerdictResult {
   confidence: number; // [0,1]
   suggestion: string; // 处置建议
   evidenceChain: EvidenceNode[];
+  /** 不确定性拒答（方向三）：候选集合过大或证据不足时给出 */
+  refusal?: RefusalInfo;
+}
+
+/** 保形预测校准后的拒答信息 */
+export interface RefusalInfo {
+  refused: boolean;
+  candidates: RiskLevel[];
+  reason: string;
 }
 
 // ────────────────────────────────────────────────────────────
@@ -186,7 +196,25 @@ export interface ReflectionCheck {
   reason: string;
 }
 
-export type ReflectionAction = 'accept' | 'downgrade';
+export type ReflectionAction = 'accept' | 'retry' | 'downgrade';
+
+export interface ReflectionRetrySuggestion {
+  tool: 'rag_search' | 'sandbox_analyze' | 'check_ioc';
+  query?: string;
+  url?: string;
+  reason: string;
+}
+
+export interface ReflectionConflict {
+  id: string;
+  title: string;
+  summary: string;
+  leftLabel: string;
+  leftConclusion: string;
+  rightLabel: string;
+  rightConclusion: string;
+  resolution: string;
+}
 
 export interface ReflectionResult {
   action: ReflectionAction;
@@ -194,6 +222,62 @@ export interface ReflectionResult {
   beforeVerdict: RiskLevel;
   suggestedVerdict: RiskLevel;
   summary: string;
+  retrySuggestion?: ReflectionRetrySuggestion;
+  conflict?: ReflectionConflict;
+  retryAttempted?: boolean;
+}
+
+export type AgentTraceKind = 'plan' | 'tool' | 'observation' | 'reflection' | 'repair' | 'final';
+
+export interface AgentTraceStep {
+  id: string;
+  runId: string;
+  step: number;
+  kind: AgentTraceKind;
+  title: string;
+  status: 'pending' | 'running' | 'success' | 'failed' | 'skipped';
+  inputSummary?: string;
+  outputSummary?: string;
+  startedAt: number;
+  durationMs?: number;
+  toolName?: 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'reflection';
+  evidenceIds?: string[];
+  error?: string;
+}
+
+export type CitedClaimType = 'observed_fact' | 'case_similarity' | 'rule_inference' | 'unverified_assumption';
+
+export interface CitedClaim {
+  id: string;
+  text: string;
+  evidenceIds: string[];
+  claimType: CitedClaimType;
+  confidence: number;
+}
+
+export interface EvidenceConflictSide {
+  label: string;
+  conclusion: string;
+  evidenceIds: string[];
+}
+
+export interface EvidenceConflict {
+  id: string;
+  title: string;
+  summary: string;
+  left: EvidenceConflictSide;
+  right: EvidenceConflictSide;
+  resolution: string;
+}
+
+export interface AnalysisMetrics {
+  totalMs: number;
+  toolCalls: number;
+  retryCount: number;
+  sandboxLatencyMs: number | null;
+  evidenceCount: number;
+  citationCount: number;
+  reflectionChecks: number;
 }
 
 export type AnalysisStage =
@@ -231,6 +315,10 @@ export interface AnalysisStreamResult extends VerdictResult {
   decision?: { action: string; planner: "llm" | "rule"; reason: string; previousVerdict?: RiskLevel };
   followUp?: string;
   reflection?: ReflectionResult;
+  trace?: AgentTraceStep[];
+  citations?: CitedClaim[];
+  conflicts?: EvidenceConflict[];
+  metrics?: AnalysisMetrics;
 }
 
 export type SafeAgentUIMessage = UIMessage<
@@ -239,6 +327,7 @@ export type SafeAgentUIMessage = UIMessage<
     stage: StageStreamData;
     tool: ToolStreamData;
     evidence: EvidenceNode;
+    trace: AgentTraceStep;
     result: AnalysisStreamResult;
   }
 >;
