@@ -4,6 +4,7 @@ import { ArrowsClockwise, FrameCorners, ImageSquare, Scan, Sparkle, UploadSimple
 import { useEffect, useId, useRef, useState } from "react";
 import { isScreenshotMime, MAX_SCREENSHOT_BYTES, readScreenshot, type ScreenshotReading } from "@/lib/screenshot-image";
 import { createScreenshotRecognizer } from "@/lib/screenshot-ocr";
+import { detectQrCodes } from "@/lib/screenshot-qr";
 import styles from "@/app/workspace.module.css";
 import screenshot from "./screenshot-input.module.css";
 
@@ -42,6 +43,7 @@ export default function ScreenshotInput({ onText, disabled }: {
   const [progress, setProgress] = useState<{ source: Source; index: number; total: number } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const [qrCodes, setQrCodes] = useState<string[]>([]);
   const pending = useRef<AbortController | null>(null);
 
   useEffect(() => () => pending.current?.abort(), []);
@@ -58,6 +60,7 @@ export default function ScreenshotInput({ onText, disabled }: {
     setSelection({ file, preview: URL.createObjectURL(file) });
     setReading(null);
     setError("");
+    setQrCodes([]);
   }
 
   async function recognize(source: Source) {
@@ -69,18 +72,24 @@ export default function ScreenshotInput({ onText, disabled }: {
     setReading(null);
     let localReader: Awaited<ReturnType<typeof createScreenshotRecognizer>> | undefined;
     try {
-      const result = await readScreenshot(selection.file, controller.signal,
-        async (part) => {
-          if (source === "vision") return recognizeWithVision(part, controller.signal);
-          localReader ??= await createScreenshotRecognizer(controller.signal);
-          return localReader.read(part);
-        },
-        (index, total) => setProgress({ source, index, total }));
+      const [result, decoded] = await Promise.all([
+        readScreenshot(selection.file, controller.signal,
+          async (part) => {
+            if (source === "vision") return recognizeWithVision(part, controller.signal);
+            localReader ??= await createScreenshotRecognizer(controller.signal);
+            return localReader.read(part);
+          },
+          (index, total) => setProgress({ source, index, total })),
+        detectQrCodes(selection.file),
+      ]);
       controller.signal.throwIfAborted();
-      if (!result.text && !result.clues.length) {
-        throw new Error("未识别到文字或线索。请裁切到聊天区域，或手动输入文字。");
+      setQrCodes(decoded);
+      const qrText = decoded.length ? "\n" + decoded.map((code) => "二维码：" + code).join("\n") : "";
+      const mergedText = (result.text + qrText).trim();
+      if (!result.text && !result.clues.length && !decoded.length) {
+        throw new Error("未识别到文字、二维码或线索。请裁切到聊天区域，或手动输入文字。");
       }
-      if (result.text) onText(result.text.slice(0, 500));
+      if (mergedText) onText(mergedText.slice(0, 500));
       setReading({ ...result, source });
     } catch (caught) {
       if (!controller.signal.aborted) setError(caught instanceof Error ? caught.message : "截图识别失败，请重试。");
@@ -175,6 +184,12 @@ export default function ScreenshotInput({ onText, disabled }: {
         {progress.total ? (progress.source === "local" ? "本机识别" : "视觉识别") + " " + progress.index + "/" + progress.total : "正在准备图片…"}
       </p>}
       {error && <p role="alert" className={screenshot.error}>{error}</p>}
+      {qrCodes.length > 0 && (
+        <div className={screenshot.qrList}>
+          <strong>检测到 {qrCodes.length} 个二维码</strong>
+          {qrCodes.map((code, index) => <code key={index} className={screenshot.qrCode}>{code}</code>)}
+        </div>
+      )}
       {reading && (
         <div className={screenshot.reading}>
           <p role="status">{reading.text ? "识别完成。请核对输入框中的文字和链接，再启动研判。" : "已标注可见线索。请手动填写需要研判的文字。"}

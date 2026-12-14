@@ -1,5 +1,5 @@
 import type { RagMatch, RagPatternMatch, RagSearchResult } from "@/lib/contracts";
-import { vectorSearchCases } from "@/lib/db/cases";
+import { vectorSearchCases, type VectorSearchRow } from "@/lib/db/cases";
 import { vectorSearchPatterns } from "@/lib/db/patterns";
 import { isSupabaseConfigured } from "@/lib/db/supabase";
 import { createEmbedding } from "@/lib/rag/embedding";
@@ -7,8 +7,43 @@ import { calcSignals, normalizeText } from "@/lib/rag/signals";
 import { rerank } from "@/lib/rag/rerank";
 import { searchMemory, searchMemoryPatterns, memoryStoreSize } from "@/lib/rag/memoryStore";
 import { searchAntiFraudCases } from "@/lib/rag/search";
+import { hydeQuery } from "./hyde";
+import { mmrSelect } from "./mmr";
 
 const MIN_RELEVANCE = 0.3;
+const RRF_RANK_CONST = 60;
+
+/**
+ * 多查询 RRF 融合：把多个查询（HyDE 改写 + 原文归一化）各自向量检索后，
+ * 用 Reciprocal Rank Fusion 按排名融合、按 id 去重；similarity 保留各查询中的
+ * 最高余弦相似度（供后续 MIN_RELEVANCE 过滤与 rerank 使用）。
+ */
+async function searchCasesMulti(queries: string[], topK: number): Promise<VectorSearchRow[]> {
+  const perQuery = await Promise.all(
+    queries.map(async (q) => {
+      const vec = await createEmbedding(q);
+      return vectorSearchCases(vec, topK);
+    }),
+  );
+
+  const fused = new Map<string, { row: VectorSearchRow; rrf: number }>();
+  perQuery.forEach((rows) => {
+    rows.forEach((row, rank) => {
+      const existing = fused.get(row.id);
+      if (existing) {
+        existing.rrf += 1 / (RRF_RANK_CONST + rank + 1);
+        if (Number(row.similarity) > Number(existing.row.similarity)) existing.row = row;
+      } else {
+        fused.set(row.id, { row, rrf: 1 / (RRF_RANK_CONST + rank + 1) });
+      }
+    });
+  });
+
+  return [...fused.values()]
+    .sort((a, b) => b.rrf - a.rrf)
+    .slice(0, topK)
+    .map((entry) => entry.row);
+}
 
 /**
  * RAG 检索（合并 B 第二/三周 + C 第二周）：
@@ -22,17 +57,22 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
   const forcedOffline = process.env.RAG_OFFLINE === "1";
   // 向量编码前先归一化（谐音/拆字），让「信用咔」「点.击.认.领」能命中正常词库
   const embeddedQuery = normalizeText(query);
+  // HyDE 查询改写：优先用改写后的检索文本，提升长尾/口语化话术召回（失败回退原文）
+  const hyde = await hydeQuery(query);
+  const searchQuery = hyde ? normalizeText(hyde) : embeddedQuery;
   let matches: RagMatch[] = [];
   let patterns: RagPatternMatch[] = [];
 
   // 1. 联网路径：Supabase 向量检索（案例 + 话术）
   if (isSupabaseConfigured() && !forcedOffline) {
     try {
-      const queryVec = await createEmbedding(embeddedQuery);
+      const queryVec = await createEmbedding(searchQuery);
+      // 多查询 RRF：HyDE 改写查询 + 原文归一化查询，双角度召回后融合（HyDE 失败则单查询）
+      const queryList = hyde ? [searchQuery, embeddedQuery] : [searchQuery];
 
       // 案例检索与话术检索互不依赖，并行发起（C2：两次往返收敛为一次）
       const [casesState, patternsState] = await Promise.allSettled([
-        vectorSearchCases(queryVec, 5),
+        searchCasesMulti(queryList, 8),
         vectorSearchPatterns(queryVec, 3),
       ]);
 
@@ -72,11 +112,11 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
   if (matches.length === 0 && memoryStoreSize() > 0) {
     let queryVec: number[] | null = null;
     try {
-      queryVec = await createEmbedding(embeddedQuery);
+      queryVec = await createEmbedding(searchQuery);
     } catch {
       queryVec = null;
     }
-    matches = searchMemory(query, queryVec, 5).map((m) => ({
+    matches = searchMemory(query, queryVec, 8).map((m) => ({
       caseId: m.caseId,
       title: m.title,
       category: m.category,
@@ -103,7 +143,10 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
     coverageScore: 0,
   });
 
-  // 5. 信号（B 的 calcSignals，含 query 要素覆盖）
-  const sig = calcSignals(reranked.matches, query);
-  return { matches: reranked.matches, patterns, ...sig };
+  // 5. MMR 去冗余：避免 Top-K 里出现同一案件变体，再计算信号
+  const deduped = mmrSelect(reranked.matches, 5);
+
+  // 6. 信号（B 的 calcSignals，含 query 要素覆盖）
+  const sig = calcSignals(deduped, query);
+  return { matches: deduped, patterns, ...sig };
 }
