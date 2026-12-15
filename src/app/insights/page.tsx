@@ -49,7 +49,7 @@ export default function InsightsPage() {
 
         <div className={styles.dashboardGrid}>
           <section className={styles.panel}>
-            <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><TrendUp size={21} /></span><div><h2>近 12 小时研判趋势</h2><p>每小时完成的链接与短信研判数量</p></div></div><span className={styles.softBadge}>+18.6%</span></div>
+            <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><TrendUp size={21} /></span><div><h2>近 12 小时研判趋势</h2><p>每小时完成的链接与短信研判数量（演示数据）</p></div></div><span className={styles.softBadge}>演示数据</span></div>
             <div className={styles.chartBody}>
               <div className={styles.trendChart} aria-label="研判数量柱状图">
                 <div className={styles.trendGrid} aria-hidden="true" />
@@ -61,7 +61,7 @@ export default function InsightsPage() {
           </section>
 
           <section className={styles.panel}>
-            <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><ChartBar size={21} /></span><div><h2>风险类型分布</h2><p>今日高风险样本分类占比</p></div></div></div>
+            <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><ChartBar size={21} /></span><div><h2>风险类型分布</h2><p>今日高风险样本分类占比（演示数据）</p></div></div></div>
             <div className={styles.donutWrap}>
               <div className={styles.donut}><span className={styles.donutLabel}><strong>1,286</strong><small>今日样本</small></span></div>
               <div className={styles.legend}>
@@ -189,7 +189,7 @@ export default function InsightsPage() {
         <FeedbackPool />
 
         <section className={`${styles.panel} ${styles.sectionGap}`}>
-          <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><GlobeHemisphereEast size={21} /></span><div><h2>威胁情报概览</h2><p>沙箱与 IOC 检测产生的主要风险信号</p></div></div><span className={styles.softBadge}>多源聚合</span></div>
+          <div className={styles.panelHeader}><div className={styles.panelIconTitle}><span><GlobeHemisphereEast size={21} /></span><div><h2>威胁情报概览（演示数据）</h2><p>示例信号，接入真实沙箱/IOC 统计后替换</p></div></div><span className={styles.softBadge}>演示数据</span></div>
           <div className={styles.intelList}>
             {intelligenceRows.map((item) => {
               const Icon = item.icon;

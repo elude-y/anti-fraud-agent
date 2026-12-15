@@ -19,6 +19,8 @@ export interface IntentSignals {
   urgency: boolean;
   /** 是否催促执行动作 */
   action: boolean;
+  /** 是否利诱（红包/免费/返利/抽奖等） */
+  lure: boolean;
   /** 0~1 综合意图分 */
   score: number;
   /** 命中的组合说明，用于证据节点与解释 */
@@ -30,6 +32,7 @@ const REQUEST_VERBS = /提供|填写|输入|发送|告知|上报|提交|上传|�
 const TRANSFER_WORDS = /转账|汇款|打款|安全账户|解冻|验资|保证金|刷流水|充值|垫付|缴纳/;
 const URGENCY_WORDS = /24小时|48小时|立即|马上|尽快|否则|逾期|停用|冻结|注销|失效|最后|限时|即将/;
 const ACTION_WORDS = /点击链接|点击|扫码|二维码|下载APP|下载app|下载应用|加微信|加QQ|关注公众号/;
+const LURE_WORDS = /领红包|返利|佣金|抽奖|中奖|领奖|提额|秒到账|稳赚|日结|高薪/;
 
 export function analyzeIntent(text: string): IntentSignals {
   const hits: string[] = [];
@@ -46,20 +49,27 @@ export function analyzeIntent(text: string): IntentSignals {
   const action = ACTION_WORDS.test(text);
   if (action) hits.push("催促执行动作（点击链接/扫码/下载APP/加好友）");
 
-  // 权重：凭证索取与资金操作是最强信号；紧迫与行动属于辅助信号
+  const lure = LURE_WORDS.test(text);
+  if (lure) hits.push("利诱（红包/免费/返利/佣金/抽奖/高薪）");
+
+  // 权重：凭证索取与资金操作是最强信号；紧迫、行动与利诱属于辅助信号
   let score = 0;
   if (credential) score += 0.45;
   if (transfer) score += 0.4;
   if (urgency) score += 0.15;
   if (action) score += 0.15;
+  if (lure) score += 0.3;
   // 凭证 + 行动（常见钓鱼组合）额外加成
   if (credential && action) score += 0.1;
+  // 利诱 + 行动（扫码领红包/点击领奖）额外加成
+  if (lure && action) score += 0.1;
 
   return {
     credential,
     transfer,
     urgency,
     action,
+    lure,
     score: Number(Math.min(1, score).toFixed(3)),
     hits,
   };

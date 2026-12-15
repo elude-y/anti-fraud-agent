@@ -15,7 +15,7 @@ import path from "node:path";
 import dotenv from "dotenv";
 dotenv.config({ path: path.join(__dirname, "../.env.local") });
 
-import { decideRefusal, DEFAULT_CALIBRATION, isRiskLabel } from "../src/lib/agent/calibration";
+import { decideRefusal, DEFAULT_CALIBRATION } from "../src/lib/agent/calibration";
 import type { RiskLevel } from "../src/lib/contracts";
 import { evaluateSample, binaryMetrics, type HoldoutSample } from "./lib/eval-core";
 
@@ -49,12 +49,10 @@ async function main() {
   });
 
   const groupD = cases.map((c) => {
-    // Critic 自检：
-    //   ① 强规则信号（>=0.5）却判安全 → 升级为可疑（修漏报）
-    //   ② RAG 判风险但规则分与相似度均很弱 → 降级为待核验（防误报）
+    // 反思自检（真 reflection.ts）：只降级不升级；证据覆盖不足时降为「待核验」。
+    // 注意：离线文本集没有沙箱/可信域名冲突，反思价值主要在在线链接路径（沙箱补查 + 冲突解释）。
     let verdict: RiskLevel = c.ragVerdict;
-    if (c.ruleScore >= 0.5 && !isRiskLabel(c.ragVerdict)) verdict = "可疑";
-    else if (isRiskLabel(c.ragVerdict) && c.ruleScore === 0 && c.topSimilarity < 0.5) verdict = "待核验";
+    if (c.reflection?.action === "downgrade") verdict = c.reflection.suggestedVerdict;
     const refusal = decideRefusal({
       score: c.score,
       verdict,

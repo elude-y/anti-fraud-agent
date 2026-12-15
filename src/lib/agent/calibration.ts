@@ -118,10 +118,10 @@ export function calibrationCurve(
  */
 export const DEFAULT_CALIBRATION: CalibratedThresholds = {
   coverage: 0.95,
-  riskThreshold: 0.3194,
-  errorRate: 0,
-  safeThreshold: 0.4282,
-  abstainBelow: 0.566,
+  riskThreshold: 0.4064,
+  errorRate: 0.0056,
+  safeThreshold: 0.4659,
+  abstainBelow: 0.5013,
   sampleSize: 250,
 };
 

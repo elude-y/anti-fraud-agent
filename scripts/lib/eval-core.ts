@@ -6,8 +6,9 @@ import { computeRuleScore } from "../../src/lib/agent/rules";
 import { computeConfidence } from "../../src/lib/agent/confidence";
 import { deriveVerdict } from "../../src/lib/agent/synthesize";
 import { decideRefusal, DEFAULT_CALIBRATION, isRiskLabel } from "../../src/lib/agent/calibration";
+import { runReflection } from "../../src/lib/agent/reflection";
 import { rag_search } from "../../src/lib/rag/retrieve";
-import type { RiskLevel } from "../../src/lib/contracts";
+import type { ReflectionResult, RiskLevel } from "../../src/lib/contracts";
 
 export interface HoldoutSample {
   id: string;
@@ -31,6 +32,7 @@ export interface EvaluatedCase {
   refused: boolean;
   degraded: boolean;
   refusalCandidates: RiskLevel[];
+  reflection?: ReflectionResult;
   latencyMs: number;
 }
 
@@ -50,6 +52,19 @@ export async function evaluateSample(sample: HoldoutSample): Promise<EvaluatedCa
   const confidence = computeConfidence(rag.topSimilarity, rag.labelAgreement, rag.coverageScore, ruleScore);
   const hasTrustedMatch = rag.matches.some((m) => m.similarity >= 0.6);
   const ragVerdict = deriveVerdict(confidence, rag.matches, null, normalized.raw);
+  // 真反思自检：离线评测无沙箱，主要验证「证据覆盖不足→降级待核验」与「冲突提示」
+  const ragMatch = rag.matches.find((m) => m.similarity >= 0.6) ?? null;
+  const reflection = runReflection({
+    input: sample.input,
+    verdict: ragVerdict,
+    confidence: confidence.score,
+    ruleScore,
+    summary: "",
+    suggestion: "请勿填写敏感信息，通过官方渠道核实。",
+    ragMatch,
+    sandbox: null,
+    hasUrl: /https?:\/\//.test(sample.input),
+  });
   const refusal = decideRefusal({
     score: confidence.score,
     verdict: ragVerdict,
@@ -72,6 +87,7 @@ export async function evaluateSample(sample: HoldoutSample): Promise<EvaluatedCa
     refused: refusal.refused,
     degraded,
     refusalCandidates: refusal.candidates,
+    reflection,
     latencyMs: Date.now() - t0,
   };
 }
