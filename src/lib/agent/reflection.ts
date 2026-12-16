@@ -83,7 +83,8 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
   const hasRuleEvidence = ctx.ruleScore >= 0.3;
   const hasRagEvidence = Boolean(ctx.ragMatch && ctx.ragMatch.riskLabel !== "安全");
   const covered = sandboxMalicious || hasRuleEvidence || hasRagEvidence;
-  const coverageCritical = highRisk && !covered;
+  // 高风险必须有强证据；「可疑」若只靠意图/域名仿冒等弱信号（无规则/案例/沙箱），也视为证据不足
+  const coverageCritical = (highRisk && !covered) || (ctx.verdict === "可疑" && !covered);
   checks.push(
     coverageCritical
       ? critical("evidence_coverage", "证据覆盖", "高风险结论缺少规则、案例或沙箱证据支撑")
@@ -134,7 +135,7 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
 
   const criticalChecks = checks.filter((check) => check.severity === "critical");
   const onlyCoverageCritical = criticalChecks.length === 1 && criticalChecks[0]?.id === "evidence_coverage";
-  const canRetry = Boolean(coverageCritical && onlyCoverageCritical && !ctx.retryAttempted);
+  const canRetry = Boolean(coverageCritical && onlyCoverageCritical && !ctx.retryAttempted && ctx.hasUrl && !ctx.sandbox);
   const action: ReflectionResult["action"] = canRetry ? "retry" : criticalChecks.length ? "downgrade" : "accept";
   const suggestedVerdict: RiskLevel = action === "downgrade" ? "待核验" : ctx.verdict;
 

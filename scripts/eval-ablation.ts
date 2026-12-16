@@ -49,11 +49,9 @@ async function main() {
   });
 
   const groupD = cases.map((c) => {
-    // 反思自检（真 reflection.ts）：只降级不升级；证据覆盖不足时降为「待核验」。
-    // 注意：离线文本集没有沙箱/可信域名冲突，反思价值主要在在线链接路径（沙箱补查 + 冲突解释）。
+    // 反思自检（真 reflection.ts）：弱证据「可疑」降级待核验；「需补查沙箱」（离线无法补查）也转待核验。
     let verdict: RiskLevel = c.ragVerdict;
-    if (c.reflection?.action === "downgrade") verdict = c.reflection.suggestedVerdict;
-    const refusal = decideRefusal({
+    const baseRefusal = decideRefusal({
       score: c.score,
       verdict,
       hasTrustedMatch: c.hasTrustedMatch,
@@ -61,7 +59,12 @@ async function main() {
       ruleScore: c.ruleScore,
       thresholds: DEFAULT_CALIBRATION,
     });
-    return { label: c.label, verdict, refused: refusal.refused };
+    let refused = baseRefusal.refused;
+    if (c.reflection?.action === "downgrade" || c.reflection?.action === "retry") {
+      verdict = "待核验";
+      refused = true;
+    }
+    return { label: c.label, verdict, refused };
   });
 
   const avgLatency = Math.round(cases.reduce((s, c) => s + c.latencyMs, 0) / cases.length);

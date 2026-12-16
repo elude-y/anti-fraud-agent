@@ -1,7 +1,7 @@
 {
   "version": "v1",
-  "createdAt": "2026-12-10",
-  "total": 250,
+  "createdAt": "2026-12-16",
+  "total": 258,
   "groups": [
     "正常通知",
     "典型诈骗",
@@ -2008,6 +2008,70 @@
       "group": "边界样本",
       "source": "本次新增（边界样本）",
       "note": "灰产引流/擦边营销/难以判定，标注为弱信号"
+    },
+    {
+      "id": "H251",
+      "input": "请点击 http://icbc-verify.example.cn 查看",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H252",
+      "input": "请登录 http://ccb-secure.example.cn",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H253",
+      "input": "您的包裹请到 http://sf-express.example.cn",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H254",
+      "input": "请访问 http://alipay-account.example.cn",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H255",
+      "input": "请点 http://jd-refund.example.cn 处理",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H256",
+      "input": "请登录 http://weixin-safe.example.cn 核实",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H257",
+      "input": "请访问 http://boc-points.example.cn",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
+    },
+    {
+      "id": "H258",
+      "input": "请登录 http://pbc-verify.example.cn 确认",
+      "label": "诈骗",
+      "group": "链接样本",
+      "source": "本次新增（仿冒域名链接）",
+      "note": "仿冒品牌占位域名，不含真实个人信息"
     }
   ]
 }

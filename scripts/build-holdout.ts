@@ -20,7 +20,7 @@ interface HoldoutSample {
   id: string;
   input: string;
   label: RiskLevel;
-  group: "正常通知" | "典型诈骗" | "对抗变体" | "边界样本";
+  group: "正常通知" | "典型诈骗" | "对抗变体" | "边界样本" | "链接样本";
   source: string;
   note: string;
 }
@@ -112,6 +112,21 @@ ADVERSARIAL.forEach(([input, label]) =>
 );
 BOUNDARY.forEach(([input, label]) =>
   push({ input, label }, "边界样本", "本次新增（边界样本）", "灰产引流/擦边营销/难以判定，标注为弱信号"),
+);
+
+// 链接样本：仿冒品牌域名（不含强规则词，只有域名信号），触发「域名仿冒→可疑→补查沙箱」反思路径
+const URL_SAMPLES: Array<[string, RiskLevel]> = [
+  ["请点击 http://icbc-verify.example.cn 查看", "诈骗"],
+  ["请登录 http://ccb-secure.example.cn", "诈骗"],
+  ["您的包裹请到 http://sf-express.example.cn", "诈骗"],
+  ["请访问 http://alipay-account.example.cn", "诈骗"],
+  ["请点 http://jd-refund.example.cn 处理", "诈骗"],
+  ["请登录 http://weixin-safe.example.cn 核实", "诈骗"],
+  ["请访问 http://boc-points.example.cn", "诈骗"],
+  ["请登录 http://pbc-verify.example.cn 确认", "诈骗"],
+];
+URL_SAMPLES.forEach(([input, label]) =>
+  push({ input, label }, "链接样本", "本次新增（仿冒域名链接）", "仿冒品牌占位域名，不含真实个人信息"),
 );
 
 const outPath = path.join(process.cwd(), "data", "benchmark-holdout.json");
