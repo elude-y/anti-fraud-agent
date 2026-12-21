@@ -20,6 +20,7 @@ const kindMeta: Record<AgentTraceKind, { label: string; icon: typeof Compass }> 
   plan: { label: "计划", icon: Compass },
   tool: { label: "工具", icon: MagnifyingGlass },
   observation: { label: "观察", icon: Brain },
+  judge: { label: "判断", icon: CheckCircle },
   reflection: { label: "反思", icon: ShieldCheck },
   repair: { label: "补查", icon: Wrench },
   final: { label: "最终", icon: Flag },
@@ -42,6 +43,7 @@ function toolLabel(tool?: AgentTraceStep["toolName"]) {
   if (tool === "rag_search") return "RAG 案例检索";
   if (tool === "sandbox_analyze") return "沙箱行为验证";
   if (tool === "check_ioc") return "IOC 信誉查询";
+  if (tool === "capture_screenshot") return "页面截图补强";
   if (tool === "reflection") return "反思自检";
   return "";
 }
@@ -84,6 +86,8 @@ export default function AgentTrace({ trace }: { trace?: AgentTraceStep[] }) {
               </div>
               <div className={styles.metaRow}>
                 <span>步骤 {step.step}</span>
+                {step.round ? <span>第 {step.round} 轮</span> : null}
+                {typeof step.budgetLimit === "number" ? <span>预算 {step.budgetUsed ?? 0}/{step.budgetLimit}</span> : null}
                 {step.toolName && <span>{toolLabel(step.toolName)}</span>}
                 <span>耗时 {duration(step.durationMs)}</span>
                 {step.evidenceIds?.length ? <span>{step.evidenceIds.length} 个证据节点</span> : null}

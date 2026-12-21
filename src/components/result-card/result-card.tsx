@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Brain,
   CheckCircle,
   ClipboardText,
   Clock,
@@ -83,6 +84,12 @@ export default function ResultCard({ result, onCitationClick }: ResultCardProps)
   const evidenceNumber = new Map(result.evidenceChain.map((node, index) => [node.id, `E${index + 1}`]));
   const evidenceRefLabel = (id: string) => `${evidenceNumber.get(id) ?? "E?"} · ${evidenceLabel(id)}`;
   const reflectionLabel = result.reflection?.action === "accept" ? "通过" : result.reflection?.action === "retry" ? "已补查" : "降级";
+  const modelSignal = result.modelSignal;
+  const modelLabel = !modelSignal || modelSignal.mode === "skipped" || modelSignal.mode === "unavailable"
+    ? "未接入"
+    : modelSignal.accepted
+      ? `${modelSignal.effectiveVerdict ?? modelSignal.verdict ?? "待核验"}（已核验）`
+      : "已拒绝";
   const claimTypeLabel = (type: string) => type === "observed_fact" ? "观测事实" : type === "case_similarity" ? "案例相似" : type === "unverified_assumption" ? "待核验推断" : "规则推断";
   const copyReport = async () => {
     const report = [
@@ -96,6 +103,8 @@ export default function ResultCard({ result, onCitationClick }: ResultCardProps)
       `沙箱来源：${sourceLabel(result.sandboxMeta?.source ?? null)}`,
       `逐句引用：${citations.map((claim) => `${claim.text} [${claim.evidenceIds.map(evidenceRefLabel).join("、")}]`).join("；") || "无"}`,
       `证据冲突：${conflicts.map((conflict) => `${conflict.title}；${conflict.resolution}`).join("；") || "无"}`,
+      `专用模型信号：${modelSignal ? `${modelSignal.mode} / ${modelSignal.model} / 原始=${modelSignal.verdict ?? "无"} / 接入=${modelSignal.accepted ? "是" : "否"}${modelSignal.rejectionReason ? `（${modelSignal.rejectionReason}）` : ""}` : "无"}`,
+      `工具预算：${result.metrics?.toolCalls ?? 0}/${result.metrics?.toolBudget?.limit ?? 5}，停止原因=${result.metrics?.toolBudget?.stopReason ?? "未记录"}`,
     ].join("\n");
 
     try {
@@ -214,6 +223,8 @@ export default function ResultCard({ result, onCitationClick }: ResultCardProps)
         {result.reflection && (
           <span><ShieldCheck size={15} />自检<strong>{reflectionLabel}</strong></span>
         )}
+        <span><Brain size={15} />专用模型<strong>{modelLabel}</strong></span>
+        <span><ShieldCheck size={15} />工具预算<strong>{result.metrics?.toolCalls ?? 0}/{result.metrics?.toolBudget?.limit ?? 5}</strong></span>
       </div>
     </motion.div>
   );

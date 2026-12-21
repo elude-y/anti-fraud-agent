@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
-type Provider = "chat" | "embedding" | "virustotal" | "urlscan";
+type Provider = "chat" | "embedding" | "virustotal" | "urlscan" | "distilled";
 export interface ProviderUsage {
   provider: Provider;
   requests: number;

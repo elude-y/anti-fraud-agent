@@ -6,6 +6,9 @@ export interface StartTraceOptions {
   inputSummary?: string;
   toolName?: AgentTraceStep["toolName"];
   evidenceIds?: string[];
+  round?: number;
+  budgetUsed?: number;
+  budgetLimit?: number;
 }
 
 export interface FinishTraceOptions {
@@ -40,6 +43,9 @@ export class AgentTraceBuilder {
       ...(options.inputSummary ? { inputSummary: options.inputSummary } : {}),
       ...(options.toolName ? { toolName: options.toolName } : {}),
       ...(options.evidenceIds?.length ? { evidenceIds: options.evidenceIds } : {}),
+      ...(typeof options.round === "number" ? { round: options.round } : {}),
+      ...(typeof options.budgetUsed === "number" ? { budgetUsed: options.budgetUsed } : {}),
+      ...(typeof options.budgetLimit === "number" ? { budgetLimit: options.budgetLimit } : {}),
     };
     this.steps.push(step);
     this.notify(step);

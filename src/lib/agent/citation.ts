@@ -1,6 +1,6 @@
 import type { CitedClaim, CitedClaimType, EvidenceNode } from "@/lib/contracts";
 
-const EVIDENCE_TYPES = ["input", "rag", "confidence", "sandbox", "repair", "synthesis", "reflection", "conclusion"] as const;
+const EVIDENCE_TYPES = ["input", "rag", "confidence", "sandbox", "repair", "model_signal", "synthesis", "reflection", "conclusion"] as const;
 
 function splitClaims(summary: string) {
   const matches = summary.match(/[^。！？!?；;]+[。！？!?；;]?/gu) ?? [];
@@ -31,6 +31,7 @@ function idsFor(text: string, evidence: EvidenceNode[]) {
   if (/(?:链接|域名|页面|跳转|表单|脚本|截图|沙箱|模板|落地页)/.test(text)) add("sandbox");
   if (/(?:规则|诱导|转账|验证码|敏感|风险特征|操作要求|要求你)/.test(text)) add("confidence");
   if (/(?:补查|补充检索|受控补查)/.test(text)) add("repair");
+  if (/(?:专用模型|模型裁决|模型信号)/.test(text)) add("model_signal");
   if (/(?:自检|反思|冲突|降级)/.test(text)) add("reflection");
 
   if (ids.size === 0) {
@@ -85,6 +86,7 @@ export function evidenceNodeTypeLabel(type: EvidenceNode["type"]) {
   if (type === "confidence") return "前置评估";
   if (type === "sandbox") return "沙箱验证";
   if (type === "repair") return "受控补查";
+  if (type === "model_signal") return "专用模型信号";
   if (type === "synthesis") return "综合研判";
   if (type === "reflection") return "反思自检";
   return "结论";

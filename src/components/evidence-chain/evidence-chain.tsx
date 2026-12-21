@@ -38,6 +38,7 @@ const nodeIcons = {
   confidence: Gauge,
   sandbox: Cube,
   repair: ArrowClockwise,
+  model_signal: Brain,
   synthesis: Brain,
   reflection: ShieldCheck,
   conclusion: ShieldCheck,

@@ -144,6 +144,7 @@ export type EvidenceNodeType =
   | 'confidence'
   | 'sandbox'
   | 'repair'
+  | 'model_signal'
   | 'synthesis'
   | 'reflection'
   | 'conclusion';
@@ -227,7 +228,53 @@ export interface ReflectionResult {
   retryAttempted?: boolean;
 }
 
-export type AgentTraceKind = 'plan' | 'tool' | 'observation' | 'reflection' | 'repair' | 'final';
+export type AgentTraceKind = 'plan' | 'tool' | 'observation' | 'judge' | 'reflection' | 'repair' | 'final';
+
+export type ResearchToolName = 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'capture_screenshot';
+
+export type ToolBudgetStopReason =
+  | 'sufficient_evidence'
+  | 'planner_finish'
+  | 'clarify'
+  | 'budget_exhausted'
+  | 'variant_complete'
+  | 'error';
+
+export interface ToolBudgetSnapshot {
+  limit: number;
+  used: number;
+  remaining: number;
+  exhausted: boolean;
+  stopReason?: ToolBudgetStopReason;
+}
+
+export type ModelSignalMode = 'distilled' | 'few-shot' | 'unavailable' | 'skipped';
+
+export interface ModelSignalEvidenceCandidate {
+  id: string;
+  text: string;
+  source: 'input' | 'rag' | 'sandbox' | 'rule';
+}
+
+export interface ModelSignal {
+  mode: ModelSignalMode;
+  provider: 'local-lora' | 'few-shot' | 'none';
+  model: string;
+  verdict: RiskLevel | null;
+  /** 经证据与风险护栏校正后、可供融合使用的结论；不得低于其他确定性信号。 */
+  effectiveVerdict?: RiskLevel | null;
+  category: string | null;
+  evidence: string[];
+  suggestion: string | null;
+  confidence: number;
+  latencyMs: number;
+  accepted: boolean;
+  rejectionReason?: string;
+  evidenceCandidates?: ModelSignalEvidenceCandidate[];
+  citationValid: boolean;
+  inputTokens?: number;
+  outputTokens?: number;
+}
 
 export interface AgentTraceStep {
   id: string;
@@ -240,9 +287,12 @@ export interface AgentTraceStep {
   outputSummary?: string;
   startedAt: number;
   durationMs?: number;
-  toolName?: 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'reflection';
+  toolName?: 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'capture_screenshot' | 'reflection';
   evidenceIds?: string[];
   error?: string;
+  round?: number;
+  budgetUsed?: number;
+  budgetLimit?: number;
 }
 
 export type CitedClaimType = 'observed_fact' | 'case_similarity' | 'rule_inference' | 'unverified_assumption';
@@ -278,6 +328,10 @@ export interface AnalysisMetrics {
   evidenceCount: number;
   citationCount: number;
   reflectionChecks: number;
+  toolBudget: ToolBudgetSnapshot;
+  modelSignalMode?: ModelSignalMode;
+  modelLatencyMs?: number | null;
+  modelAccepted?: boolean | null;
 }
 
 export type AnalysisStage =
@@ -289,7 +343,7 @@ export type AnalysisStage =
   | 'reflection'
   | 'done';
 
-export type AnalysisTool = 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'reflection';
+export type AnalysisTool = 'rag_search' | 'sandbox_analyze' | 'check_ioc' | 'capture_screenshot' | 'reflection';
 
 export interface StageStreamData {
   stage: AnalysisStage;
@@ -319,6 +373,7 @@ export interface AnalysisStreamResult extends VerdictResult {
   citations?: CitedClaim[];
   conflicts?: EvidenceConflict[];
   metrics?: AnalysisMetrics;
+  modelSignal?: ModelSignal;
 }
 
 export type SafeAgentUIMessage = UIMessage<

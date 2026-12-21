@@ -76,11 +76,23 @@ checks.malicious = malicious.verdict === "诈骗"
   && malicious.sandbox.screenshotUrl === undefined
   && malicious.sandbox.raw?.screenshotType === "not-captured";
 checks.agentContract = malicious.reflection?.checks?.length === 6
+  && malicious.trace?.some((step) => step.kind === "plan")
+  && malicious.trace?.some((step) => step.kind === "tool")
+  && malicious.trace?.some((step) => step.kind === "observation")
+  && malicious.trace?.some((step) => step.kind === "judge")
   && malicious.trace?.some((step) => step.kind === "reflection")
   && malicious.trace?.some((step) => step.kind === "final")
   && malicious.citations?.length > 0
   && malicious.citations.every((claim) => claim.evidenceIds?.length > 0)
   && malicious.metrics?.reflectionChecks === 6
+  && malicious.metrics?.toolBudget?.limit === 5
+  && malicious.metrics?.toolCalls <= 5
+  && malicious.metrics?.toolCalls === malicious.metrics?.toolBudget?.used
+  && (!malicious.modelSignal || (
+    typeof malicious.modelSignal.accepted === "boolean"
+    && typeof malicious.modelSignal.citationValid === "boolean"
+    && Array.isArray(malicious.modelSignal.evidence)
+  ))
 
 const safe = await analyze("https://www.gov.cn/zhengce/", "link");
 checks.safe = safe.verdict === "安全"

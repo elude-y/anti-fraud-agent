@@ -2,6 +2,7 @@
 
 import {
   ArrowsClockwise,
+  Brain,
   ChartBar,
   CheckCircle,
   Clock,
@@ -23,6 +24,15 @@ function duration(value?: number | null) {
   return value < 1000 ? `${value}ms` : `${(value / 1000).toFixed(2)}s`;
 }
 
+function stopReasonLabel(reason?: string) {
+  if (reason === "sufficient_evidence") return "证据充分，提前停止";
+  if (reason === "budget_exhausted") return "预算耗尽，自动待核验";
+  if (reason === "planner_finish") return "规划器正常结束";
+  if (reason === "clarify") return "需要补充上下文";
+  if (reason === "variant_complete") return "当前评测组完成";
+  return "等待记录";
+}
+
 export default function RunMetrics({ result }: { result: AnalysisStreamResult | null }) {
   if (!result) {
     return (
@@ -39,6 +49,13 @@ export default function RunMetrics({ result }: { result: AnalysisStreamResult | 
   const passed = checks.filter((check) => check.passed).length;
   const citations = result.citations?.length ?? 0;
   const traces = result.trace?.length ?? 0;
+  const budget = metrics?.toolBudget;
+  const model = result.modelSignal;
+  const modelLabel = !model || model.mode === "skipped" || model.mode === "unavailable"
+    ? "未接入"
+    : model.accepted
+      ? model.effectiveVerdict ?? model.verdict ?? "待核验"
+      : "已拒绝";
 
   return (
     <div className={styles.body} aria-label="运行指标">
@@ -53,13 +70,22 @@ export default function RunMetrics({ result }: { result: AnalysisStreamResult | 
           <span><ArrowsClockwise size={18} /></span>
           <small>受控补查</small>
           <strong>{metrics?.retryCount ?? 0} 次</strong>
-          <p>最多一次，补查后必须复检</p>
+          <p>补查同样计入单任务 5 次预算</p>
         </article>
         <article className={styles.card}>
           <span><Table size={18} /></span>
           <small>工具调用</small>
-          <strong>{metrics?.toolCalls ?? 0} 次</strong>
-          <p>RAG、沙箱与信誉查询</p>
+          <strong>{metrics?.toolCalls ?? 0}/{budget?.limit ?? 5} 次</strong>
+          <p>{stopReasonLabel(budget?.stopReason)}</p>
+        </article>
+        <article className={styles.card}>
+          <span><Brain size={18} /></span>
+          <small>专用模型信号</small>
+          <strong>{modelLabel}</strong>
+          <p>
+            {model?.mode === "distilled" ? "LoRA 专用模型" : model?.mode === "few-shot" ? "few-shot 弱版本" : "未配置专用端点"}
+            {model ? ` · ${duration(model.latencyMs)}` : ""}
+          </p>
         </article>
         <article className={styles.card}>
           <span><Gauge size={18} /></span>

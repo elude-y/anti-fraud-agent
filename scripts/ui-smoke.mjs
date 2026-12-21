@@ -240,7 +240,11 @@ try {
   await evaluate(client, `document.querySelector("#inspector-tab-metrics")?.click()`);
   await delay(180);
   const metricsPanelText = await evaluate(client, "document.body.innerText");
-  checks.runMetrics = metricsPanelText.includes("受控补查") && metricsPanelText.includes("工具调用") && metricsPanelText.includes("执行轨迹");
+  checks.runMetrics = metricsPanelText.includes("受控补查")
+    && metricsPanelText.includes("工具调用")
+    && metricsPanelText.includes("专用模型")
+    && metricsPanelText.includes("执行轨迹")
+    && metricsPanelText.includes("/5 次");
   const metricsScreenshot = await client.send("Page.captureScreenshot", { format: "png", fromSurface: true });
   writeFileSync(new URL("../artifacts/review-run-metrics.png", import.meta.url), Buffer.from(metricsScreenshot.data, "base64"));
 

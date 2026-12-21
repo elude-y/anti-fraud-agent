@@ -45,7 +45,7 @@ const ratio = (value: number, total: number) => total ? Number((value / total).t
 const nonnegativeRate = z.number().finite().nonnegative();
 const rateCard = z.object({
   currency: z.string().min(1).max(10),
-  providers: z.partialRecord(z.enum(["chat", "embedding", "virustotal", "urlscan"]), z.object({
+  providers: z.partialRecord(z.enum(["chat", "embedding", "virustotal", "urlscan", "distilled"]), z.object({
     perRequest: nonnegativeRate.optional(),
     perMillionInputTokens: nonnegativeRate.optional(),
     perMillionOutputTokens: nonnegativeRate.optional(),

@@ -37,10 +37,11 @@ export function finalizeVerdict(
   ragVerdict: RiskLevel | null,
   ruleScore: number,
   fallback: RiskLevel,
+  modelVerdict: RiskLevel | null = null,
 ): RiskLevel {
   const ruleVerdict: RiskLevel | null = ruleScore >= 0.5 ? "高危" : ruleScore >= 0.3 ? "可疑" : null;
-  if (!sandboxVerdict && !ragVerdict && !ruleVerdict) return fallback;
-  return maxRisk(sandboxVerdict, ragVerdict, ruleVerdict);
+  if (!sandboxVerdict && !ragVerdict && !ruleVerdict && !modelVerdict) return fallback;
+  return maxRisk(sandboxVerdict, ragVerdict, ruleVerdict, modelVerdict);
 }
 
 export function deriveVerdict(

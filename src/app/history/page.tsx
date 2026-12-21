@@ -13,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { useEffect, useMemo, useState } from "react";
 import AppHeader from "@/components/app-header";
+import GraphView from "@/components/graph-view";
 import type { HistoryRecord } from "@/lib/demo-data";
 import type { RiskLevel } from "@/lib/contracts";
 import styles from "@/app/workspace.module.css";
@@ -163,6 +164,8 @@ export default function HistoryPage() {
             </footer>
           )}
         </section>
+
+        <GraphView />
       </div>
     </main>
   );

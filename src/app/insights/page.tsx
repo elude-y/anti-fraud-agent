@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import AppHeader from "@/components/app-header";
 import FeedbackPool from "@/components/feedback-pool";
+import GraphView from "@/components/graph-view";
 import benchmarkResult from "@/lib/eval/benchmark-result.json";
 import ablationResult from "@/lib/eval/ablation-result.json";
 import { categoryStats, trendData } from "@/lib/demo-data";
@@ -185,6 +186,8 @@ export default function InsightsPage() {
             </tbody>
           </table>
         </section>
+
+        <GraphView />
 
         <FeedbackPool />
 

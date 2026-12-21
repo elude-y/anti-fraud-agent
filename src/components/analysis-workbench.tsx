@@ -19,6 +19,8 @@ import EvidenceChain from "@/components/evidence-chain/evidence-chain";
 import AgentTrace from "@/components/agent-trace/agent-trace";
 import RunMetrics from "@/components/run-metrics/run-metrics";
 import ResultCard from "@/components/result-card/result-card";
+import RiskCurve from "@/components/risk-curve";
+import { appendRound, emptyConversation, type ConversationState } from "@/lib/agent/conversation";
 import ScreenshotInput from "@/components/screenshot-input";
 import StageTimeline from "@/components/stages/stage-timeline";
 import { loadStoredAnalysis, saveStoredAnalysis } from "@/lib/analysis-store";
@@ -55,6 +57,7 @@ const runningLabels: Record<string, string> = {
   rag_search: "检索案例中",
   sandbox_analyze: "沙箱验证中",
   check_ioc: "查询威胁情报",
+  capture_screenshot: "补充页面截图",
   reflection: "反思自检中",
 };
 
@@ -110,6 +113,12 @@ function buildReportText(result: AnalysisStreamResult, evidence: EvidenceNode[])
   if (result.decision) lines.push(result.decision.reason);
   if (result.decision?.previousVerdict) lines.push("模型复核前 " + result.decision.previousVerdict + " → " + result.verdict);
   if (result.followUp) lines.push(result.followUp);
+  if (result.modelSignal) {
+    lines.push(`专用模型信号：${result.modelSignal.mode} / ${result.modelSignal.model}；原始结论 ${result.modelSignal.verdict ?? "无"}；接入融合 ${result.modelSignal.accepted ? "是" : "否"}${result.modelSignal.rejectionReason ? `（${result.modelSignal.rejectionReason}）` : ""}`);
+  }
+  if (result.metrics?.toolBudget) {
+    lines.push(`工具预算：${result.metrics.toolBudget.used}/${result.metrics.toolBudget.limit}；停止原因 ${result.metrics.toolBudget.stopReason ?? "未记录"}`);
+  }
   lines.push("");
   lines.push("## 证据链");
   evidence.forEach((node, index) => {
@@ -160,6 +169,7 @@ export default function AnalysisWorkbench() {
   const [activeTool, setActiveTool] = useState("");
   const [error, setError] = useState("");
   const [replayLabel, setReplayLabel] = useState("");
+  const [conversation, setConversation] = useState<ConversationState>(() => emptyConversation());
   const persistedRef = useRef(false);
   const [caseSource, setCaseSource] = useState<{ url: string; title: string } | null>(null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>("evidence");
@@ -322,6 +332,15 @@ export default function AnalysisWorkbench() {
         setActiveStage(-1);
         setActiveTool("");
         persistResult(result);
+        setConversation((prev) => {
+          const next = appendRound(prev, result.input, result.verdict);
+          try {
+            window.localStorage.setItem("safeagent-conversation-v1", JSON.stringify(next));
+          } catch {
+            /* 存储不可用时忽略 */
+          }
+          return next;
+        });
       }
     },
     onError: (caught) => {
@@ -339,6 +358,22 @@ export default function AnalysisWorkbench() {
   useEffect(() => {
     sendMessageRef.current = sendMessage;
   }, [sendMessage]);
+
+  // 恢复会话快照（工作包二 · 会话与关系）：刷新后风险曲线不丢。
+  // 放到宏任务里，避免在 effect 体内同步 setState。
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem("safeagent-conversation-v1");
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as ConversationState;
+        if (parsed && Array.isArray(parsed.rounds) && parsed.rounds.length) setConversation(parsed);
+      } catch {
+        /* 快照损坏时忽略 */
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -580,7 +615,8 @@ export default function AnalysisWorkbench() {
               </button>
             )}
           </div>
-          <ResultCard result={result} onCitationClick={focusEvidence} />
+          <RiskCurve state={conversation} />
+<ResultCard result={result} onCitationClick={focusEvidence} />
           {result?.followUp && (
             <div className={styles.followUp}>
               <p>{result.followUp}</p>

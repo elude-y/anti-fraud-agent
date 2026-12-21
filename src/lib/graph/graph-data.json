@@ -1,0 +1,2608 @@
+{
+  "generatedAt": "2026-12-21T00:23:55.099Z",
+  "stats": {
+    "cases": 179,
+    "nodes": 49,
+    "edges": 57,
+    "clusters": 41,
+    "byType": {
+      "domain": 8,
+      "fingerprint": 37,
+      "qrcode": 1,
+      "phone": 3
+    },
+    "byKind": {
+      "CO_OCCURS": 37,
+      "REUSES": 20
+    }
+  },
+  "nodes": [
+    {
+      "key": "domain:cbgc.scol.com.cn",
+      "type": "domain",
+      "value": "cbgc.scol.com.cn",
+      "degree": 4,
+      "caseIds": [
+        "b722bcb3-91ec-45cd-b2a6-ba3c2b42e127",
+        "a3cc9eb5-0722-40cd-8877-ba779369b479",
+        "d61f38fc-06ff-4ba3-af49-0ed3c345e4e3",
+        "239ce202-fb78-4100-b9f6-2cd7e0fdbdf3"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:冒充公检法-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "冒充公检法-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "b722bcb3-91ec-45cd-b2a6-ba3c2b42e127",
+        "a3cc9eb5-0722-40cd-8877-ba779369b479",
+        "47bbcf9d-82d6-4e90-94b7-65ea1dd009c1"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:冒充公检法-C0T1U1A0",
+      "type": "fingerprint",
+      "value": "冒充公检法-C0T1U1A0",
+      "degree": 1,
+      "caseIds": [
+        "d61f38fc-06ff-4ba3-af49-0ed3c345e4e3"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:冒充公检法-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "冒充公检法-C0T0U0A0",
+      "degree": 1,
+      "caseIds": [
+        "239ce202-fb78-4100-b9f6-2cd7e0fdbdf3"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:daan.cpd.com.cn",
+      "type": "domain",
+      "value": "daan.cpd.com.cn",
+      "degree": 13,
+      "caseIds": [
+        "4d8f8e2d-6ca2-4b37-9960-9da547253866",
+        "2d94defc-ccdf-4400-b979-70598f3c711b",
+        "7221c22a-6e3a-4b4e-af6a-2954c9dd60e3",
+        "9823bfdd-1973-443b-b78d-77f859c17fd3",
+        "39bed4b3-c5af-48de-9c5e-a1e05fb86c89",
+        "bcfd9f52-980d-4d7c-af36-471c57c86b9a",
+        "8b2952da-51a3-49f1-a7c8-52c6f175e051",
+        "91393867-42a6-45da-b56b-b7957fbbe381",
+        "1bf56d25-77d7-483f-a551-16c81bf6fdc6",
+        "307520b2-9102-4651-acb9-2ce89f56e68d",
+        "0be19e4d-0ba1-4892-9422-032988e6a91e"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:贷款/信用服务-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "贷款/信用服务-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "4d8f8e2d-6ca2-4b37-9960-9da547253866",
+        "7221c22a-6e3a-4b4e-af6a-2954c9dd60e3",
+        "07feba4d-01d9-4827-aff7-9de7a68334af"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:贷款/信用服务-C0T1U1A0",
+      "type": "fingerprint",
+      "value": "贷款/信用服务-C0T1U1A0",
+      "degree": 2,
+      "caseIds": [
+        "2d94defc-ccdf-4400-b979-70598f3c711b",
+        "e232b143-ed30-47b9-8307-c65e616176d0"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:贷款/信用服务-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "贷款/信用服务-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "9823bfdd-1973-443b-b78d-77f859c17fd3",
+        "39bed4b3-c5af-48de-9c5e-a1e05fb86c89",
+        "84016fcf-3249-4690-af75-3e0673dc8b17"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:epaper.sxxynews.com.cn",
+      "type": "domain",
+      "value": "epaper.sxxynews.com.cn",
+      "degree": 2,
+      "caseIds": [
+        "e0e4ace7-9ac9-4bd7-9f6d-69bdf21ab584",
+        "43b1de8e-e1bf-49fc-b879-a1a1facd5ee7",
+        "dc7548c3-1b02-44dc-ac74-b5cce324c3a5",
+        "7bc5eae1-7292-473f-af1f-ee3bc254f578"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:快递理赔-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "快递理赔-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "e0e4ace7-9ac9-4bd7-9f6d-69bdf21ab584",
+        "43b1de8e-e1bf-49fc-b879-a1a1facd5ee7",
+        "dc7548c3-1b02-44dc-ac74-b5cce324c3a5",
+        "7bc5eae1-7292-473f-af1f-ee3bc254f578"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:网络婚恋/交友-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "网络婚恋/交友-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "a42e13cb-8f3a-446d-88ac-f149d127e758",
+        "a3115997-013a-489e-b73b-c4a4bea2f72c",
+        "00f2b4eb-d8bb-4c9c-833b-9d79650433fc"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:news.cn",
+      "type": "domain",
+      "value": "news.cn",
+      "degree": 6,
+      "caseIds": [
+        "0914c10b-2082-4bb4-b2fe-c6fbe9a23d8d",
+        "7a31e030-f4ec-4597-b759-001fb56bf454",
+        "96e98b94-71e0-4501-90fa-8aa7cbd1ffc3",
+        "9c6be347-d09a-4a60-82c1-3dce16e885de"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:中奖-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "中奖-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "0914c10b-2082-4bb4-b2fe-c6fbe9a23d8d",
+        "CN-CASE-0058"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:中奖-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "中奖-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "7a31e030-f4ec-4597-b759-001fb56bf454",
+        "9c6be347-d09a-4a60-82c1-3dce16e885de",
+        "8f64048d-cc9e-4808-bdfb-ee86a2144b17",
+        "c45b7d4e-d86f-439b-ad44-01ff1d7979ff"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:中奖-C0T1U1A0",
+      "type": "fingerprint",
+      "value": "中奖-C0T1U1A0",
+      "degree": 2,
+      "caseIds": [
+        "96e98b94-71e0-4501-90fa-8aa7cbd1ffc3",
+        "3b889285-52b2-436d-93a8-39417216bea7"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:m.gmw.cn",
+      "type": "domain",
+      "value": "m.gmw.cn",
+      "degree": 14,
+      "caseIds": [
+        "28cd5139-b309-416e-b364-63d7b8e40f86",
+        "a3115997-013a-489e-b73b-c4a4bea2f72c",
+        "00f2b4eb-d8bb-4c9c-833b-9d79650433fc",
+        "5c2fdd6e-a522-493c-a503-e0cf722da092",
+        "d5b058a6-c89d-4456-a9f9-471702ccf726",
+        "c851b676-13de-414c-b9f3-27b91f200553",
+        "96a5b51d-70cd-4653-8951-ac795c30c155",
+        "4888dbee-0d3f-4fa2-93ea-28ebdf193caa",
+        "51bd51a2-06c6-4e01-9938-8a9b5767d2e4",
+        "2288206b-0ea4-49d2-a467-bd332ad5634b",
+        "b1ab57c7-2bc1-4e64-852f-08519226e712",
+        "e49c9ea4-d356-408c-860b-7c76b6e96521"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:快递理赔-C1T0U0A0",
+      "type": "fingerprint",
+      "value": "快递理赔-C1T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "28cd5139-b309-416e-b364-63d7b8e40f86",
+        "ac6c13ec-0625-479f-9778-bdcffeb913f0"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:news.cctv.cn",
+      "type": "domain",
+      "value": "news.cctv.cn",
+      "degree": 7,
+      "caseIds": [
+        "d3667274-783c-4693-9d75-3bbc9f6ec8a9",
+        "bda8d541-3ce3-4c5c-8eef-a726369beffc",
+        "a3583824-196c-4982-ad58-63e3047b2698",
+        "c79e2c97-30d8-4fe4-9bb8-ca07d7568f78",
+        "c2be4bd0-fc30-4dd0-802e-8205d6cf671f",
+        "1afce8cf-fb41-4d1e-a7c5-fde15fe04ef5"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:虚拟货币与AI伪造-C0T0U1A0",
+      "type": "fingerprint",
+      "value": "虚拟货币与AI伪造-C0T0U1A0",
+      "degree": 2,
+      "caseIds": [
+        "d3667274-783c-4693-9d75-3bbc9f6ec8a9",
+        "CN-CASE-0083",
+        "CN-CASE-0084"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C0T1U1A0",
+      "type": "fingerprint",
+      "value": "机票退改签-C0T1U1A0",
+      "degree": 1,
+      "caseIds": [
+        "bda8d541-3ce3-4c5c-8eef-a726369beffc"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C0T0U1A0",
+      "type": "fingerprint",
+      "value": "机票退改签-C0T0U1A0",
+      "degree": 1,
+      "caseIds": [
+        "a3583824-196c-4982-ad58-63e3047b2698"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "机票退改签-C0T0U0A0",
+      "degree": 1,
+      "caseIds": [
+        "c79e2c97-30d8-4fe4-9bb8-ca07d7568f78"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:虚拟货币与AI伪造-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "虚拟货币与AI伪造-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "c2be4bd0-fc30-4dd0-802e-8205d6cf671f",
+        "1afce8cf-fb41-4d1e-a7c5-fde15fe04ef5",
+        "ba78fdd5-bfad-4183-9cea-6a78d6973ef8"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:news.ycwb.com",
+      "type": "domain",
+      "value": "news.ycwb.com",
+      "degree": 3,
+      "caseIds": [
+        "22dfe476-cd19-4879-a48e-c126f8091494",
+        "73e422f2-a106-42dc-909b-cca29020dba1",
+        "f8aa3344-f1c4-4ac2-a474-d8b676c807fb"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:ETC-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "ETC-C0T1U0A0",
+      "degree": 1,
+      "caseIds": [
+        "22dfe476-cd19-4879-a48e-c126f8091494"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:ETC-C0T1U1A1",
+      "type": "fingerprint",
+      "value": "ETC-C0T1U1A1",
+      "degree": 1,
+      "caseIds": [
+        "73e422f2-a106-42dc-909b-cca29020dba1"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:ETC-C0T1U0A1",
+      "type": "fingerprint",
+      "value": "ETC-C0T1U0A1",
+      "degree": 1,
+      "caseIds": [
+        "f8aa3344-f1c4-4ac2-a474-d8b676c807fb"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:网络游戏交易-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "网络游戏交易-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "bcfd9f52-980d-4d7c-af36-471c57c86b9a",
+        "8b2952da-51a3-49f1-a7c8-52c6f175e051",
+        "4bde09a7-5989-4199-bb19-13031f442d4d"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:网络游戏交易-C0T0U1A0",
+      "type": "fingerprint",
+      "value": "网络游戏交易-C0T0U1A0",
+      "degree": 1,
+      "caseIds": [
+        "91393867-42a6-45da-b56b-b7957fbbe381"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:冒充领导/熟人-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "冒充领导/熟人-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "85462502-86cb-4933-a839-3aedcf58e6bc",
+        "66de53a7-87c2-4e70-9a35-bac4bc41f8ee",
+        "307520b2-9102-4651-acb9-2ce89f56e68d",
+        "CN-CASE-0091",
+        "CN-CASE-0155"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:网络游戏交易-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "网络游戏交易-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "13ebc4f5-4f30-4829-9281-e5502dd1f537",
+        "96a5b51d-70cd-4653-8951-ac795c30c155",
+        "4888dbee-0d3f-4fa2-93ea-28ebdf193caa",
+        "CN-CASE-0183"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:冒充领导/熟人-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "冒充领导/熟人-C0T0U0A0",
+      "degree": 2,
+      "caseIds": [
+        "21eb4868-2ae9-4309-992e-47a9aa77004e",
+        "1bf56d25-77d7-483f-a551-16c81bf6fdc6",
+        "0be19e4d-0ba1-4892-9422-032988e6a91e"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:网络游戏交易-C0T1U1A0",
+      "type": "fingerprint",
+      "value": "网络游戏交易-C0T1U1A0",
+      "degree": 2,
+      "caseIds": [
+        "3bd967fc-b6e9-47ae-8401-d915ada83925",
+        "51bd51a2-06c6-4e01-9938-8a9b5767d2e4"
+      ],
+      "inText": true
+    },
+    {
+      "key": "qrcode:qr-f8b67972",
+      "type": "qrcode",
+      "value": "qr-f8b67972",
+      "degree": 1,
+      "caseIds": [
+        "fd8660e8-fcaf-4553-b18a-cd5c9d693289"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:刷单返利-C0T1U0A1",
+      "type": "fingerprint",
+      "value": "刷单返利-C0T1U0A1",
+      "degree": 1,
+      "caseIds": [
+        "fd8660e8-fcaf-4553-b18a-cd5c9d693289"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C1T1U0A0",
+      "type": "fingerprint",
+      "value": "机票退改签-C1T1U0A0",
+      "degree": 1,
+      "caseIds": [
+        "5c2fdd6e-a522-493c-a503-e0cf722da092"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C1T1U0A1",
+      "type": "fingerprint",
+      "value": "机票退改签-C1T1U0A1",
+      "degree": 1,
+      "caseIds": [
+        "d5b058a6-c89d-4456-a9f9-471702ccf726"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:机票退改签-C1T0U1A1",
+      "type": "fingerprint",
+      "value": "机票退改签-C1T0U1A1",
+      "degree": 1,
+      "caseIds": [
+        "c851b676-13de-414c-b9f3-27b91f200553"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:正常服务-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "正常服务-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "9359f998-fad8-472d-8962-934b9f02324e",
+        "6710f950-e9c2-4f36-870c-9bfc7bd83adc"
+      ],
+      "inText": true
+    },
+    {
+      "key": "phone:95588",
+      "type": "phone",
+      "value": "95588",
+      "degree": 4,
+      "caseIds": [
+        "6710f950-e9c2-4f36-870c-9bfc7bd83adc",
+        "2cafbf32-cd62-4883-ba6c-7a8313c6e396"
+      ],
+      "inText": true
+    },
+    {
+      "key": "phone:0261020001",
+      "type": "phone",
+      "value": "0261020001",
+      "degree": 1,
+      "caseIds": [
+        "7a8ef06b-20d0-4643-9913-84532bb1eec4"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:正常服务-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "正常服务-C0T0U0A0",
+      "degree": 1,
+      "caseIds": [
+        "7a8ef06b-20d0-4643-9913-84532bb1eec4"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:银行-C0T1U0A0",
+      "type": "fingerprint",
+      "value": "银行-C0T1U0A0",
+      "degree": 2,
+      "caseIds": [
+        "1e7a9149-b89e-4919-b7cc-3afda8a6c9a9",
+        "2cafbf32-cd62-4883-ba6c-7a8313c6e396"
+      ],
+      "inText": true
+    },
+    {
+      "key": "phone:95555",
+      "type": "phone",
+      "value": "95555",
+      "degree": 1,
+      "caseIds": [
+        "1e714776-9601-40cd-ab33-d8ba00680645"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:银行-C0T0U0A0",
+      "type": "fingerprint",
+      "value": "银行-C0T0U0A0",
+      "degree": 1,
+      "caseIds": [
+        "1e714776-9601-40cd-ab33-d8ba00680645"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:ETC-C1T0U1A1",
+      "type": "fingerprint",
+      "value": "ETC-C1T0U1A1",
+      "degree": 2,
+      "caseIds": [
+        "2288206b-0ea4-49d2-a467-bd332ad5634b",
+        "b1ab57c7-2bc1-4e64-852f-08519226e712"
+      ],
+      "inText": true
+    },
+    {
+      "key": "domain:news.youth.cn",
+      "type": "domain",
+      "value": "news.youth.cn",
+      "degree": 1,
+      "caseIds": [
+        "44cb14a0-05ab-4f90-a34d-e7f375f9dfe5"
+      ],
+      "inText": false
+    },
+    {
+      "key": "fingerprint:KYC/账户核验-C0T1U1A1",
+      "type": "fingerprint",
+      "value": "KYC/账户核验-C0T1U1A1",
+      "degree": 1,
+      "caseIds": [
+        "44cb14a0-05ab-4f90-a34d-e7f375f9dfe5"
+      ],
+      "inText": true
+    },
+    {
+      "key": "fingerprint:ETC-C1T1U0A1",
+      "type": "fingerprint",
+      "value": "ETC-C1T1U0A1",
+      "degree": 1,
+      "caseIds": [
+        "e49c9ea4-d356-408c-860b-7c76b6e96521"
+      ],
+      "inText": true
+    }
+  ],
+  "edges": [
+    {
+      "src": "domain:cbgc.scol.com.cn",
+      "dst": "fingerprint:冒充公检法-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:cbgc.scol.com.cn",
+      "dst": "fingerprint:冒充公检法-C0T1U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:cbgc.scol.com.cn",
+      "dst": "fingerprint:冒充公检法-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:贷款/信用服务-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:贷款/信用服务-C0T1U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:贷款/信用服务-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:epaper.sxxynews.com.cn",
+      "dst": "fingerprint:快递理赔-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 4
+    },
+    {
+      "src": "domain:news.cn",
+      "dst": "fingerprint:中奖-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cn",
+      "dst": "fingerprint:中奖-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:news.cn",
+      "dst": "fingerprint:中奖-C0T1U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:快递理赔-C1T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cctv.cn",
+      "dst": "fingerprint:虚拟货币与AI伪造-C0T0U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cctv.cn",
+      "dst": "fingerprint:机票退改签-C0T1U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cctv.cn",
+      "dst": "fingerprint:机票退改签-C0T0U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cctv.cn",
+      "dst": "fingerprint:机票退改签-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.cctv.cn",
+      "dst": "fingerprint:虚拟货币与AI伪造-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:网络婚恋/交友-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:news.ycwb.com",
+      "dst": "fingerprint:ETC-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.ycwb.com",
+      "dst": "fingerprint:ETC-C0T1U1A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:news.ycwb.com",
+      "dst": "fingerprint:ETC-C0T1U0A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:网络游戏交易-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:网络游戏交易-C0T0U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "qrcode:qr-f8b67972",
+      "dst": "fingerprint:刷单返利-C0T1U0A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:机票退改签-C1T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:机票退改签-C1T1U0A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:机票退改签-C1T0U1A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:网络游戏交易-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:网络游戏交易-C0T1U1A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:冒充领导/熟人-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:daan.cpd.com.cn",
+      "dst": "fingerprint:冒充领导/熟人-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "phone:95588",
+      "dst": "fingerprint:正常服务-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "phone:0261020001",
+      "dst": "fingerprint:正常服务-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "phone:95555",
+      "dst": "fingerprint:银行-C0T0U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "phone:95588",
+      "dst": "fingerprint:银行-C0T1U0A0",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:ETC-C1T0U1A1",
+      "kind": "CO_OCCURS",
+      "weight": 2
+    },
+    {
+      "src": "domain:news.youth.cn",
+      "dst": "fingerprint:KYC/账户核验-C0T1U1A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "domain:m.gmw.cn",
+      "dst": "fingerprint:ETC-C1T1U0A1",
+      "kind": "CO_OCCURS",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:冒充公检法-C0T1U0A0",
+      "dst": "domain:cbgc.scol.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:贷款/信用服务-C0T1U0A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:贷款/信用服务-C0T1U1A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:贷款/信用服务-C0T0U0A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:快递理赔-C0T0U0A0",
+      "dst": "domain:epaper.sxxynews.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:网络婚恋/交友-C0T0U0A0",
+      "dst": "domain:m.gmw.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:中奖-C0T0U0A0",
+      "dst": "domain:news.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:中奖-C0T1U0A0",
+      "dst": "domain:news.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:中奖-C0T1U1A0",
+      "dst": "domain:news.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:快递理赔-C1T0U0A0",
+      "dst": "domain:m.gmw.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:虚拟货币与AI伪造-C0T0U1A0",
+      "dst": "domain:news.cctv.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:虚拟货币与AI伪造-C0T1U0A0",
+      "dst": "domain:news.cctv.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:网络游戏交易-C0T0U0A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:冒充领导/熟人-C0T1U0A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:网络游戏交易-C0T1U0A0",
+      "dst": "domain:m.gmw.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:冒充领导/熟人-C0T0U0A0",
+      "dst": "domain:daan.cpd.com.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:网络游戏交易-C0T1U1A0",
+      "dst": "domain:m.gmw.cn",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:正常服务-C0T1U0A0",
+      "dst": "phone:95588",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:银行-C0T1U0A0",
+      "dst": "phone:95588",
+      "kind": "REUSES",
+      "weight": 1
+    },
+    {
+      "src": "fingerprint:ETC-C1T0U1A1",
+      "dst": "domain:m.gmw.cn",
+      "kind": "REUSES",
+      "weight": 1
+    }
+  ],
+  "clusters": [
+    {
+      "id": "fp-冒充公检法-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "b722bcb3-91ec-45cd-b2a6-ba3c2b42e127",
+        "a3cc9eb5-0722-40cd-8877-ba779369b479",
+        "47bbcf9d-82d6-4e90-94b7-65ea1dd009c1"
+      ],
+      "label": "话术指纹 冒充公检法-C0T1U0A0"
+    },
+    {
+      "id": "fp-贷款/信用服务-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "4d8f8e2d-6ca2-4b37-9960-9da547253866",
+        "7221c22a-6e3a-4b4e-af6a-2954c9dd60e3",
+        "07feba4d-01d9-4827-aff7-9de7a68334af"
+      ],
+      "label": "话术指纹 贷款/信用服务-C0T1U0A0"
+    },
+    {
+      "id": "fp-贷款/信用服务-C0T1U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "2d94defc-ccdf-4400-b979-70598f3c711b",
+        "e232b143-ed30-47b9-8307-c65e616176d0"
+      ],
+      "label": "话术指纹 贷款/信用服务-C0T1U1A0"
+    },
+    {
+      "id": "fp-贷款/信用服务-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "9823bfdd-1973-443b-b78d-77f859c17fd3",
+        "39bed4b3-c5af-48de-9c5e-a1e05fb86c89",
+        "84016fcf-3249-4690-af75-3e0673dc8b17"
+      ],
+      "label": "话术指纹 贷款/信用服务-C0T0U0A0"
+    },
+    {
+      "id": "fp-快递理赔-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "e0e4ace7-9ac9-4bd7-9f6d-69bdf21ab584",
+        "43b1de8e-e1bf-49fc-b879-a1a1facd5ee7",
+        "dc7548c3-1b02-44dc-ac74-b5cce324c3a5",
+        "7bc5eae1-7292-473f-af1f-ee3bc254f578"
+      ],
+      "label": "话术指纹 快递理赔-C0T0U0A0"
+    },
+    {
+      "id": "fp-冒充客服-C0T0U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "33a192b3-e58e-4090-b9ba-cd716620a20f",
+        "a8b32a2d-7ea4-44b1-8001-9ddf5c3e4cbf"
+      ],
+      "label": "话术指纹 冒充客服-C0T0U1A0"
+    },
+    {
+      "id": "fp-冒充客服-C1T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "ad8e8d37-0f8b-46ce-8117-916a4d642671",
+        "06daf54f-75ee-4d3b-b1de-c5582b824742",
+        "b2f9cb28-e038-43eb-b406-e73b09d14b2a",
+        "f268c125-405d-4f9e-8ea5-5dd80a813c70"
+      ],
+      "label": "话术指纹 冒充客服-C1T0U0A0"
+    },
+    {
+      "id": "fp-网络婚恋/交友-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "a42e13cb-8f3a-446d-88ac-f149d127e758",
+        "a3115997-013a-489e-b73b-c4a4bea2f72c",
+        "00f2b4eb-d8bb-4c9c-833b-9d79650433fc"
+      ],
+      "label": "话术指纹 网络婚恋/交友-C0T0U0A0"
+    },
+    {
+      "id": "fp-网络婚恋/交友-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "090ed39e-07d4-4d9d-b87b-f742836c9f7f",
+        "e0727696-249f-4cfa-ab39-15cb6870cca3",
+        "9f8551d8-fc24-432c-b60b-229473b76c59"
+      ],
+      "label": "话术指纹 网络婚恋/交友-C0T1U0A0"
+    },
+    {
+      "id": "fp-中奖-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "0914c10b-2082-4bb4-b2fe-c6fbe9a23d8d",
+        "CN-CASE-0058"
+      ],
+      "label": "话术指纹 中奖-C0T0U0A0"
+    },
+    {
+      "id": "fp-中奖-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "7a31e030-f4ec-4597-b759-001fb56bf454",
+        "9c6be347-d09a-4a60-82c1-3dce16e885de",
+        "8f64048d-cc9e-4808-bdfb-ee86a2144b17",
+        "c45b7d4e-d86f-439b-ad44-01ff1d7979ff"
+      ],
+      "label": "话术指纹 中奖-C0T1U0A0"
+    },
+    {
+      "id": "fp-中奖-C0T1U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "96e98b94-71e0-4501-90fa-8aa7cbd1ffc3",
+        "3b889285-52b2-436d-93a8-39417216bea7"
+      ],
+      "label": "话术指纹 中奖-C0T1U1A0"
+    },
+    {
+      "id": "fp-两卡/跑分洗钱-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "bb0ca059-31d4-4503-9aa6-ccca38bc0bcf",
+        "c07e3a48-bffd-448f-9919-fcbdf9c88671",
+        "f027b833-718f-4c31-95de-2851d7d0de00",
+        "bae0f232-bb1b-4d0b-985d-fa19c5f068c8",
+        "CN-CASE-0168"
+      ],
+      "label": "话术指纹 两卡/跑分洗钱-C0T0U0A0"
+    },
+    {
+      "id": "fp-刷单返利-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "30e86ea5-b51a-4b0e-aee7-e2eafcb70fa3",
+        "5090732e-abd7-42ed-b6ed-15b224dce123",
+        "941495f7-6fc3-42b6-a61c-f24d207b967e"
+      ],
+      "label": "话术指纹 刷单返利-C0T1U0A0"
+    },
+    {
+      "id": "fp-刷单返利-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "28156aa0-baa2-483d-b41c-94a4b87ff32c",
+        "797b7598-6ea3-4217-82e0-1891621d72de",
+        "99974f3f-8198-4c98-bba7-bd95906c6faf",
+        "df9997b4-c2f6-4951-9a37-5722242b7016",
+        "74780257-fded-4a87-add4-dd387cdfe59e"
+      ],
+      "label": "话术指纹 刷单返利-C0T0U0A0"
+    },
+    {
+      "id": "fp-快递理赔-C1T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "28cd5139-b309-416e-b364-63d7b8e40f86",
+        "ac6c13ec-0625-479f-9778-bdcffeb913f0"
+      ],
+      "label": "话术指纹 快递理赔-C1T0U0A0"
+    },
+    {
+      "id": "fp-虚拟货币与AI伪造-C0T0U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "d3667274-783c-4693-9d75-3bbc9f6ec8a9",
+        "CN-CASE-0083",
+        "CN-CASE-0084"
+      ],
+      "label": "话术指纹 虚拟货币与AI伪造-C0T0U1A0"
+    },
+    {
+      "id": "fp-医保社保-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "abdfad88-d451-43d3-8d1e-51a3b778a715",
+        "447232b6-f71f-4dec-8a42-6ffc0e3131ec",
+        "83d0bb82-20ed-43a1-83f2-526cb9841ed3",
+        "CN-CASE-0115",
+        "CN-CASE-0137",
+        "CN-CASE-0162"
+      ],
+      "label": "话术指纹 医保社保-C0T0U0A0"
+    },
+    {
+      "id": "fp-养老诈骗-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "2cfc487f-f4ee-4e21-982f-e93d99be7e7d",
+        "4f4436d8-e77a-474f-910e-a4214baecb6f",
+        "8b61aacf-fe2b-4d1d-b667-2fac17767ee5",
+        "a26dbca5-819a-4476-b827-dd1e3c5d9cde",
+        "2da2065e-9532-40fe-a5fb-3e0a29aa56a1",
+        "56bbabec-77f6-4e1f-a075-aae35a8f80c6",
+        "ca2efe5c-f2ee-4895-98b6-a8bd3999fd99",
+        "f7e4e588-9110-4083-8a89-e88114d0f95e"
+      ],
+      "label": "话术指纹 养老诈骗-C0T0U0A0"
+    },
+    {
+      "id": "fp-KYC/账户核验-C0T1U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "c14a3294-1b36-4393-b0d4-25c493b8da64",
+        "6d3b97bd-af30-4145-a582-0f3daa24bc58"
+      ],
+      "label": "话术指纹 KYC/账户核验-C0T1U1A0"
+    },
+    {
+      "id": "fp-虚拟货币与AI伪造-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "c2be4bd0-fc30-4dd0-802e-8205d6cf671f",
+        "1afce8cf-fb41-4d1e-a7c5-fde15fe04ef5",
+        "ba78fdd5-bfad-4183-9cea-6a78d6973ef8"
+      ],
+      "label": "话术指纹 虚拟货币与AI伪造-C0T1U0A0"
+    },
+    {
+      "id": "fp-网络游戏交易-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "bcfd9f52-980d-4d7c-af36-471c57c86b9a",
+        "8b2952da-51a3-49f1-a7c8-52c6f175e051",
+        "4bde09a7-5989-4199-bb19-13031f442d4d"
+      ],
+      "label": "话术指纹 网络游戏交易-C0T0U0A0"
+    },
+    {
+      "id": "fp-冒充领导/熟人-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "85462502-86cb-4933-a839-3aedcf58e6bc",
+        "66de53a7-87c2-4e70-9a35-bac4bc41f8ee",
+        "307520b2-9102-4651-acb9-2ce89f56e68d",
+        "CN-CASE-0091",
+        "CN-CASE-0155"
+      ],
+      "label": "话术指纹 冒充领导/熟人-C0T1U0A0"
+    },
+    {
+      "id": "fp-网络游戏交易-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "13ebc4f5-4f30-4829-9281-e5502dd1f537",
+        "96a5b51d-70cd-4653-8951-ac795c30c155",
+        "4888dbee-0d3f-4fa2-93ea-28ebdf193caa",
+        "CN-CASE-0183"
+      ],
+      "label": "话术指纹 网络游戏交易-C0T1U0A0"
+    },
+    {
+      "id": "fp-冒充领导/熟人-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "21eb4868-2ae9-4309-992e-47a9aa77004e",
+        "1bf56d25-77d7-483f-a551-16c81bf6fdc6",
+        "0be19e4d-0ba1-4892-9422-032988e6a91e"
+      ],
+      "label": "话术指纹 冒充领导/熟人-C0T0U0A0"
+    },
+    {
+      "id": "fp-网络游戏交易-C0T1U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "3bd967fc-b6e9-47ae-8401-d915ada83925",
+        "51bd51a2-06c6-4e01-9938-8a9b5767d2e4"
+      ],
+      "label": "话术指纹 网络游戏交易-C0T1U1A0"
+    },
+    {
+      "id": "fp-冒充领导/熟人-C1T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "6afabeb3-e30a-4e5e-a340-534f3246a806",
+        "a71b41a8-8620-4bab-85c5-74a9d6bf0093",
+        "738710d3-f4f9-47c7-98b9-9b73bf40b5f7"
+      ],
+      "label": "话术指纹 冒充领导/熟人-C1T1U0A0"
+    },
+    {
+      "id": "fp-两卡/跑分洗钱-C1T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "de638e4d-2e80-45ac-83e7-5d1e9d58b1f9",
+        "1abe32d3-aecf-4c8c-adda-20d51ff40b44"
+      ],
+      "label": "话术指纹 两卡/跑分洗钱-C1T1U0A0"
+    },
+    {
+      "id": "fp-虚假投资理财-C0T0U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "202e8a60-82be-43fa-a1d3-18e6e55daad1",
+        "643fd192-5446-45c3-9706-958bffd74e5d"
+      ],
+      "label": "话术指纹 虚假投资理财-C0T0U1A0"
+    },
+    {
+      "id": "fp-虚假投资理财-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "470ba36c-1ebf-468c-9fa9-cec4a9901f81",
+        "aaa2f5b6-9851-4a98-b90f-0cf348286812",
+        "288dc1a7-ae62-4682-bf4b-5c0bd26e1aa2",
+        "20590c09-5c00-46d6-8ca5-7037352e0914",
+        "e6f5dce6-af87-4c3c-a3e6-e50d52ca547c"
+      ],
+      "label": "话术指纹 虚假投资理财-C0T0U0A0"
+    },
+    {
+      "id": "fp-冒充领导/熟人-C0T1U0A1",
+      "kind": "REUSES",
+      "caseIds": [
+        "f8ce4861-cd37-4b55-be31-9312b2cc463c",
+        "CN-CASE-0124"
+      ],
+      "label": "话术指纹 冒充领导/熟人-C0T1U0A1"
+    },
+    {
+      "id": "fp-虚拟货币与AI伪造-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "e3ac5cd2-5abb-4fd0-aed6-3a34f3d85826",
+        "0f9bff9e-42c1-4348-9600-5a079d8718c8",
+        "6cdcf09e-ab47-4ab7-8713-616d772ddb05",
+        "CN-CASE-0013",
+        "CN-CASE-0014",
+        "CN-CASE-0015"
+      ],
+      "label": "话术指纹 虚拟货币与AI伪造-C0T0U0A0"
+    },
+    {
+      "id": "fp-虚拟货币与AI伪造-C0T1U1A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "528f47e3-6a8f-4a63-87b4-5fee9e9903c4",
+        "4404b6b5-74b4-4ac1-aa80-317a250163ac",
+        "CN-CASE-0082"
+      ],
+      "label": "话术指纹 虚拟货币与AI伪造-C0T1U1A0"
+    },
+    {
+      "id": "fp-正常服务-C1T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "c9a8e449-919c-4acf-899c-74fd19b508d4",
+        "8862aff0-6321-4bb5-8ca0-8f80c0280a74",
+        "0676c6a9-ebd3-4334-829d-d7675eed495e"
+      ],
+      "label": "话术指纹 正常服务-C1T1U0A0"
+    },
+    {
+      "id": "fp-正常服务-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "9359f998-fad8-472d-8962-934b9f02324e",
+        "6710f950-e9c2-4f36-870c-9bfc7bd83adc"
+      ],
+      "label": "话术指纹 正常服务-C0T1U0A0"
+    },
+    {
+      "id": "fp-正常服务-C0T0U0A1",
+      "kind": "REUSES",
+      "caseIds": [
+        "c5c0fb0b-f758-4a86-81c2-ddeb83520117",
+        "30f61a31-92a3-44c0-835f-aa8bf694c884"
+      ],
+      "label": "话术指纹 正常服务-C0T0U0A1"
+    },
+    {
+      "id": "fp-银行-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "1e7a9149-b89e-4919-b7cc-3afda8a6c9a9",
+        "2cafbf32-cd62-4883-ba6c-7a8313c6e396"
+      ],
+      "label": "话术指纹 银行-C0T1U0A0"
+    },
+    {
+      "id": "fp-贷款/信用服务-C0T1U0A1",
+      "kind": "REUSES",
+      "caseIds": [
+        "0a16d666-0c94-47f6-aded-09eef5bf0a25",
+        "23fcf0e4-fcb0-4203-a743-9a7efaed08cf"
+      ],
+      "label": "话术指纹 贷款/信用服务-C0T1U0A1"
+    },
+    {
+      "id": "fp-ETC-C1T0U1A1",
+      "kind": "REUSES",
+      "caseIds": [
+        "2288206b-0ea4-49d2-a467-bd332ad5634b",
+        "b1ab57c7-2bc1-4e64-852f-08519226e712"
+      ],
+      "label": "话术指纹 ETC-C1T0U1A1"
+    },
+    {
+      "id": "fp-退费-C0T1U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "CN-CASE-0064",
+        "CN-CASE-0065",
+        "CN-CASE-0066",
+        "CN-CASE-0192"
+      ],
+      "label": "话术指纹 退费-C0T1U0A0"
+    },
+    {
+      "id": "fp-其他电信网络诈骗-C0T0U0A0",
+      "kind": "REUSES",
+      "caseIds": [
+        "CN-CASE-0100",
+        "CN-CASE-0116",
+        "CN-CASE-0140",
+        "CN-CASE-0150",
+        "CN-CASE-0161"
+      ],
+      "label": "话术指纹 其他电信网络诈骗-C0T0U0A0"
+    }
+  ],
+  "cases": [
+    {
+      "id": "b722bcb3-91ec-45cd-b2a6-ba3c2b42e127",
+      "title": "民警上门两小时拆解套路，同步落实保护性止付",
+      "category": "冒充公检法",
+      "publishedAt": "2026-06-11",
+      "sourceUrl": "https://cbgc.scol.com.cn/news/7661929"
+    },
+    {
+      "id": "a3cc9eb5-0722-40cd-8877-ba779369b479",
+      "title": "诱导将36.4万元存款转入所谓“安全账户”",
+      "category": "冒充公检法",
+      "publishedAt": "2026-06-11",
+      "sourceUrl": "https://cbgc.scol.com.cn/news/7661929"
+    },
+    {
+      "id": "d61f38fc-06ff-4ba3-af49-0ed3c345e4e3",
+      "title": "以“不能告诉任何人否则家人将全部受处理”恐吓并隔离受害人",
+      "category": "冒充公检法",
+      "publishedAt": "2026-06-11",
+      "sourceUrl": "https://cbgc.scol.com.cn/news/7661929"
+    },
+    {
+      "id": "239ce202-fb78-4100-b9f6-2cd7e0fdbdf3",
+      "title": "假冒公安民警，编造“被上海市公安局立案侦查”的虚假事由",
+      "category": "冒充公检法",
+      "publishedAt": "2026-06-11",
+      "sourceUrl": "https://cbgc.scol.com.cn/news/7661929"
+    },
+    {
+      "id": "4d8f8e2d-6ca2-4b37-9960-9da547253866",
+      "title": "新到账的小额贷款被要求当作“验资款”转走",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-05-15",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/526/t_1233081.html"
+    },
+    {
+      "id": "2d94defc-ccdf-4400-b979-70598f3c711b",
+      "title": "以资质包装、加急审批、打点关系为由层层收费",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-05-15",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/526/t_1233081.html"
+    },
+    {
+      "id": "7221c22a-6e3a-4b4e-af6a-2954c9dd60e3",
+      "title": "一人分饰两角，注册另一个账号冒充“行长”施压",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-05-15",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/526/t_1233081.html"
+    },
+    {
+      "id": "9823bfdd-1973-443b-b78d-77f859c17fd3",
+      "title": "谎称亲戚是银行行长，可走特批渠道办200万低息贷款",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-05-15",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/526/t_1233081.html"
+    },
+    {
+      "id": "39bed4b3-c5af-48de-9c5e-a1e05fb86c89",
+      "title": "冒充贷款顾问，先帮办两笔小额贷款建立信任",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-05-15",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/526/t_1233081.html"
+    },
+    {
+      "id": "e0e4ace7-9ac9-4bd7-9f6d-69bdf21ab584",
+      "title": "银行卡14万元被转走，受害人到银行核实才发现",
+      "category": "快递理赔",
+      "publishedAt": "2026-07-16",
+      "sourceUrl": "https://epaper.sxxynews.com.cn/xyrb/20260716/html/content_20260716008002.htm"
+    },
+    {
+      "id": "43b1de8e-e1bf-49fc-b879-a1a1facd5ee7",
+      "title": "软件安装后遭远程操控，被诱导张嘴摇头完成人脸核验",
+      "category": "快递理赔",
+      "publishedAt": "2026-07-16",
+      "sourceUrl": "https://epaper.sxxynews.com.cn/xyrb/20260716/html/content_20260716008002.htm"
+    },
+    {
+      "id": "dc7548c3-1b02-44dc-ac74-b5cce324c3a5",
+      "title": "拉入所谓“专属理赔通道”，诱导下载陌生第三方软件",
+      "category": "快递理赔",
+      "publishedAt": "2026-07-16",
+      "sourceUrl": "https://epaper.sxxynews.com.cn/xyrb/20260716/html/content_20260716008002.htm"
+    },
+    {
+      "id": "7bc5eae1-7292-473f-af1f-ee3bc254f578",
+      "title": "冒充快递公司称商品破损可全额理赔，精准报出订单信息",
+      "category": "快递理赔",
+      "publishedAt": "2026-07-16",
+      "sourceUrl": "https://epaper.sxxynews.com.cn/xyrb/20260716/html/content_20260716008002.htm"
+    },
+    {
+      "id": "33a192b3-e58e-4090-b9ba-cd716620a20f",
+      "title": "伪造扣费短信与“影响征信”话术制造恐慌",
+      "category": "冒充客服",
+      "publishedAt": "2026-06-12",
+      "sourceUrl": "https://gaj.sh.gov.cn/jdga/list/toGjDetail?pa=c756679f93e8708f4c537cf88677f2e4e6125fca1be8306efb8190f0da7cf1db"
+    },
+    {
+      "id": "ad8e8d37-0f8b-46ce-8117-916a4d642671",
+      "title": "以“关闭免密支付”为由骗取银行卡号与支付密码",
+      "category": "冒充客服",
+      "publishedAt": "2026-06-12",
+      "sourceUrl": "https://gaj.sh.gov.cn/jdga/list/toGjDetail?pa=c756679f93e8708f4c537cf88677f2e4e6125fca1be8306efb8190f0da7cf1db"
+    },
+    {
+      "id": "06daf54f-75ee-4d3b-b1de-c5582b824742",
+      "title": "诱导下载视频会议App并开启屏幕共享",
+      "category": "冒充客服",
+      "publishedAt": "2026-06-12",
+      "sourceUrl": "https://gaj.sh.gov.cn/jdga/list/toGjDetail?pa=c756679f93e8708f4c537cf88677f2e4e6125fca1be8306efb8190f0da7cf1db"
+    },
+    {
+      "id": "a8b32a2d-7ea4-44b1-8001-9ddf5c3e4cbf",
+      "title": "冒充短视频平台客服，称直播会员一年扣费9600元可协助取消",
+      "category": "冒充客服",
+      "publishedAt": "2026-06-12",
+      "sourceUrl": "https://gaj.sh.gov.cn/jdga/list/toGjDetail?pa=c756679f93e8708f4c537cf88677f2e4e6125fca1be8306efb8190f0da7cf1db"
+    },
+    {
+      "id": "a42e13cb-8f3a-446d-88ac-f149d127e758",
+      "title": "盗用模特照片“加错人”搭话，编造茶叶滞销困境高价卖货",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "https://ga.xm.gov.cn/xmjx/gaxw/202611/t20261113_3025925.htm"
+    },
+    {
+      "id": "090ed39e-07d4-4d9d-b87b-f742836c9f7f",
+      "title": "拒绝视频通话与线下见面，给出模糊地址始终不现身",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "https://ga.xm.gov.cn/xmjx/gaxw/202611/t20261113_3025925.htm"
+    },
+    {
+      "id": "e0727696-249f-4cfa-ab39-15cb6870cca3",
+      "title": "快速确立情侣关系后以买生活用品、偿还欠债为由索要钱财",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "https://ga.xm.gov.cn/xmjx/gaxw/202611/t20261113_3025925.htm"
+    },
+    {
+      "id": "de6695a6-bda2-4d05-aa4e-09c70d8e4db0",
+      "title": "AI批量生成“清纯女友”照片视频，统一打造孤儿女友人设引流",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "https://ga.xm.gov.cn/xmjx/gaxw/202611/t20261113_3025925.htm"
+    },
+    {
+      "id": "0914c10b-2082-4bb4-b2fe-c6fbe9a23d8d",
+      "title": "手机店店员察觉异常报警，当场拆穿骗局",
+      "category": "中奖",
+      "publishedAt": "2026-09-21",
+      "sourceUrl": "https://www.news.cn/caipiao/20260921/134561829a08425280e4c6236127eee1/c.html"
+    },
+    {
+      "id": "7a31e030-f4ec-4597-b759-001fb56bf454",
+      "title": "要求按余额等额充值，并线下购买三部手机寄往指定地点",
+      "category": "中奖",
+      "publishedAt": "2026-09-21",
+      "sourceUrl": "https://www.news.cn/caipiao/20260921/134561829a08425280e4c6236127eee1/c.html"
+    },
+    {
+      "id": "96e98b94-71e0-4501-90fa-8aa7cbd1ffc3",
+      "title": "“中奖”三万余元，提现时显示账户冻结",
+      "category": "中奖",
+      "publishedAt": "2026-09-21",
+      "sourceUrl": "https://www.news.cn/caipiao/20260921/134561829a08425280e4c6236127eee1/c.html"
+    },
+    {
+      "id": "9c6be347-d09a-4a60-82c1-3dce16e885de",
+      "title": "刷到“内幕号码稳赚不赔”广告，充值做任务两万余元",
+      "category": "中奖",
+      "publishedAt": "2026-09-21",
+      "sourceUrl": "https://www.news.cn/caipiao/20260921/134561829a08425280e4c6236127eee1/c.html"
+    },
+    {
+      "id": "bb0ca059-31d4-4503-9aa6-ccca38bc0bcf",
+      "title": "涉诈取现团伙如“流水线”分工，现场查获现金73万",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "http://www.ahcaw.gov.cn/ahcaw/content/2026-11/13/content_9490344.htm"
+    },
+    {
+      "id": "30e86ea5-b51a-4b0e-aee7-e2eafcb70fa3",
+      "title": "被哄骗线下交付十万元现金，刚到指定地点即被民警拦下",
+      "category": "刷单返利",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "http://www.ahcaw.gov.cn/ahcaw/content/2026-11/13/content_9490344.htm"
+    },
+    {
+      "id": "5090732e-abd7-42ed-b6ed-15b224dce123",
+      "title": "以“操作失误解锁账号”为由要求反复充值",
+      "category": "刷单返利",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "http://www.ahcaw.gov.cn/ahcaw/content/2026-11/13/content_9490344.htm"
+    },
+    {
+      "id": "28156aa0-baa2-483d-b41c-94a4b87ff32c",
+      "title": "直播间私信“同城约会”，要求先完成三次刷单验证",
+      "category": "刷单返利",
+      "publishedAt": "2026-11-13",
+      "sourceUrl": "http://www.ahcaw.gov.cn/ahcaw/content/2026-11/13/content_9490344.htm"
+    },
+    {
+      "id": "e807b92a-4c7d-4159-b8b2-1cd0e59ab561",
+      "title": "身份信息被用于注册公司、虚开发票甚至洗钱",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "https://zjsfgkw.gov.cn/art/2026/11/11/art_56_55425.html"
+    },
+    {
+      "id": "c1af7a54-db6d-4811-a80e-d8c749cfe1eb",
+      "title": "人力资源工作室倒卖实名账号，每个号码仅赚三到五元",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "https://zjsfgkw.gov.cn/art/2026/11/11/art_56_55425.html"
+    },
+    {
+      "id": "efa67121-6983-4dd0-b865-73275a727e22",
+      "title": "兼职“直播充场”骗取身份证与人脸核验，名下多出二十多张手机卡",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "https://zjsfgkw.gov.cn/art/2026/11/11/art_56_55425.html"
+    },
+    {
+      "id": "28cd5139-b309-416e-b364-63d7b8e40f86",
+      "title": "冒充快递理赔中心，诱导下载陌生App并屏幕共享转走13.3万元",
+      "category": "快递理赔",
+      "publishedAt": "2026-07-15",
+      "sourceUrl": "https://m.gmw.cn/2026-07/15/content_1304532567.htm"
+    },
+    {
+      "id": "d3667274-783c-4693-9d75-3bbc9f6ec8a9",
+      "title": "成立空壳公司并搭建网站，包装成有发行虚拟币资格的机构",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-12-17",
+      "sourceUrl": "https://news.cctv.cn/2025/12/17/ARTIARpb5hyM5PoE3q3Cog0C251217.shtml"
+    },
+    {
+      "id": "5a66e596-2f16-4159-8282-53f1ed91f133",
+      "title": "警惕“代操作手机”与扫码送礼类信息窃取",
+      "category": "医保社保",
+      "publishedAt": "2026-01-21",
+      "sourceUrl": "https://ybj.km.gov.cn/c/2026-01-21/5051475.shtml"
+    },
+    {
+      "id": "abdfad88-d451-43d3-8d1e-51a3b778a715",
+      "title": "以“下载App发鸡蛋”为由骗老人交出手机植入恶意程序",
+      "category": "医保社保",
+      "publishedAt": "2026-01-21",
+      "sourceUrl": "https://ybj.km.gov.cn/c/2026-01-21/5051475.shtml"
+    },
+    {
+      "id": "447232b6-f71f-4dec-8a42-6ffc0e3131ec",
+      "title": "四人团伙分工盗刷医保码，上游专门提供动态码",
+      "category": "医保社保",
+      "publishedAt": "2026-01-21",
+      "sourceUrl": "https://ybj.km.gov.cn/c/2026-01-21/5051475.shtml"
+    },
+    {
+      "id": "3b889285-52b2-436d-93a8-39417216bea7",
+      "title": "制造紧急氛围催促转账，专盯老年人下手",
+      "category": "中奖",
+      "publishedAt": "2025-02-14",
+      "sourceUrl": "http://www.xinhuanet.com/caipiao/20250214/c38fdc2e67e84f35917158b615b85837/c.html"
+    },
+    {
+      "id": "8f64048d-cc9e-4808-bdfb-ee86a2144b17",
+      "title": "以缴纳税费、手续费为由设置领奖障碍",
+      "category": "中奖",
+      "publishedAt": "2025-02-14",
+      "sourceUrl": "http://www.xinhuanet.com/caipiao/20250214/c38fdc2e67e84f35917158b615b85837/c.html"
+    },
+    {
+      "id": "c45b7d4e-d86f-439b-ad44-01ff1d7979ff",
+      "title": "谎称中彩票一等奖50万，领奖前先缴5万保证金",
+      "category": "中奖",
+      "publishedAt": "2025-02-14",
+      "sourceUrl": "http://www.xinhuanet.com/caipiao/20250214/c38fdc2e67e84f35917158b615b85837/c.html"
+    },
+    {
+      "id": "bda8d541-3ce3-4c5c-8eef-a726369beffc",
+      "title": "称退改签需先缴20%手续费并转入所谓官方账户",
+      "category": "机票退改签",
+      "publishedAt": "2025-10-07",
+      "sourceUrl": "https://news.cctv.cn/2025/10/07/ARTIL5RIQ6qWVqPE0ZHH4rYk251007.shtml"
+    },
+    {
+      "id": "a3583824-196c-4982-ad58-63e3047b2698",
+      "title": "冒充航司客服称仅剩免费改签名额逼旅客尽快办理",
+      "category": "机票退改签",
+      "publishedAt": "2025-10-07",
+      "sourceUrl": "https://news.cctv.cn/2025/10/07/ARTIL5RIQ6qWVqPE0ZHH4rYk251007.shtml"
+    },
+    {
+      "id": "c79e2c97-30d8-4fe4-9bb8-ca07d7568f78",
+      "title": "出发前一两天接到航班取消消息，慌乱中按对方指引操作",
+      "category": "机票退改签",
+      "publishedAt": "2025-10-07",
+      "sourceUrl": "https://news.cctv.cn/2025/10/07/ARTIL5RIQ6qWVqPE0ZHH4rYk251007.shtml"
+    },
+    {
+      "id": "2cfc487f-f4ee-4e21-982f-e93d99be7e7d",
+      "title": "所谓“神药”实为麦芽糊精食品，成本极低卖数百倍高价",
+      "category": "养老诈骗",
+      "publishedAt": "2026-06-24",
+      "sourceUrl": "https://gdga.gd.gov.cn/jwzx/tpxw/content/mpost_4915281.html"
+    },
+    {
+      "id": "4f4436d8-e77a-474f-910e-a4214baecb6f",
+      "title": "以讲座洗脑、单独会诊恐吓四步闭环推销保健品",
+      "category": "养老诈骗",
+      "publishedAt": "2026-06-24",
+      "sourceUrl": "https://gdga.gd.gov.cn/jwzx/tpxw/content/mpost_4915281.html"
+    },
+    {
+      "id": "8b61aacf-fe2b-4d1d-b667-2fac17767ee5",
+      "title": "免费健康讲座送鸡蛋米面，专家把脉后高价推销“神药”",
+      "category": "养老诈骗",
+      "publishedAt": "2026-06-24",
+      "sourceUrl": "https://gdga.gd.gov.cn/jwzx/tpxw/content/mpost_4915281.html"
+    },
+    {
+      "id": "c14a3294-1b36-4393-b0d4-25c493b8da64",
+      "title": "以解封后收益可提现为由诱导大额转账",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "http://gat.hubei.gov.cn/bmdt/dtyw/202611/t20261111_6083002.shtml"
+    },
+    {
+      "id": "6d3b97bd-af30-4145-a582-0f3daa24bc58",
+      "title": "交友App充值积分后提现被冻结，客服索要等额解封金",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "http://gat.hubei.gov.cn/bmdt/dtyw/202611/t20261111_6083002.shtml"
+    },
+    {
+      "id": "c2be4bd0-fc30-4dd0-802e-8205d6cf671f",
+      "title": "以慈善理财等名目包装，定期开课宣讲高回报低风险",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-12-17",
+      "sourceUrl": "https://news.cctv.cn/2025/12/17/ARTIARpb5hyM5PoE3q3Cog0C251217.shtml"
+    },
+    {
+      "id": "1afce8cf-fb41-4d1e-a7c5-fde15fe04ef5",
+      "title": "以“世界一切有价值的皆可代币化”为口号发行虚拟币",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-12-17",
+      "sourceUrl": "https://news.cctv.cn/2025/12/17/ARTIARpb5hyM5PoE3q3Cog0C251217.shtml"
+    },
+    {
+      "id": "a3115997-013a-489e-b73b-c4a4bea2f72c",
+      "title": "同一人设同时交往多人，诈骗金额达195万",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2025-12-04",
+      "sourceUrl": "https://m.gmw.cn/2025-12/04/content_1304249388.htm"
+    },
+    {
+      "id": "00f2b4eb-d8bb-4c9c-833b-9d79650433fc",
+      "title": "交友软件结识“高富帅”，以生意周转为由借款95万",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2025-12-04",
+      "sourceUrl": "https://m.gmw.cn/2025-12/04/content_1304249388.htm"
+    },
+    {
+      "id": "22dfe476-cd19-4879-a48e-c126f8091494",
+      "title": "以免费办理ETC为名收取设备押金",
+      "category": "ETC",
+      "publishedAt": "2025-12-11",
+      "sourceUrl": "https://news.ycwb.com/ikinvjitjj/content_53844906.htm"
+    },
+    {
+      "id": "73e422f2-a106-42dc-909b-cca29020dba1",
+      "title": "以确认车牌号为由二次点击链接，重复扣款三千余元",
+      "category": "ETC",
+      "publishedAt": "2025-12-11",
+      "sourceUrl": "https://news.ycwb.com/ikinvjitjj/content_53844906.htm"
+    },
+    {
+      "id": "f8aa3344-f1c4-4ac2-a474-d8b676c807fb",
+      "title": "冒充ETC官方电话推销充值优惠活动",
+      "category": "ETC",
+      "publishedAt": "2025-12-11",
+      "sourceUrl": "https://news.ycwb.com/ikinvjitjj/content_53844906.htm"
+    },
+    {
+      "id": "bcfd9f52-980d-4d7c-af36-471c57c86b9a",
+      "title": "跑分平台为游戏交易诈骗提供资金结算",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-06-27",
+      "sourceUrl": "https://daan.cpd.com.cn/n157194/625/t_1189927.html"
+    },
+    {
+      "id": "8b2952da-51a3-49f1-a7c8-52c6f175e051",
+      "title": "以保障交易安全为名，诱导玩家脱离官方平台",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-06-27",
+      "sourceUrl": "https://daan.cpd.com.cn/n157194/625/t_1189927.html"
+    },
+    {
+      "id": "91393867-42a6-45da-b56b-b7957fbbe381",
+      "title": "高价收购游戏账号，要求到指定网站交易",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-06-27",
+      "sourceUrl": "https://daan.cpd.com.cn/n157194/625/t_1189927.html"
+    },
+    {
+      "id": "07feba4d-01d9-4827-aff7-9de7a68334af",
+      "title": "贷款10万元先交3000元手续费，后续继续收取制卡费和诚信金",
+      "category": "贷款/信用服务",
+      "publishedAt": "2026-03-16",
+      "sourceUrl": "https://gaj.xuancheng.gov.cn/News/show/1703148.html"
+    },
+    {
+      "id": "551a2a79-417c-486f-b942-4d918773cf72",
+      "title": "炒股群晒收益诱导下载APP，追加投资100万元后账户冻结",
+      "category": "虚假投资理财",
+      "publishedAt": "2026-03-16",
+      "sourceUrl": "https://gaj.xuancheng.gov.cn/News/show/1703148.html"
+    },
+    {
+      "id": "797b7598-6ea3-4217-82e0-1891621d72de",
+      "title": "兼职刷单前三次返佣，第四次扣押本金",
+      "category": "刷单返利",
+      "publishedAt": "2026-03-16",
+      "sourceUrl": "https://gaj.xuancheng.gov.cn/News/show/1703148.html"
+    },
+    {
+      "id": "84016fcf-3249-4690-af75-3e0673dc8b17",
+      "title": "虚假贷款APP以20%资金做风控为名诈骗1万元",
+      "category": "贷款/信用服务",
+      "publishedAt": "2025-07-04",
+      "sourceUrl": "https://www.huaihua.gov.cn/gaj/c110045/202507/a923c3d247b74bd0a1a398a38c09eb7f.shtml"
+    },
+    {
+      "id": "85462502-86cb-4933-a839-3aedcf58e6bc",
+      "title": "熟人代办出国手续并承诺高额返利诈骗20余万元",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2026-01-22",
+      "sourceUrl": "https://gat.ln.gov.cn/gat/ztzl2021/dtzls/2026012214093232345/index.shtml"
+    },
+    {
+      "id": "941495f7-6fc3-42b6-a61c-f24d207b967e",
+      "title": "抖音点赞引流微信刷单群，转账4次损失7.3万余元",
+      "category": "刷单返利",
+      "publishedAt": "2021-09-08",
+      "sourceUrl": "https://www.jiangmen.gov.cn/bmpd/jmsgaj/zwgk/sjfb/content/post_2409179.html"
+    },
+    {
+      "id": "9bd0104f-a5aa-404a-b880-ec26734c092f",
+      "title": "冒充京东白条客服要求转入安全账户，28万元被紧急止付",
+      "category": "冒充客服",
+      "publishedAt": "2025-07-04",
+      "sourceUrl": "https://www.huaihua.gov.cn/gaj/c110045/202507/a923c3d247b74bd0a1a398a38c09eb7f.shtml"
+    },
+    {
+      "id": "a26dbca5-819a-4476-b827-dd1e3c5d9cde",
+      "title": "利用老年人婚恋需求实施诈骗",
+      "category": "养老诈骗",
+      "publishedAt": "2023-09-18",
+      "sourceUrl": "https://www.gzcourt.gov.cn/yqfkdt/ck597/2023/09/18180645222.html"
+    },
+    {
+      "id": "c07e3a48-bffd-448f-9919-fcbdf9c88671",
+      "title": "诱骗未成年学生实名办卡22张，电话卡被用于诈骗40万余元",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2023-09-18",
+      "sourceUrl": "https://www.gzcourt.gov.cn/yqfkdt/ck597/2023/09/18180645222.html"
+    },
+    {
+      "id": "f027b833-718f-4c31-95de-2851d7d0de00",
+      "title": "快递包裹藏4.25万元涉诈现金，跨区寄递被警方拦截",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2026-01-14",
+      "sourceUrl": "https://gaj.wuhan.gov.cn/jmzx/jqfb/202601/t20260114_2710923.html"
+    },
+    {
+      "id": "fb36fad4-fe71-4054-8e01-f1b5d4140a6e",
+      "title": "跨国诈骗集团以恋爱交友引流投资博彩平台，骗取171万余元",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2023-09-18",
+      "sourceUrl": "https://www.gzcourt.gov.cn/yqfkdt/ck597/2023/09/18180645222.html"
+    },
+    {
+      "id": "13ebc4f5-4f30-4829-9281-e5502dd1f537",
+      "title": "短视频涨粉服务诱导下载远程控制软件被骗4000元",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-10-11",
+      "sourceUrl": "https://gaj.tl.gov.cn/tlsgaj/c00060/pc/content/content_1976830486581665792.html"
+    },
+    {
+      "id": "1d61140d-0914-4ceb-b7be-0c6fceb72808",
+      "title": "短视频荐股引流至伪造炒股软件被骗9万元",
+      "category": "虚假投资理财",
+      "publishedAt": "2025-10-11",
+      "sourceUrl": "https://gaj.tl.gov.cn/tlsgaj/c00060/pc/content/content_1976830486581665792.html"
+    },
+    {
+      "id": "21eb4868-2ae9-4309-992e-47a9aa77004e",
+      "title": "被告人易扬锋、连志仁等三十八人诈骗、组织他人偷越国境、偷越国境、帮助信息网络犯罪…",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2022-09-06",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/371131.html"
+    },
+    {
+      "id": "2da2065e-9532-40fe-a5fb-3e0a29aa56a1",
+      "title": "沈移平集资诈骗、顾乃祥非法吸收公众存款案",
+      "category": "养老诈骗",
+      "publishedAt": "2022-08-24",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/369771.html"
+    },
+    {
+      "id": "3bd967fc-b6e9-47ae-8401-d915ada83925",
+      "title": "免费领取游戏皮肤被恐吓每月扣款，11次转账3.5万元",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-07-04",
+      "sourceUrl": "https://www.huaihua.gov.cn/gaj/c110045/202507/a923c3d247b74bd0a1a398a38c09eb7f.shtml"
+    },
+    {
+      "id": "56bbabec-77f6-4e1f-a075-aae35a8f80c6",
+      "title": "李建涛诈骗案",
+      "category": "养老诈骗",
+      "publishedAt": "2022-08-24",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/369771.html"
+    },
+    {
+      "id": "57fff02f-0e70-478f-a28e-5acba50209c5",
+      "title": "胡某等诈骗案——利用“医托”引流并假冒医生开具处方骗取医药费",
+      "category": "其他与求职购物",
+      "publishedAt": "2025-12-01",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/482861.html"
+    },
+    {
+      "id": "6afabeb3-e30a-4e5e-a340-534f3246a806",
+      "title": "被告人钟某亮初中毕业后没有固定职业。2024年11月至12月，钟某亮通过网络根据…",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2026-02-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/490051.html"
+    },
+    {
+      "id": "8ab51c8d-082a-4775-bbfc-7b6c86791642",
+      "title": "福建省晋江市吴金龙等人发送医保卡出现 异常虚假语音信息诈骗案",
+      "category": "医保社保",
+      "publishedAt": "2016-03-04",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/17152.html"
+    },
+    {
+      "id": "99974f3f-8198-4c98-bba7-bd95906c6faf",
+      "title": "下载“金逸传媒”App做刷单任务被骗6000元",
+      "category": "刷单返利",
+      "publishedAt": "2025-10-11",
+      "sourceUrl": "https://gaj.tl.gov.cn/tlsgaj/c00060/pc/content/content_1976830486581665792.html"
+    },
+    {
+      "id": "9f8551d8-fc24-432c-b60b-229473b76c59",
+      "title": "被告人黄浩等三人诈骗案",
+      "category": "网络婚恋/交友",
+      "publishedAt": "2022-09-06",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/371131.html"
+    },
+    {
+      "id": "a2e5183a-f719-4dd7-b4b3-b9cafcf4c780",
+      "title": "网络游戏产品虚假交易类诈骗",
+      "category": "网络游戏交易",
+      "publishedAt": "2024-07-05",
+      "sourceUrl": "https://zzga.zhengzhou.gov.cn/rdhy/8521642.jhtml"
+    },
+    {
+      "id": "b2f9cb28-e038-43eb-b406-e73b09d14b2a",
+      "title": "被告人罗欢、郑坦星等二十一人诈骗案",
+      "category": "冒充客服",
+      "publishedAt": "2022-09-06",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/371131.html"
+    },
+    {
+      "id": "b33a5e30-cfed-4c02-9f8f-1b1d6dd0305a",
+      "title": "江西省南昌市周文强等人虚构推荐优质股票诈骗案",
+      "category": "冒充客服",
+      "publishedAt": "2016-03-04",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/17152.html"
+    },
+    {
+      "id": "bae0f232-bb1b-4d0b-985d-fa19c5f068c8",
+      "title": "被告人余某波伙同他人利用“创利丰金业”平台，虚构可通过该平台进行黄金交易的事实，…",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2026-02-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/490051.html"
+    },
+    {
+      "id": "ca2efe5c-f2ee-4895-98b6-a8bd3999fd99",
+      "title": "倪某荣诈骗案——以免费吃饭、赠送礼品等为饵诱骗老年人高价购买“保健品”",
+      "category": "养老诈骗",
+      "publishedAt": "2025-12-01",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/482861.html"
+    },
+    {
+      "id": "d808af74-8fce-44e7-9655-6892c6cda083",
+      "title": "李某风诈骗案",
+      "category": "养老诈骗",
+      "publishedAt": "2025-12-01",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/482861.html"
+    },
+    {
+      "id": "de638e4d-2e80-45ac-83e7-5d1e9d58b1f9",
+      "title": "福建省平和县曾江权等人以台湾居民为犯罪对象诈骗案",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2016-03-04",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/17152.html"
+    },
+    {
+      "id": "df9997b4-c2f6-4951-9a37-5722242b7016",
+      "title": "2022年11月至2023年8月，被告人徐某楠伙同他人成立“思跃教育公司”，招募…",
+      "category": "刷单返利",
+      "publishedAt": "2026-02-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/490051.html"
+    },
+    {
+      "id": "f268c125-405d-4f9e-8ea5-5dd80a813c70",
+      "title": "冒充客服类诈骗",
+      "category": "冒充客服",
+      "publishedAt": "2024-07-05",
+      "sourceUrl": "https://zzga.zhengzhou.gov.cn/rdhy/8521642.jhtml"
+    },
+    {
+      "id": "f7e4e588-9110-4083-8a89-e88114d0f95e",
+      "title": "肖开俊、陈荣集资诈骗案",
+      "category": "养老诈骗",
+      "publishedAt": "2022-08-24",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/369771.html"
+    },
+    {
+      "id": "fd8660e8-fcaf-4553-b18a-cd5c9d693289",
+      "title": "刷单返利类诈骗",
+      "category": "刷单返利",
+      "publishedAt": "2024-07-05",
+      "sourceUrl": "https://zzga.zhengzhou.gov.cn/rdhy/8521642.jhtml"
+    },
+    {
+      "id": "197e62b9-dd9d-4de6-9ad7-57a5f10415e3",
+      "title": "涂某通、万某玲帮助信息网络犯罪活动案",
+      "category": "刷单返利",
+      "publishedAt": "2021-06-23",
+      "sourceUrl": "https://www.spp.gov.cn/spp/xwfbh/wsfbt/202106/t20210623_522065.shtml"
+    },
+    {
+      "id": "1abe32d3-aecf-4c8c-adda-20d51ff40b44",
+      "title": "高某某等人诈骗、掩饰、隐瞒犯罪所得帮助信息网络犯罪活动案",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2024-02-23",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbh/202402/t20240223_644505.shtml"
+    },
+    {
+      "id": "202e8a60-82be-43fa-a1d3-18e6e55daad1",
+      "title": "2022年2月，河北省某市受害人胡某看到炒股广告，下载“平安证券”仿冒APP进行…",
+      "category": "虚假投资理财",
+      "publishedAt": "2022-04-14",
+      "sourceUrl": "https://www.cac.gov.cn/2022-04/14/c_1651546285887220.htm"
+    },
+    {
+      "id": "26f75ed7-ccca-4ec4-92ba-4e7ec0934b99",
+      "title": "王某某涉嫌掩饰、隐瞒犯罪所得案",
+      "category": "冒充公检法",
+      "publishedAt": "2023-11-30",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbt/202311/t20231130_635188.shtml"
+    },
+    {
+      "id": "470ba36c-1ebf-468c-9fa9-cec4a9901f81",
+      "title": "葛某等人跨境电信网络诈骗案",
+      "category": "虚假投资理财",
+      "publishedAt": "2024-07-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/439351.html"
+    },
+    {
+      "id": "47bbcf9d-82d6-4e90-94b7-65ea1dd009c1",
+      "title": "2021年6月，诈骗分子冒充浙江省某市派出所民警，联系郭某称其已涉嫌诈骗被立案，…",
+      "category": "冒充公检法",
+      "publishedAt": "2022-04-14",
+      "sourceUrl": "https://www.cac.gov.cn/2022-04/14/c_1651546285887220.htm"
+    },
+    {
+      "id": "4bde09a7-5989-4199-bb19-13031f442d4d",
+      "title": "“开国少将”何克希肖像、名誉、荣誉权益保护民事公益诉讼案",
+      "category": "网络游戏交易",
+      "publishedAt": "2024-02-23",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbh/202402/t20240223_644505.shtml"
+    },
+    {
+      "id": "56c5d9f6-4c4c-4903-bc0f-c4c2f069428f",
+      "title": "刘某某等人诈骗案",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2023-11-30",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbt/202311/t20231130_635188.shtml"
+    },
+    {
+      "id": "643fd192-5446-45c3-9706-958bffd74e5d",
+      "title": "王某等人跨境电信网络诈骗案",
+      "category": "虚假投资理财",
+      "publishedAt": "2024-07-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/439351.html"
+    },
+    {
+      "id": "66de53a7-87c2-4e70-9a35-bac4bc41f8ee",
+      "title": "李时权等69人诈骗案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "7036a942-af0b-4a86-aa7c-c2a3cd921f42",
+      "title": "陈杰等9人诈骗案",
+      "category": "冒充客服",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "74780257-fded-4a87-add4-dd387cdfe59e",
+      "title": "2021年8月，江苏省某市方某某下载了“阿聊”APP和“汇龙支付”APP，参加所…",
+      "category": "刷单返利",
+      "publishedAt": "2022-04-14",
+      "sourceUrl": "https://www.cac.gov.cn/2022-04/14/c_1651546285887220.htm"
+    },
+    {
+      "id": "858bb4ba-81ce-4970-90f0-62ae77da730d",
+      "title": "王某等人诈骗案",
+      "category": "虚假投资理财",
+      "publishedAt": "2023-11-30",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbt/202311/t20231130_635188.shtml"
+    },
+    {
+      "id": "a71b41a8-8620-4bab-85c5-74a9d6bf0093",
+      "title": "童敬侠等7人诈骗案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "aaa2f5b6-9851-4a98-b90f-0cf348286812",
+      "title": "刘某某等人跨境电信网络诈骗案",
+      "category": "虚假投资理财",
+      "publishedAt": "2024-07-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/439351.html"
+    },
+    {
+      "id": "c00c251b-51ee-499d-a8c4-90b2f4b11fe6",
+      "title": "郭某、张某诈骗不起诉案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2021-06-23",
+      "sourceUrl": "https://www.spp.gov.cn/spp/xwfbh/wsfbt/202106/t20210623_522065.shtml"
+    },
+    {
+      "id": "e1c1efe1-61d1-421a-89b9-6f4e706046a8",
+      "title": "吴某豪等9人掩饰、隐瞒犯罪所得案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2021-06-23",
+      "sourceUrl": "https://www.spp.gov.cn/spp/xwfbh/wsfbt/202106/t20210623_522065.shtml"
+    },
+    {
+      "id": "f8ce4861-cd37-4b55-be31-9312b2cc463c",
+      "title": "胡某某等人诈骗组织他人偷越国境、偷越国境案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2024-02-23",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbh/202402/t20240223_644505.shtml"
+    },
+    {
+      "id": "ba78fdd5-bfad-4183-9cea-6a78d6973ef8",
+      "title": "下载不明投资App后多次转账至指定平台无法提现",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "e3ac5cd2-5abb-4fd0-aed6-3a34f3d85826",
+      "title": "以虚拟矿机挖币与虚拟人物打卡日结薪酬为诱饵的投资骗局",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "528f47e3-6a8f-4a63-87b4-5fee9e9903c4",
+      "title": "元宇宙虚拟房产投资骗局骗取一百一十四万",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "5c2fdd6e-a522-493c-a503-e0cf722da092",
+      "title": "以屏幕共享远程操作方式转走机票退款受害人资金",
+      "category": "机票退改签",
+      "publishedAt": "2026-01-07",
+      "sourceUrl": "https://m.gmw.cn/2026-01/07/content_1304294170.htm"
+    },
+    {
+      "id": "d5b058a6-c89d-4456-a9f9-471702ccf726",
+      "title": "以退费需先交保证金手续费为由骗取转账",
+      "category": "机票退改签",
+      "publishedAt": "2026-01-07",
+      "sourceUrl": "https://m.gmw.cn/2026-01/07/content_1304294170.htm"
+    },
+    {
+      "id": "c851b676-13de-414c-b9f3-27b91f200553",
+      "title": "虚假民航局网站配合专用App与NFC盗刷二十万",
+      "category": "机票退改签",
+      "publishedAt": "2026-01-07",
+      "sourceUrl": "https://m.gmw.cn/2026-01/07/content_1304294170.htm"
+    },
+    {
+      "id": "738710d3-f4f9-47c7-98b9-9b73bf40b5f7",
+      "title": "盗用朋友头像加好友以代付礼品钱为由骗十八万",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2025-06-11",
+      "sourceUrl": "http://gaj.sxjz.gov.cn/site/Public/showinfo.aspx?id=2021020518020938250107"
+    },
+    {
+      "id": "e232b143-ed30-47b9-8307-c65e616176d0",
+      "title": "冒充客服以注销校园贷记录为由诱导贷款转账",
+      "category": "贷款/信用服务",
+      "publishedAt": "2025-06-11",
+      "sourceUrl": "http://gaj.sxjz.gov.cn/site/Public/showinfo.aspx?id=2021020518020938250107"
+    },
+    {
+      "id": "288dc1a7-ae62-4682-bf4b-5c0bd26e1aa2",
+      "title": "荐股群导师推荐优股致受害人投入七十六万无法提现",
+      "category": "虚假投资理财",
+      "publishedAt": "2025-06-11",
+      "sourceUrl": "http://gaj.sxjz.gov.cn/site/Public/showinfo.aspx?id=2021020518020938250107"
+    },
+    {
+      "id": "0f9bff9e-42c1-4348-9600-5a079d8718c8",
+      "title": "伪造身份证件与虚拟人脸骗取网恋对象信任",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "4404b6b5-74b4-4ac1-aa80-317a250163ac",
+      "title": "语音合成伪造对话谎称获巨额拆迁款",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "6cdcf09e-ab47-4ab7-8713-616d772ddb05",
+      "title": "AI换脸伪造白富美人设网恋诈骗十三万",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "83d0bb82-20ed-43a1-83f2-526cb9841ed3",
+      "title": "伪造医保政策文件诱导下载木马APP",
+      "category": "医保社保",
+      "publishedAt": "2025-05-20",
+      "sourceUrl": "https://gaj.huaibei.gov.cn/jwzx/jfts/57931954.html"
+    },
+    {
+      "id": "37de1328-2f45-41ff-8ceb-ab78a470d169",
+      "title": "短信称医保卡停用需点击链接验证身份",
+      "category": "医保社保",
+      "publishedAt": "2025-05-20",
+      "sourceUrl": "https://gaj.huaibei.gov.cn/jwzx/jfts/57931954.html"
+    },
+    {
+      "id": "be03a22f-f501-484e-a682-df621ff4be3a",
+      "title": "冒充医保部门称可二次报销诱导绑定银行卡",
+      "category": "医保社保",
+      "publishedAt": "2025-05-20",
+      "sourceUrl": "https://gaj.huaibei.gov.cn/jwzx/jfts/57931954.html"
+    },
+    {
+      "id": "20590c09-5c00-46d6-8ca5-7037352e0914",
+      "title": "线下现金交接规避监管的投资理财诈骗",
+      "category": "虚假投资理财",
+      "publishedAt": "2025-11-15",
+      "sourceUrl": "http://sc.people.com.cn/n2/2025/1115/c345509-41412377.html"
+    },
+    {
+      "id": "e6f5dce6-af87-4c3c-a3e6-e50d52ca547c",
+      "title": "冒充理财大师承诺内幕消息要求线下交付现金",
+      "category": "虚假投资理财",
+      "publishedAt": "2025-11-15",
+      "sourceUrl": "http://sc.people.com.cn/n2/2025/1115/c345509-41412377.html"
+    },
+    {
+      "id": "96a5b51d-70cd-4653-8951-ac795c30c155",
+      "title": "游戏代练赚钱为诱饵的虚假交易诈骗",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-07-29",
+      "sourceUrl": "https://m.gmw.cn/2025-07/29/content_1304096705.htm"
+    },
+    {
+      "id": "4888dbee-0d3f-4fa2-93ea-28ebdf193caa",
+      "title": "以注册费会员费名义层层加码的游戏交易诈骗",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-07-29",
+      "sourceUrl": "https://m.gmw.cn/2025-07/29/content_1304096705.htm"
+    },
+    {
+      "id": "51bd51a2-06c6-4e01-9938-8a9b5767d2e4",
+      "title": "高价收购游戏账号诱导至虚假交易平台收解冻费",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-07-29",
+      "sourceUrl": "https://m.gmw.cn/2025-07/29/content_1304096705.htm"
+    },
+    {
+      "id": "1bf56d25-77d7-483f-a551-16c81bf6fdc6",
+      "title": "谎称代办大专毕业证收取办证费用",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2025-08-22",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/825/t_1197794.html"
+    },
+    {
+      "id": "307520b2-9102-4651-acb9-2ce89f56e68d",
+      "title": "冒充工友以安排司机岗位收取报名服装费",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2025-08-22",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/825/t_1197794.html"
+    },
+    {
+      "id": "0be19e4d-0ba1-4892-9422-032988e6a91e",
+      "title": "冒充领导侄子以安排工作需要打点费为由诈骗",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2025-08-22",
+      "sourceUrl": "https://daan.cpd.com.cn/dajs/825/t_1197794.html"
+    },
+    {
+      "id": "c9a8e449-919c-4acf-899c-74fd19b508d4",
+      "title": "政务服务网办理业务安全提醒",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "9359f998-fad8-472d-8962-934b9f02324e",
+      "title": "警方反诈宣传提示",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "6710f950-e9c2-4f36-870c-9bfc7bd83adc",
+      "title": "银行官方反诈提醒短信",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "ba076019-acf9-4485-b581-a929e8178332",
+      "title": "电商平台官方订单发货通知",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "7a8ef06b-20d0-4643-9913-84532bb1eec4",
+      "title": "政务服务大厅办件进度通知",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "c5c0fb0b-f758-4a86-81c2-ddeb83520117",
+      "title": "运营商套餐流量使用提醒",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "d04362e1-9e69-405e-8749-c1d2f5d85a3d",
+      "title": "12381 涉诈预警提示短信",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "8862aff0-6321-4bb5-8ca0-8f80c0280a74",
+      "title": "12321 举报受理回复",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "ff02497b-69dd-4606-a27b-b3cfd3a08b79",
+      "title": "快递已放入丰巢柜的取件通知",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "30f61a31-92a3-44c0-835f-aa8bf694c884",
+      "title": "公司内部会议通知",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "0676c6a9-ebd3-4334-829d-d7675eed495e",
+      "title": "gov.cn 中国政府网政策公告",
+      "category": "正常服务",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "1e7a9149-b89e-4919-b7cc-3afda8a6c9a9",
+      "title": "银行官方APP下载与安全提示",
+      "category": "银行",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "1e714776-9601-40cd-ab33-d8ba00680645",
+      "title": "招商银行信用卡账单提醒",
+      "category": "银行",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "6738618c-ed38-4316-8314-8ccdd24b0093",
+      "title": "建设银行账户余额变动通知",
+      "category": "银行",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "2cafbf32-cd62-4883-ba6c-7a8313c6e396",
+      "title": "工商银行官方储蓄卡消费提醒",
+      "category": "银行",
+      "publishedAt": null,
+      "sourceUrl": null
+    },
+    {
+      "id": "0a16d666-0c94-47f6-aded-09eef5bf0a25",
+      "title": "校园培训退费诈骗",
+      "category": "贷款/信用服务",
+      "publishedAt": "2025-08-26",
+      "sourceUrl": "http://hn.people.com.cn/n2/2025/0826/c406630-41333223.html"
+    },
+    {
+      "id": "2288206b-0ea4-49d2-a467-bd332ad5634b",
+      "title": "ETC异常扣费短信钓鱼诈骗",
+      "category": "ETC",
+      "publishedAt": "2025-02-06",
+      "sourceUrl": "https://m.gmw.cn/toutiao/2025-02/06/content_1303963828.htm"
+    },
+    {
+      "id": "23fcf0e4-fcb0-4203-a743-9a7efaed08cf",
+      "title": "冒充培训机构办理退费退款",
+      "category": "贷款/信用服务",
+      "publishedAt": "2025-08-26",
+      "sourceUrl": "http://hn.people.com.cn/n2/2025/0826/c406630-41333223.html"
+    },
+    {
+      "id": "40bcbe85-de97-4223-9103-b46970ef915a",
+      "title": "冒充快递客服谎称包裹丢失理赔",
+      "category": "快递理赔",
+      "publishedAt": "2026-09-27",
+      "sourceUrl": "http://www.pazjw.gov.cn/shuoan/202609/t20260927_31936970.shtml"
+    },
+    {
+      "id": "44cb14a0-05ab-4f90-a34d-e7f375f9dfe5",
+      "title": "冒充平台或金融机构以 KYC 核验为由冻结账户",
+      "category": "KYC/账户核验",
+      "publishedAt": "2026-05-28",
+      "sourceUrl": "https://news.youth.cn/fzlm/202605/t20260528_16684058.htm"
+    },
+    {
+      "id": "b1ab57c7-2bc1-4e64-852f-08519226e712",
+      "title": "ETC到期失效短信钓鱼骗局",
+      "category": "ETC",
+      "publishedAt": "2025-02-06",
+      "sourceUrl": "https://m.gmw.cn/toutiao/2025-02/06/content_1303963828.htm"
+    },
+    {
+      "id": "e49c9ea4-d356-408c-860b-7c76b6e96521",
+      "title": "冒充ETC工作人员要求升级账户",
+      "category": "ETC",
+      "publishedAt": "2025-02-06",
+      "sourceUrl": "https://m.gmw.cn/toutiao/2025-02/06/content_1303963828.htm"
+    },
+    {
+      "id": "ac6c13ec-0625-479f-9778-bdcffeb913f0",
+      "title": "冒充快递员谎称快递丢失主动理赔",
+      "category": "快递理赔",
+      "publishedAt": "2026-09-27",
+      "sourceUrl": "http://www.pazjw.gov.cn/shuoan/202609/t20260927_31936970.shtml"
+    },
+    {
+      "id": "CN-CASE-0013",
+      "title": "AI换脸伪造白富美人设网恋诈骗十三万（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "CN-CASE-0014",
+      "title": "伪造身份证件与虚拟人脸骗取网恋对象信任（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "CN-CASE-0015",
+      "title": "语音合成伪造对话谎称获巨额拆迁款（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2025-11-28",
+      "sourceUrl": "https://xzxffy.shanxify.gov.cn/article/detail/2025/11/id/9091051.shtml"
+    },
+    {
+      "id": "CN-CASE-0058",
+      "title": "直播间购物送抽奖，中奖后奖品永不发货",
+      "category": "中奖",
+      "publishedAt": "2025-06-11",
+      "sourceUrl": "http://gaj.sxjz.gov.cn/site/Public/showinfo.aspx?id=2021020518020938250107"
+    },
+    {
+      "id": "CN-CASE-0183",
+      "title": "短视频涨粉服务诱导下载远程控制软件被骗4000元（2）",
+      "category": "网络游戏交易",
+      "publishedAt": "2025-10-11",
+      "sourceUrl": "https://gaj.tl.gov.cn/tlsgaj/c00060/pc/content/content_1976830486581665792.html"
+    },
+    {
+      "id": "CN-CASE-0064",
+      "title": "冒充培训机构办理退费退款（2）",
+      "category": "退费",
+      "publishedAt": "2025-08-26",
+      "sourceUrl": "http://hn.people.com.cn/n2/2025/0826/c406630-41333223.html"
+    },
+    {
+      "id": "CN-CASE-0065",
+      "title": "冒充网课机构，退费需要缴纳保证金诈骗",
+      "category": "退费",
+      "publishedAt": "2025-08-26",
+      "sourceUrl": "http://hn.people.com.cn/n2/2025/0826/c406630-41333223.html"
+    },
+    {
+      "id": "CN-CASE-0066",
+      "title": "校园培训退费诈骗（2）",
+      "category": "退费",
+      "publishedAt": "2025-08-26",
+      "sourceUrl": "http://hn.people.com.cn/n2/2025/0826/c406630-41333223.html"
+    },
+    {
+      "id": "CN-CASE-0192",
+      "title": "谎称有渠道办理培训退费，以补差价和押金名义诈骗",
+      "category": "退费",
+      "publishedAt": "2023-09-18",
+      "sourceUrl": "https://www.gzcourt.gov.cn/yqfkdt/ck597/2023/09/18180645222.html"
+    },
+    {
+      "id": "CN-CASE-0082",
+      "title": "下载不明投资App后多次转账至指定平台无法提现（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "CN-CASE-0083",
+      "title": "以虚拟矿机挖币与虚拟人物打卡日结薪酬为诱饵的投资骗局（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "CN-CASE-0084",
+      "title": "元宇宙虚拟房产投资骗局骗取一百一十四万（2）",
+      "category": "虚拟货币与AI伪造",
+      "publishedAt": "2026-03-21",
+      "sourceUrl": "https://gaj.gz.gov.cn/zzzq/jwzx/content/post_10736182.html"
+    },
+    {
+      "id": "CN-CASE-0091",
+      "title": "钟某某等6人掩饰、隐瞒犯罪所得案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2023-11-30",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbt/202311/t20231130_635188.shtml"
+    },
+    {
+      "id": "CN-CASE-0100",
+      "title": "王某某猥亵儿童、强制猥亵案",
+      "category": "其他电信网络诈骗",
+      "publishedAt": "2024-02-23",
+      "sourceUrl": "https://www.spp.gov.cn/xwfbh/wsfbh/202402/t20240223_644505.shtml"
+    },
+    {
+      "id": "CN-CASE-0115",
+      "title": "陈文辉等7人诈骗、侵犯公民个人信息案",
+      "category": "医保社保",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "CN-CASE-0116",
+      "title": "杜天禹侵犯公民个人信息案",
+      "category": "其他电信网络诈骗",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "CN-CASE-0124",
+      "title": "杨学巍诈骗案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2019-11-19",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/200671.html"
+    },
+    {
+      "id": "CN-CASE-0137",
+      "title": "李某全诈骗案——冒充残疾人骗取国家补贴",
+      "category": "医保社保",
+      "publishedAt": "2025-12-01",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/482861.html"
+    },
+    {
+      "id": "CN-CASE-0140",
+      "title": "林某会诈骗案——虚构马拉松赛事相关名额资格等骗取报名费、押金",
+      "category": "其他电信网络诈骗",
+      "publishedAt": "2025-12-01",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/482861.html"
+    },
+    {
+      "id": "CN-CASE-0150",
+      "title": "被告人薛双帮助信息网络犯罪活动案",
+      "category": "其他电信网络诈骗",
+      "publishedAt": "2022-09-06",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/371131.html"
+    },
+    {
+      "id": "CN-CASE-0155",
+      "title": "福建省厦门市上官永贵等人帮助诈骗团伙转取赃款诈骗案",
+      "category": "冒充领导/熟人",
+      "publishedAt": "2016-03-04",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/17152.html"
+    },
+    {
+      "id": "CN-CASE-0161",
+      "title": "鲁鹏非法吸收公众存款案",
+      "category": "其他电信网络诈骗",
+      "publishedAt": "2022-08-24",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/369771.html"
+    },
+    {
+      "id": "CN-CASE-0162",
+      "title": "徐正等人诈骗案",
+      "category": "医保社保",
+      "publishedAt": "2022-08-24",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/369771.html"
+    },
+    {
+      "id": "CN-CASE-0168",
+      "title": "2025年4月下旬，被告人吴某涛经人介绍，获悉可前往各地帮助收取诈骗资金以牟取非…",
+      "category": "两卡/跑分洗钱",
+      "publishedAt": "2026-02-26",
+      "sourceUrl": "https://www.court.gov.cn/zixun/xiangqing/490051.html"
+    }
+  ]
+}

@@ -15,6 +15,8 @@
     "benchmark": "tsx scripts/benchmark.ts",
     "eval:ablation": "tsx scripts/eval-ablation.ts",
     "eval:fn": "tsx scripts/analyze-fn.ts",
+    "eval:model": "tsx scripts/model-ablation.ts",
+    "distill:export": "tsx scripts/distill/export-dataset.ts",
     "eval:adversarial": "tsx scripts/eval-adversarial.ts",
     "predev": "node scripts/prepare-ocr.mjs",
     "prebuild": "node scripts/prepare-ocr.mjs"
