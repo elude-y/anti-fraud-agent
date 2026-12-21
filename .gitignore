@@ -47,4 +47,6 @@ next-env.d.ts
 /*.zip.sha256
 
 /.safeagent-eval/
+/.safeagent-data/
+**/__pycache__/
 /public/ocr/
