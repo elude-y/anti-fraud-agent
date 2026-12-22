@@ -135,7 +135,9 @@ export function runReflection(ctx: ReflectionContext): ReflectionResult {
 
   const criticalChecks = checks.filter((check) => check.severity === "critical");
   const onlyCoverageCritical = criticalChecks.length === 1 && criticalChecks[0]?.id === "evidence_coverage";
-  const canRetry = Boolean(coverageCritical && onlyCoverageCritical && !ctx.retryAttempted && ctx.hasUrl && !ctx.sandbox);
+  // 补查（retry）优先于降级：弱证据结论先尝试补查一次证据，补查后仍不足再降级。
+  // 有链接补查沙箱、无链接补查案例（rag_search），统一受工具预算 ≤5 约束。
+  const canRetry = Boolean(coverageCritical && onlyCoverageCritical && !ctx.retryAttempted && !ctx.sandbox);
   const action: ReflectionResult["action"] = canRetry ? "retry" : criticalChecks.length ? "downgrade" : "accept";
   const suggestedVerdict: RiskLevel = action === "downgrade" ? "待核验" : ctx.verdict;
 

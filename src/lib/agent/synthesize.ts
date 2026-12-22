@@ -67,6 +67,9 @@ export function deriveVerdict(
   // 4) 无沙箱无高置信 RAG：认规则信号 + 意图/域名仿冒组合信号（补关键词盲区）
   const intent = rawText ? analyzeIntent(rawText) : null;
   const urlIntent = rawText ? analyzeTextUrls(rawText) : null;
+  // 品牌域名仿冒（含品牌字样但非官方域名）是强信号，直接判「高危」而非「可疑」，
+  // 避免「icbc-verify.example.cn」这类明确仿冒被弱判成可疑后又被反思误降级为待核验。
+  if (urlIntent?.brand && !urlIntent.official) return "高危";
   const hasSignal =
     confidence.signals.rule >= 0.3
     || (intent?.score ?? 0) >= INTENT_RISK_THRESHOLD
