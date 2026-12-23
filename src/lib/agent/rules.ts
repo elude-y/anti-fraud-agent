@@ -3,7 +3,7 @@ import type { NormalizedInput } from './normalize';
 import { normalizeText } from './normalize-text';
 
 const STRONG_RISK = ['银行卡', '身份证', '验证码', '冻结', '解冻', '扣款', '逾期', '保证金', '安全账户', '盗刷', '检察院', '涉嫌', '涉案', '远程核查', '远程操控', '共享屏幕', '屏幕共享', '远程控制', '远程协助', '百万保障', '数字人民币', '数字钱包', '征信', '人脸识别', '裸聊', '通缉', '洗钱'];
-const MEDIUM_RISK = ['理赔', '退款', '中奖', '过期', '贷款', '刷单', '兼职', '点击链接', '领取', '兑换', '理财', '投资', '稳赚', '补贴', '补助', '就医补助', '社保', '医保', '认领', '培训费', '服装费', '报名费', '高薪', '入职培训', '抖音客服', '抖店', '京东白条', '京东金条', '花呗', '借呗', '微粒贷', '退改签', '杀猪盘', '网恋', '博彩', '虚拟币', 'usdt', '佣金', '返利', '垫付', '误开通'];
+const MEDIUM_RISK = ['理赔', '退款', '中奖', '过期', '贷款', '刷单', '兼职', '点击链接', '领取', '兑换', '理财', '投资', '稳赚', '补贴', '补助', '就医补助', '社保', '医保', '认领', '培训费', '服装费', '报名费', '高薪', '入职培训', '抖音客服', '抖店', '京东白条', '京东金条', '花呗', '借呗', '微粒贷', '退改签', '杀猪盘', '网恋', '博彩', '虚拟币', 'usdt', '佣金', '返利', '垫付', '误开通', '无货源电商', '月入过万', '代抢', '预付定金', '内部渠道', '证件代办', '出证', '扫码进群', '裂变'];
 
 export function isPreventionNotice(input: NormalizedInput): boolean {
   if (input.urls.length) return false;
@@ -23,6 +23,15 @@ export function isRoutineNotice(input: NormalizedInput): boolean {
     || /(?:工资|薪资).*(?:已到账|已入账)/.test(text);
 }
 
+/**
+ * 证据不足模板：账号/订单/费用状态通知，既可能正常也可能钓鱼，缺关键上下文。
+ * 命中且无强风险信号时路由到「待核验」，而不是硬判安全或硬判诈骗。
+ */
+export function isUncertainNotice(text: string): boolean {
+  const t = text ?? "";
+  return /(?:订单.{0,8}(?:待支付|未付款|未支付|待付款))|(?:异地登录)|(?:登录.{0,6}异常)|(?:密码强度)|(?:修改密码)|(?:已?欠费)|(?:支付账户.{0,8}异常)|(?:账户.{0,8}异常交易)|(?:身份(?:信息)?.{0,6}(?:被?注册))/.test(t);
+}
+
 export function computeRuleScore(input: NormalizedInput): number {
   // 先做谐音/拆字归一化，让「身 份 证」「点☆击☆领☆取」「理才」也能命中规则词
   if (isPreventionNotice(input) || isRoutineNotice(input)) return 0;
@@ -34,6 +43,10 @@ export function computeRuleScore(input: NormalizedInput): number {
   if (input.resolvedUrls.length > 0) score += 0.3;                  // 命中短链
   if (/(?:验证|核验|点击|账户异常).{0,35}(?:转账|汇款|打款)/.test(text)
     || /(?:转账|汇款|打款).{0,20}(?:验证|核验|解冻)/.test(text)) {
+    score = Math.max(score, 0.5);
+  }
+  // 冒充领导/熟人：领导/老板/经理 + 转账/汇款/转钱（「先帮我转一笔钱给供应商」）
+  if (/领导|老板|经理|主任/.test(text) && /(?:转账|汇款|打款|转.{0,3}钱|转.{0,3}款)/.test(text)) {
     score = Math.max(score, 0.5);
   }
   // 点击诱导：请点/点击/点开/访问 + 链接或查看（如「请点 g5d.cn 查看」「点击链接领取」）

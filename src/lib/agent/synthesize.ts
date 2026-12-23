@@ -3,6 +3,7 @@ import type { RiskLevel, SandboxResult } from '@/lib/contracts';
 import type { ConfidenceResult } from './confidence';
 import { analyzeIntent, INTENT_RISK_THRESHOLD } from './intent';
 import { analyzeTextUrls } from './intent-url';
+import { isUncertainNotice } from './rules';
 
 const RISK_RANK: Record<RiskLevel, number> = { "安全": 0, "待核验": 1, "可疑": 2, "高危": 3, "诈骗": 4 };
 
@@ -53,6 +54,11 @@ export function deriveVerdict(
   // 1) 白名单可信域名：权威安全，不被 RAG 覆盖
   if (isTrustedDomainSafe(sandbox)) return "安全";
 
+  // 1.5) 证据不足模板（订单待支付/异地登录/欠费/密码强度/账户异常/身份被注册）：
+  // 先于 RAG 覆盖判定，阻断这些「信息不全、需核实」句型被高风险案例（similarity=1.0）
+  // 错误升级为诈骗；但若同时命中强规则（规则分 ≥0.5，如转账/验证码），仍按风险处理。
+  if (isUncertainNotice(rawText) && confidence.signals.rule < 0.5) return "待核验";
+
   const sandboxVerdict: RiskLevel | null = sandbox ? (sandbox.verdict as RiskLevel) : null;
   // 2) RAG 只在相似度足够高且为"风险标签"时采信；RAG 命中安全案例不产生定论
   const ragVerdict = matches.length > 0
@@ -74,7 +80,11 @@ export function deriveVerdict(
     confidence.signals.rule >= 0.3
     || (intent?.score ?? 0) >= INTENT_RISK_THRESHOLD
     || (urlIntent?.score ?? 0) >= INTENT_RISK_THRESHOLD;
-  return hasSignal ? "可疑" : "安全";
+  if (hasSignal) return "可疑";
+  // 证据不足模板（订单待支付/异地登录/欠费/密码强度/账户异常/身份被注册）：缺关键上下文，
+  // 路由到「待核验」而非硬判安全，体现系统对不确定性的处理能力
+  if (isUncertainNotice(rawText)) return "待核验";
+  return "安全";
 }
 
 export function deriveSuggestion(verdict: RiskLevel): string {
