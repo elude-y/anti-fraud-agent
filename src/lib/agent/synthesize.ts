@@ -3,7 +3,7 @@ import type { RiskLevel, SandboxResult } from '@/lib/contracts';
 import type { ConfidenceResult } from './confidence';
 import { analyzeIntent, INTENT_RISK_THRESHOLD } from './intent';
 import { analyzeTextUrls } from './intent-url';
-import { isUncertainNotice } from './rules';
+import { isNormalAppNotice, isUncertainNotice } from './rules';
 
 const RISK_RANK: Record<RiskLevel, number> = { "安全": 0, "待核验": 1, "可疑": 2, "高危": 3, "诈骗": 4 };
 
@@ -53,6 +53,10 @@ export function deriveVerdict(
 ): RiskLevel {
   // 1) 白名单可信域名：权威安全，不被 RAG 覆盖
   if (isTrustedDomainSafe(sandbox)) return "安全";
+
+  // 1.4) 正常通知保护：官方APP/官网查询、体检报告、订单发货、航班改签、税务退税等
+  // 常规通知（不含索要凭证/转账/威胁），阻断高风险 RAG 案例的误覆盖（修复 H227 漂移与 4 条误报）。
+  if (isNormalAppNotice(rawText)) return "安全";
 
   // 1.5) 证据不足模板（订单待支付/异地登录/欠费/密码强度/账户异常/身份被注册）：
   // 先于 RAG 覆盖判定，阻断这些「信息不全、需核实」句型被高风险案例（similarity=1.0）

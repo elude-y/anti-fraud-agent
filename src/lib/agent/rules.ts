@@ -32,6 +32,17 @@ export function isUncertainNotice(text: string): boolean {
   return /(?:订单.{0,8}(?:待支付|未付款|未支付|待付款))|(?:异地登录)|(?:登录.{0,6}异常)|(?:密码强度)|(?:修改密码)|(?:已?欠费)|(?:支付账户.{0,8}异常)|(?:账户.{0,8}异常交易)|(?:身份(?:信息)?.{0,6}(?:被?注册))/.test(t);
 }
 
+/**
+ * 正常通知保护：官方 APP/官网查询、体检报告、订单发货、航班改签、税务退税等常规通知，
+ * 不含索要凭证/转账/威胁时，视为正常通知，阻断风险 RAG 覆盖（防止 H227 体检/订单发货被误报）。
+ */
+export function isNormalAppNotice(text: string): boolean {
+  const t = text ?? "";
+  const hasNormalTheme = /体检报告|订单.{0,6}发货|物流单号|航班.{0,6}(?:取消|延误|改签)|退税|个人所得税APP|官方APP|官网|官方渠道|官方小程序/.test(t);
+  const hasCredentialRequest = /转账|汇款|验证码|密码|卡号|付款|支付|提供|填写|输入|发送|告知|提交|上传|点击链接|扫码|下载|添加|解冻|冻结|逾期|威胁|起诉|账户异常|认证|核验|核实/.test(t);
+  return hasNormalTheme && !hasCredentialRequest;
+}
+
 export function computeRuleScore(input: NormalizedInput): number {
   // 先做谐音/拆字归一化，让「身 份 证」「点☆击☆领☆取」「理才」也能命中规则词
   if (isPreventionNotice(input) || isRoutineNotice(input)) return 0;

@@ -62,6 +62,7 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
   const searchQuery = hyde ? normalizeText(hyde) : embeddedQuery;
   let matches: RagMatch[] = [];
   let patterns: RagPatternMatch[] = [];
+  let retrievalMode = "keyword-fallback";
 
   // 1. 联网路径：Supabase 向量检索（案例 + 话术）
   if (isSupabaseConfigured() && !forcedOffline) {
@@ -88,6 +89,10 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
         similarity: Number(item.similarity),
         source: item.source ?? "Supabase 案例库",
       })).filter((item) => item.similarity >= MIN_RELEVANCE);
+
+      if (matches.length > 0) {
+        retrievalMode = hyde ? "supabase-vector+hyde+rrf" : "supabase-vector+rrf";
+      }
 
       // 话术模式单独兜底：它失败不应影响已拿到的案例结果
       if (patternsState.status === "fulfilled") {
@@ -127,12 +132,13 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
     })).filter((item) => item.similarity >= MIN_RELEVANCE);
     patterns = searchMemoryPatterns(query, queryVec, 3)
       .filter((item) => item.similarity >= MIN_RELEVANCE);
+    if (matches.length > 0) retrievalMode = "memory-vector";
   }
 
   // 3. 最终兜底：demo 关键词检索（C 的 search.ts）
   if (matches.length === 0) {
     const fallback = searchAntiFraudCases(query);
-    return { ...fallback, patterns };
+    return { ...fallback, patterns, retrievalMode: "keyword-fallback" };
   }
 
   // 4. 重排（B 的 rerank：混合打分 + 可选 LLM）
@@ -148,5 +154,5 @@ export async function rag_search(query: string): Promise<RagSearchResult> {
 
   // 6. 信号（B 的 calcSignals，含 query 要素覆盖）
   const sig = calcSignals(deduped, query);
-  return { matches: deduped, patterns, ...sig };
+  return { matches: deduped, patterns, ...sig, retrievalMode };
 }

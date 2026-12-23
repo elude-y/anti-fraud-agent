@@ -21,6 +21,11 @@ export interface RagSearchResult {
   labelAgreement: number; // top-K 标签一致性 [0,1]
   coverageScore: number; // 关键要素覆盖度 [0,1]
   /**
+   * 检索路径诊断：supabase-vector(+hyde/rrf) / memory-vector / keyword-fallback。
+   * 供外部判断是否真正启用 HyDE 改写、RRF 融合，还是退化到关键词兜底。
+   */
+  retrievalMode?: string;
+  /**
    * 命中的话术模式（patterns 表），与案例互补：
    * 案例回答"是什么案子"，话术模式回答"这类骗术的套路长什么样"。
    * 该字段为可选，A 侧不消费时不受影响（向后兼容）。
