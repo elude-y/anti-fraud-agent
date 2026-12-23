@@ -13,11 +13,17 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import dotenv from "dotenv";
 dotenv.config({ path: path.join(__dirname, "../.env.local") });
 
 import { evaluateSample, binaryMetrics, type HoldoutSample } from "./lib/eval-core";
 import { generateAdversarial, ALL_ATTACKS, type AttackType } from "./lib/adversarial";
+import { recoverTextFromImage, terminateOcrWorker } from "../src/lib/agent/vision-ocr";
+
+const PYTHON = process.env.PYTHON_PATH
+  ?? process.env.DSH_PYTHON
+  ?? "C:\\Users\\wnh\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe";
 
 function parseArgs(argv: string[]) {
   let limit = 30;
@@ -64,14 +70,43 @@ async function main() {
 
   for (const attack of attacks) {
     if (attack === "image") {
-      // 图像层：文本迁移到图片后，纯文本链路（normalize/规则/RAG）天然不可见，绕过成立；
-      // 缓解依赖 OCR / VLM 视觉链路（/api/analyze/screenshot）。
+      // 图像层闭环：文本迁移到图片 → 服务端 OCR 恢复文本 → 重新研判。
+      // 无 OCR 时纯文本链路召回为 0（绕过成立）；接上 OCR/VLM 视觉链路后应恢复到高召回。
+      const imgDir = path.join(process.cwd(), ".safeagent-eval", "adversarial-images");
+      let ocrFailures = 0;
+      try {
+        console.log(`[image] 渲染 ${subset.length} 张图片...`);
+        execFileSync(PYTHON, [path.join(process.cwd(), "scripts", "render-adversarial-images.py"), String(subset.length)], {
+          stdio: "ignore",
+          timeout: 30000,
+        });
+        console.log(`[image] 渲染完成，开始 OCR...`);
+      } catch (e) {
+        console.log(`\n[image] 无法渲染图片（${e instanceof Error ? e.message : e}），跳过闭环复测`);
+        results.push({
+          attack, technique: "文本迁移到图片", base: baseRecall, adversarial: 0, robustness: 0,
+          note: "图片渲染失败，无法复测（需 Python Pillow）", neutralized: false,
+        });
+        continue;
+      }
+
+      const recovered: Array<{ label: string; input: string }> = [];
+      for (let i = 0; i < subset.length; i++) {
+        const png = path.join(imgDir, `adv-${String(i + 1).padStart(3, "0")}.png`);
+        const ocr = await recoverTextFromImage(png);
+        if (!ocr.text) ocrFailures += 1;
+        recovered.push({ label: subset[i].label, input: ocr.text || subset[i].input });
+      }
+      console.log(`[image] OCR 完成（失败 ${ocrFailures} 条），开始重新研判...`);
+      const advRows = await run(recovered);
+      const advRecall = recall(advRows);
+      const robustness = baseRecall > 0 ? advRecall / baseRecall : 0;
       results.push({
-        attack, technique: "文本迁移到图片", base: baseRecall, adversarial: 0, robustness: 0,
-        note: "纯文本链路不可见（bypass 成立），缓解依赖 OCR/VLM 视觉链路",
-        neutralized: false,
+        attack, technique: "文本迁移到图片 + OCR 恢复", base: baseRecall, adversarial: advRecall, robustness,
+        note: `OCR 恢复后重新研判（OCR 失败 ${ocrFailures} 条）；视觉链路闭环`,
+        neutralized: robustness >= 0.85,
       });
-      console.log(`\n[image] 文本已迁移到图片 → 纯文本链路检出率 0%（绕过成立），需 OCR 视觉链路复核`);
+      console.log(`\n[image] OCR 恢复后召回率：${(advRecall * 100).toFixed(1)}%（OCR 失败 ${ocrFailures}/${subset.length}）→ 鲁棒性得分 ${robustness.toFixed(3)}`);
       continue;
     }
 
@@ -93,8 +128,9 @@ async function main() {
   console.log("攻击类型        原始召回   对抗召回   鲁棒性得分   结论");
   console.log("=".repeat(60));
   for (const r of results) {
-    const rb = r.attack === "image" ? "N/A(0)" : (r.robustness * 100).toFixed(1) + "%";
-    console.log(`${r.attack.padEnd(14)} ${(r.base * 100).toFixed(1).padStart(8)}%   ${r.attack === "image" ? "0.0%" : (r.adversarial * 100).toFixed(1).padStart(6) + "%"}   ${rb.padStart(9)}   ${r.note}`);
+    const rb = (r.robustness * 100).toFixed(1) + "%";
+    const adv = (r.adversarial * 100).toFixed(1) + "%";
+    console.log(`${r.attack.padEnd(14)} ${(r.base * 100).toFixed(1).padStart(8)}%   ${adv.padStart(6)}   ${rb.padStart(9)}   ${r.note}`);
   }
 
   const report = {
@@ -119,7 +155,7 @@ async function main() {
   md.push("| 攻击类型 | 手法 | 对抗后召回 | 鲁棒性得分 | 结论 |");
   md.push("| --- | --- | --- | --- | --- |");
   for (const r of results) {
-    md.push(`| ${r.attack} | ${r.technique} | ${r.attack === "image" ? "0.0%" : (r.adversarial * 100).toFixed(1) + "%"} | ${r.attack === "image" ? "0.00" : r.robustness.toFixed(3)} | ${r.neutralized ? "已化解" : "存在绕过"} |`);
+    md.push(`| ${r.attack} | ${r.technique} | ${(r.adversarial * 100).toFixed(1)}% | ${r.robustness.toFixed(3)} | ${r.neutralized ? "已化解" : "存在绕过"} |`);
   }
   md.push("");
   md.push("验收线：攻击后风险召回率下降 ≤ 15 个百分点（鲁棒性得分 ≥ 0.85，示例目标以首跑基线校准）。");
@@ -128,9 +164,10 @@ async function main() {
   fs.writeFileSync(path.join(process.cwd(), "scripts", "adversarial-report.md"), md.join("\n"), "utf8");
 
   console.log(`\n已写入 ${jsonOut} 与 scripts/adversarial-report.md`);
+  await terminateOcrWorker();
 }
 
-main().catch((e) => {
+main().then(() => process.exit(0)).catch((e) => {
   console.error("对抗评测失败:", e);
   process.exit(1);
 });

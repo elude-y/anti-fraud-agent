@@ -1882,3 +1882,85 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ===== P0-B：实时流式研判演示 ===== */
+.streamDemoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 13px 35px rgba(61, 94, 145, 0.06);
+}
+
+.streamDemoHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.streamDemoBtns { display: flex; gap: 8px; }
+
+.streamDemoBtns button {
+  padding: 6px 14px;
+  border: 0.5px solid rgba(120, 150, 190, 0.4);
+  border-radius: 999px;
+  background: #fff;
+  color: #3f6ea8;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.streamDemoBtns button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.streamDemoBody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .streamDemoBody { grid-template-columns: 1fr; } }
+
+.streamScript { display: flex; flex-direction: column; gap: 8px; }
+
+.streamLine {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(247, 249, 253, 0.76);
+  color: #7b899f;
+  font-size: 12.5px;
+  line-height: 1.5;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.streamLineDone { color: #2c3f59; }
+
+.streamLineActive {
+  background: #eaf1ff;
+  color: #1f3a5f;
+  font-weight: 700;
+  border: 0.5px solid rgba(63, 110, 168, 0.3);
+}
+
+.streamRound {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(63, 110, 168, 0.12);
+  color: #3f6ea8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.streamStage { margin-left: 6px; color: #d9a032; font-size: 11px; font-weight: 600; }
+
+.streamAlert {
+  padding: 12px 14px;
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 236, 232, 0.8);
+  color: #a93226;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}

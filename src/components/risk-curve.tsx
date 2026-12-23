@@ -9,6 +9,7 @@ import {
   type ConversationState,
   checkConversationWarning,
 } from "@/lib/agent/conversation";
+import { DEFAULT_CALIBRATION } from "@/lib/agent/calibration";
 
 interface RiskCurveProps {
   state: ConversationState;
@@ -43,7 +44,7 @@ export default function RiskCurve({ state }: RiskCurveProps) {
   const py = (risk: number) => PAD_T + (1 - risk) * innerH;
 
   const points = rounds.map((r, i) => `${px(i)},${py(r.risk)}`).join(" ");
-  const thresholdY = py(0.3194);
+  const thresholdY = py(DEFAULT_CALIBRATION.riskThreshold);
 
   return (
     <section className={styles.riskCurveCard} aria-label="会话风险曲线">
