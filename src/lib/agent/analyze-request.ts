@@ -12,6 +12,7 @@ import { decideRefusal } from "@/lib/agent/calibration";
 import { asRiskLevel, inputCategory, relevantRagMatch } from "@/lib/agent/verdict";
 import { createResearchState, runReActResearchLoop } from "@/lib/agent/react";
 import { executeResearchTool, researchToolLabel, sandboxSourceLabel, type ResearchToolRequest } from "@/lib/agent/agent-tools";
+import { applyFixes } from "@/lib/agent/fixes";
 import { buildModelEvidenceCandidates, runDistilledModelSignal, shouldRunModelSignal } from "@/lib/agent/model-signal";
 import type {
   AgentTraceStep,
@@ -892,7 +893,7 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           evidenceChain,
           refusal,
         };
-        const result: AnalysisStreamResult = {
+        const rawResult: AnalysisStreamResult = {
           ...verdictResult,
           input: redactedInput,
           mode,
@@ -915,6 +916,11 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
           metrics,
           ...(modelSignal ? { modelSignal } : {}),
         };
+        // 裁定层修复（P1/P2/P3）：预算耗尽强证据不降级、信息不全不判安全、官方白名单不误报
+        const { result, fix } = applyFixes(rawResult);
+        if (fix.applied.length > 0) {
+          console.log(`[fix] ${fix.applied.join("+")} 生效：${fix.reasons.join("；")}`);
+        }
         writer.write({
           type: "data-result",
           id: `result-${crypto.randomUUID()}`,

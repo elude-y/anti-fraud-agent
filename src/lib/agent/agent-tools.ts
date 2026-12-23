@@ -5,6 +5,7 @@ import { captureLocalScreenshot, hasLocalScreenshotBrowser } from "@/lib/sandbox
 import { buildRemoteScreenshot } from "@/lib/sandbox/remote-screenshot";
 import { extractHttpUrl, getExternalAnalysisSkipReason } from "@/lib/sandbox/url-utils";
 import { checkIoc, isVirusTotalConfigured, type VirusTotalLookup } from "@/lib/sandbox/virustotal";
+import { shouldSkipIoc } from "@/lib/agent/fixes";
 
 export interface ResearchToolRequest {
   tool: ResearchToolName;
@@ -106,6 +107,8 @@ export async function executeResearchTool(
     if (request.tool === "check_ioc") {
       const target = extractHttpUrl(request.url ?? context.rawInput);
       if (!target) throw new Error("没有可查询的域名或 URL");
+      // P1 工具层熔断：保留/演示域名不会提交外部威胁情报，check_ioc 必然失败，直接跳过不消耗预算
+      if (shouldSkipIoc(target.hostname)) throw new Error("保留/演示域名不提交外部威胁情报，跳过域名信誉查询。");
       if (!isVirusTotalConfigured()) throw new Error("VirusTotal API 未配置");
       const skip = await getExternalAnalysisSkipReason(target);
       if (skip) throw new Error(skip);
