@@ -920,6 +920,33 @@ export async function analyzeRequest(request: Request, variant: AnalysisVariant 
         const { result, fix } = applyFixes(rawResult);
         if (fix.applied.length > 0) {
           console.log(`[fix] ${fix.applied.join("+")} 生效：${fix.reasons.join("；")}`);
+          // 结论被纠正时，同步证据链 conclusion 节点与轨迹 final 步，保证「研判详情」与「研判结论」一致
+          if (result.verdict !== rawResult.verdict) {
+            const conclusion = result.evidenceChain.find((n) => n.type === "conclusion");
+            if (conclusion) {
+              const payload = conclusion.payload as Record<string, unknown>;
+              conclusion.label = `研判结论：${result.verdict}`;
+              payload.verdict = result.verdict;
+              payload.confidence = result.confidence;
+              payload.description = result.suggestion;
+              const tags = Array.isArray(payload.tags) ? (payload.tags as string[]) : [];
+              payload.tags = [...tags, `裁定层修复 ${fix.applied.join("+")}`];
+            }
+            // 在 conclusion 前插入「裁定层修复」节点，展示纠正前后
+            const fixNode = evidenceNode("repair", `裁定层修复 ${fix.applied.join("+")}`, {
+              description: fix.reasons.join("；"),
+              beforeVerdict: rawResult.verdict,
+              afterVerdict: result.verdict,
+            }, 7);
+            const idx = result.evidenceChain.findIndex((n) => n.type === "conclusion");
+            result.evidenceChain = idx >= 0
+              ? [...result.evidenceChain.slice(0, idx), fixNode, ...result.evidenceChain.slice(idx)]
+              : [...result.evidenceChain, fixNode];
+            const finalStep = result.trace?.find((s) => s.kind === "final");
+            if (finalStep) {
+              finalStep.outputSummary = `最终结论：${result.verdict}；引用 ${result.citations?.length ?? 0} 条 claim（含裁定层修复 ${fix.applied.join("+")}）。`;
+            }
+          }
         }
         writer.write({
           type: "data-result",
