@@ -1,5 +1,5 @@
 /**
- * 生成方向三的留出评测集：data/benchmark-holdout.json（250 条）
+ * 生成方向三的留出评测集：data/benchmark-holdout.json（258 条）
  *
  * 构成：
  *   正常通知   60  ← 复用 test-set-200 的 C 组（正常样本）

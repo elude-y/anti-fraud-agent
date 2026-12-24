@@ -113,7 +113,7 @@ export function calibrationCurve(
 }
 
 /**
- * 默认阈值：由 scripts/benchmark.ts 在 250 条留出集上校准得到
+ * 默认阈值：由 scripts/benchmark.ts 在 258 条留出集上校准得到
  * （coverage = 0.95，2026-12 运行）。重新跑 benchmark 会输出新值，替换这里即可。
  */
 export const DEFAULT_CALIBRATION: CalibratedThresholds = {

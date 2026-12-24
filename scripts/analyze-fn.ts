@@ -86,7 +86,7 @@ async function main() {
   const md: string[] = [];
   md.push("# 典型诈骗漏报分析");
   md.push("");
-  md.push(`留出集 250 条中，标为风险却判为安全的样本：**${cases.length} 条**`);
+  md.push(`留出集 258 条中，标为风险却判为安全的样本：**${cases.length} 条**`);
   md.push("");
   md.push("## 按组分布");
   md.push("");

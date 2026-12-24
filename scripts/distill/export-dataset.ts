@@ -121,7 +121,7 @@ async function collect(args: ReturnType<typeof parseArgs>) {
     for (const sample of TEST_SET_200 as TestSample[]) {
       records.push({ input: sample.input.trim(), label: sample.label, source: "seed-test-set-200", priority: 1 });
     }
-    console.warn("[distill] 未传 --holdout，使用 scripts/test-set-200.ts 作为种子集；它不等同于 250 条人工留出集。");
+    console.warn("[distill] 未传 --holdout，使用 scripts/test-set-200.ts 作为种子集；它不等同于 258 条人工留出集。");
   }
 
   for (const row of await readRecords(args.badcases)) {

@@ -36,7 +36,7 @@ export default function InsightsPage() {
           <div>
             <span className={styles.kicker}><ChartBar size={16} weight="fill" />THREAT INSIGHTS</span>
             <h1>研判数据洞察</h1>
-            <p>下方「评测基准」与「消融实验」为 250 条留出集上的真实评测结果，可用 npx tsx scripts/benchmark.ts 与 npx tsx scripts/eval-ablation.ts 复现；趋势与分布卡片仍为演示数据。</p>
+            <p>下方「评测基准」与「消融实验」为 258 条留出集上的真实评测结果，可用 npx tsx scripts/benchmark.ts 与 npx tsx scripts/eval-ablation.ts 复现；趋势与分布卡片仍为演示数据。</p>
           </div>
           <div className={styles.headingMeta}><span className={styles.liveBadge}>评测结果 · 可复现</span></div>
         </header>
@@ -77,7 +77,7 @@ export default function InsightsPage() {
           <div className={styles.panelHeader}>
             <div className={styles.panelIconTitle}>
               <span><Target size={21} /></span>
-              <div><h2>评测基准（250 条留出集）</h2><p>风险 vs 非风险二分类，按分组拆分；单类分组 P/R 无定义，记 N/A</p></div>
+              <div><h2>评测基准（258 条留出集）</h2><p>风险 vs 非风险二分类，按分组拆分；单类分组 P/R 无定义，记 N/A</p></div>
             </div>
             <span className={styles.softBadge}>F1 {(benchmarkResult.overall.f1 * 100).toFixed(1)}%</span>
           </div>
