@@ -1,11 +1,9 @@
 "use client";
 
 // 团伙关系图（工作包二 · 方向 B 展示层）
-// 节点 = 实体（域名/电话/卡号/收款码/话术指纹），边 = 共现/复用/同主
-// 布局：力导向（相连节点聚簇、全局排斥拉开），避免环状布局的边线交叉
-// 点击节点高亮其邻居与关联边，右侧展示案件时间线
+// 力导向布局 + 缩放/拖拽 + 左上角图例说明 + 节点悬停提示
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "@/app/workspace.module.css";
 import graphData from "@/lib/graph/graph-data.json";
 
@@ -63,23 +61,17 @@ const KIND_LABEL: Record<string, string> = {
 
 const TYPE_ORDER = ["fingerprint", "domain", "phone", "bankcard", "qrcode"];
 
-/** 节点短标签（图谱里显示，避免长域名/长指纹撑破画布） */
 function shortLabel(n: Node): string {
   if (n.type === "fingerprint") return n.value.split("-")[0];
   const v = n.value;
   return v.length > 11 ? `${v.slice(0, 10)}…` : v;
 }
 
-/**
- * 力导向布局：确定性（固定随机种子），多次迭代后相连节点聚簇、全局铺开。
- * 相比环形布局，能明显减少边线交叉与节点重叠。
- */
 function forceLayout(nodes: Node[], edges: Edge[]) {
   const W = 800;
   const H = 520;
   const pos = new Map<string, { x: number; y: number; vx: number; vy: number }>();
 
-  // 确定性随机（避免每次渲染抖动）
   let seed = 987654321;
   const rnd = () => {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -87,12 +79,7 @@ function forceLayout(nodes: Node[], edges: Edge[]) {
   };
 
   for (const n of nodes) {
-    pos.set(n.key, {
-      x: W / 2 + (rnd() - 0.5) * W * 0.55,
-      y: H / 2 + (rnd() - 0.5) * H * 0.55,
-      vx: 0,
-      vy: 0,
-    });
+    pos.set(n.key, { x: W / 2 + (rnd() - 0.5) * W * 0.55, y: H / 2 + (rnd() - 0.5) * H * 0.55, vx: 0, vy: 0 });
   }
 
   const REPULSION = 2800;
@@ -101,10 +88,9 @@ function forceLayout(nodes: Node[], edges: Edge[]) {
   const CENTER = 0.012;
   const DAMP = 0.84;
   const ITERS = 220;
-
   const keys = [...pos.keys()];
+
   for (let iter = 0; iter < ITERS; iter++) {
-    // 1) 全局排斥：拉开距离，避免重叠
     for (let i = 0; i < keys.length; i++) {
       for (let j = i + 1; j < keys.length; j++) {
         const a = pos.get(keys[i])!;
@@ -127,7 +113,6 @@ function forceLayout(nodes: Node[], edges: Edge[]) {
         b.vy -= fy;
       }
     }
-    // 2) 弹簧引力：相连节点拉近到自然长度
     for (const e of edges) {
       const a = pos.get(e.src);
       const b = pos.get(e.dst);
@@ -143,7 +128,6 @@ function forceLayout(nodes: Node[], edges: Edge[]) {
       b.vx -= fx;
       b.vy -= fy;
     }
-    // 3) 积分 + 向心 + 阻尼 + 边界钳制
     for (const k of keys) {
       const p = pos.get(k)!;
       p.vx = (p.vx + (W / 2 - p.x) * CENTER) * DAMP;
@@ -161,18 +145,51 @@ function forceLayout(nodes: Node[], edges: Edge[]) {
 }
 
 export default function GraphView() {
-  // 只保留度最高的 30 个节点（力导向布局下足够清晰），边也相应裁剪
   const { nodes, edges } = useMemo(() => {
     const top = [...DATA.nodes].sort((a, b) => b.degree - a.degree).slice(0, 30);
     const keep = new Set(top.map((n) => n.key));
-    return {
-      nodes: top,
-      edges: DATA.edges.filter((e) => keep.has(e.src) && keep.has(e.dst)),
-    };
+    return { nodes: top, edges: DATA.edges.filter((e) => keep.has(e.src) && keep.has(e.dst)) };
   }, []);
 
   const { pos, W, H } = useMemo(() => forceLayout(nodes, edges), [nodes, edges]);
   const [active, setActive] = useState<Node | null>(null);
+
+  // 缩放/拖拽视图：viewBox = { x, y, w, h }
+  const [view, setView] = useState({ x: 0, y: 0, w: W, h: H });
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [drag, setDrag] = useState<{ sx: number; sy: number; vx: number; vy: number } | null>(null);
+
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+  function zoomAt(factor: number, cx: number, cy: number) {
+    const v = viewRef.current;
+    const px = v.x + cx * v.w;
+    const py = v.y + cy * v.h;
+    const nw = clamp(v.w * factor, W * 0.3, W * 4);
+    const nh = (nw * H) / W;
+    setView({ x: px - cx * nw, y: py - cy * nh, w: nw, h: nh });
+  }
+
+  function zoomBy(factor: number) {
+    zoomAt(factor, 0.5, 0.5);
+  }
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) / rect.width;
+      const cy = (e.clientY - rect.top) / rect.height;
+      zoomAt(e.deltaY < 0 ? 0.85 : 1.18, cx, cy);
+    };
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const neighborSet = useMemo(() => {
     if (!active) return new Set<string>();
@@ -187,10 +204,20 @@ export default function GraphView() {
   const relatedCases = useMemo(() => {
     if (!active) return [];
     const ids = new Set(active.caseIds);
-    return DATA.cases
-      .filter((c) => ids.has(c.id))
-      .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+    return DATA.cases.filter((c) => ids.has(c.id)).sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
   }, [active]);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    setDrag({ sx: e.clientX, sy: e.clientY, vx: viewRef.current.x, vy: viewRef.current.y });
+  };
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!drag || !svgRef.current) return;
+    const rect = svgRef.current.getBoundingClientRect();
+    const dx = ((e.clientX - drag.sx) / rect.width) * viewRef.current.w;
+    const dy = ((e.clientY - drag.sy) / rect.height) * viewRef.current.h;
+    setView({ ...viewRef.current, x: drag.vx - dx, y: drag.vy - dy });
+  };
+  const onMouseUp = () => setDrag(null);
 
   return (
     <section className={styles.panel} aria-label="团伙关系图">
@@ -207,67 +234,112 @@ export default function GraphView() {
             </p>
           </div>
         </div>
-        <span className={styles.softBadge}>点击节点回溯案件</span>
+        <span className={styles.softBadge}>滚轮缩放 · 拖拽平移 · 点击回溯</span>
       </div>
 
       <div className={styles.graphWrap}>
-        <svg viewBox={`0 0 ${W} ${H}`} className={styles.graphSvg} role="img" aria-label="诈骗知识图谱">
-          {edges.map((e) => {
-            const a = pos.get(e.src);
-            const b = pos.get(e.dst);
-            if (!a || !b) return null;
-            const isNeighborEdge = active && (e.src === active.key || e.dst === active.key);
-            const dimmed = active && !isNeighborEdge;
-            return (
-              <line
-                key={`${e.kind}-${e.src}-${e.dst}`}
-                x1={a.x}
-                y1={a.y}
-                x2={b.x}
-                y2={b.y}
-                stroke={isNeighborEdge ? "#2f5c8f" : e.kind === "REUSES" ? "#a8c4dc" : "#ccd9e6"}
-                strokeWidth={isNeighborEdge ? 1.8 : e.kind === "REUSES" ? 1.1 : 0.6}
-                opacity={dimmed ? 0.14 : isNeighborEdge ? 0.95 : 0.5}
-              />
-            );
-          })}
+        <div className={styles.graphCanvas}>
+          <svg
+            ref={svgRef}
+            viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+            className={styles.graphSvg}
+            role="img"
+            aria-label="诈骗知识图谱"
+            onMouseDown={onMouseDown}
+            onMouseMove={onMouseMove}
+            onMouseUp={onMouseUp}
+            onMouseLeave={onMouseUp}
+          >
+            <defs>
+              <pattern id="graph-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1.2" cy="1.2" r="1.2" fill="#e6edf5" />
+              </pattern>
+            </defs>
+            <rect x={view.x} y={view.y} width={view.w} height={view.h} fill="url(#graph-dots)" />
 
-          {nodes.map((n) => {
-            const p = pos.get(n.key);
-            if (!p) return null;
-            const r = Math.min(15, 5.5 + Math.sqrt(n.degree) * 1.5);
-            const isActive = active?.key === n.key;
-            const isNeighbor = neighborSet.has(n.key);
-            const dimmed = active && !isNeighbor;
-            return (
-              <g
-                key={n.key}
-                onClick={() => setActive(isActive ? null : n)}
-                style={{ cursor: "pointer" }}
-              >
-                <circle
-                  cx={p.x}
-                  cy={p.y}
-                  r={r}
-                  fill={TYPE_COLOR[n.type] ?? "#8a9bad"}
-                  stroke={isActive ? "#16324f" : isNeighbor ? "#2f5c8f" : "rgba(255,255,255,0.95)"}
-                  strokeWidth={isActive ? 2.5 : isNeighbor ? 1.6 : 1}
-                  opacity={dimmed ? 0.28 : 1}
+            {edges.map((e) => {
+              const a = pos.get(e.src);
+              const b = pos.get(e.dst);
+              if (!a || !b) return null;
+              const isNeighborEdge = active && (e.src === active.key || e.dst === active.key);
+              const dimmed = active && !isNeighborEdge;
+              return (
+                <line
+                  key={`${e.kind}-${e.src}-${e.dst}`}
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={isNeighborEdge ? "#2f5c8f" : e.kind === "REUSES" ? "#a8c4dc" : "#ccd9e6"}
+                  strokeWidth={isNeighborEdge ? 1.8 : e.kind === "REUSES" ? 1.1 : 0.6}
+                  opacity={dimmed ? 0.14 : isNeighborEdge ? 0.95 : 0.5}
                 />
-                <text
-                  x={p.x}
-                  y={p.y + r + 10}
-                  textAnchor="middle"
-                  fontSize="8.5"
-                  fill={isActive ? "#16324f" : "#5d7188"}
-                  fontWeight={isActive ? 700 : 400}
+              );
+            })}
+
+            {nodes.map((n) => {
+              const p = pos.get(n.key);
+              if (!p) return null;
+              const r = Math.min(15, 5.5 + Math.sqrt(n.degree) * 1.5);
+              const isActive = active?.key === n.key;
+              const isNeighbor = neighborSet.has(n.key);
+              const dimmed = active && !isNeighbor;
+              return (
+                <g
+                  key={n.key}
+                  onClick={() => setActive(isActive ? null : n)}
+                  style={{ cursor: "pointer" }}
                 >
-                  {shortLabel(n)}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+                  <title>{`${TYPE_LABEL[n.type] ?? n.type}：${n.value}\n关联 ${n.caseIds.length} 起案件 · 度 ${n.degree}`}</title>
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={r}
+                    fill={TYPE_COLOR[n.type] ?? "#8a9bad"}
+                    stroke={isActive ? "#16324f" : isNeighbor ? "#2f5c8f" : "rgba(255,255,255,0.95)"}
+                    strokeWidth={isActive ? 2.5 : isNeighbor ? 1.6 : 1}
+                    opacity={dimmed ? 0.28 : 1}
+                  />
+                  <text
+                    x={p.x}
+                    y={p.y + r + 10}
+                    textAnchor="middle"
+                    fontSize="8.5"
+                    fill={isActive ? "#16324f" : "#5d7188"}
+                    fontWeight={isActive ? 700 : 400}
+                  >
+                    {shortLabel(n)}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className={styles.graphLegendOverlay}>
+            <div className={styles.graphLegendTitle}>图例说明</div>
+            <ul className={styles.graphLegend}>
+              {TYPE_ORDER.map((t) => (
+                <li key={t}>
+                  <span className={styles.graphDot} style={{ background: TYPE_COLOR[t] }} />
+                  {TYPE_LABEL[t]}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.graphLegendNote}>域名节点多为媒体报道来源，非团伙成员</div>
+          </div>
+
+          <div className={styles.graphControls}>
+            <button type="button" onClick={() => zoomBy(0.8)} aria-label="放大">
+              +
+            </button>
+            <button type="button" onClick={() => zoomBy(1.25)} aria-label="缩小">
+              −
+            </button>
+            <button type="button" onClick={() => setView({ x: 0, y: 0, w: W, h: H })} aria-label="重置">
+              ⟳
+            </button>
+          </div>
+        </div>
 
         <aside className={styles.graphSide}>
           {active ? (
@@ -290,12 +362,7 @@ export default function GraphView() {
                     </div>
                     <p className={styles.feedbackInput}>{c.title}</p>
                     {c.sourceUrl && (
-                      <a
-                        className={styles.feedbackLink}
-                        href={c.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a className={styles.feedbackLink} href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
                         查看原文
                       </a>
                     )}
@@ -308,14 +375,6 @@ export default function GraphView() {
               <p className={styles.evalNote}>
                 点击任意节点，查看它关联的案件时间线；相连节点会一起高亮。
               </p>
-              <ul className={styles.graphLegend}>
-                {TYPE_ORDER.map((t) => (
-                  <li key={t}>
-                    <span className={styles.graphDot} style={{ background: TYPE_COLOR[t] }} />
-                    {TYPE_LABEL[t]}
-                  </li>
-                ))}
-              </ul>
               <ul className={styles.graphLegend}>
                 {Object.entries(KIND_LABEL).map(([k, label]) => (
                   <li key={k}>

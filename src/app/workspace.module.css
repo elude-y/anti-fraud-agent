@@ -1811,12 +1811,26 @@
   align-items: start;
 }
 
+.graphCanvas {
+  position: relative;
+  min-width: 0;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(120, 150, 190, 0.12);
+}
+
 .graphSvg {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.9), rgba(238, 245, 253, 0.6));
-  border-radius: 12px;
+  cursor: grab;
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.95), rgba(238, 245, 253, 0.7));
+  touch-action: none;
+}
+
+.graphSvg:active {
+  cursor: grabbing;
 }
 
 .graphSide {
@@ -1872,6 +1886,60 @@
   width: 16px;
   height: 2px;
   background: #9dbdd8;
+}
+
+.graphLegendOverlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(120, 150, 190, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(61, 94, 145, 0.1);
+  backdrop-filter: blur(6px);
+  max-width: 220px;
+}
+
+.graphLegendTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f3a5f;
+  margin-bottom: 2px;
+}
+
+.graphLegendNote {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: #7b8ea3;
+  line-height: 1.5;
+}
+
+.graphControls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.graphControls button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(120, 150, 190, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #3f6ea8;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.graphControls button:hover {
+  background: #eaf1ff;
+  border-color: rgba(90, 130, 180, 0.6);
 }
 
 .feedbackLink {
